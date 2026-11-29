@@ -278,7 +278,7 @@ export function LanguageQuestionDetailView({
           >
             <List size={14} aria-hidden="true" />
           </Button>
-          <span className="font-mono text-[11px] font-bold text-primary shrink-0">
+          <span className="font-mono text-[0.6875rem] font-semibold text-primary shrink-0">
             Q{String(entry.index + 1).padStart(2, "0")}
           </span>
           <span className="text-sm font-semibold truncate flex-1 min-w-0 hidden sm:block">
@@ -298,7 +298,7 @@ export function LanguageQuestionDetailView({
                 style={{ width: `${Math.round(progress * 100)}%` }}
               />
             </div>
-            <span className="text-[10px] font-mono text-muted-foreground">
+            <span className="text-[0.625rem] font-mono text-muted-foreground">
               {Math.round(progress * 100)}%
             </span>
           </div>
@@ -337,7 +337,7 @@ export function LanguageQuestionDetailView({
               aria-expanded={drawerOpen}
               aria-controls={topicsDrawerId}
             >
-              <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1.5">
+              <span className="text-[0.6875rem] font-semibold text-muted-foreground flex items-center gap-1.5">
                 <List size={12} />
                 Browse all topics
               </span>
@@ -378,7 +378,7 @@ export function LanguageQuestionDetailView({
         <main className="cjd-main min-w-0">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-[11px] text-muted-foreground mb-6 flex-wrap font-mono"
+            className="flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground mb-6 flex-wrap font-mono"
           >
             <Link href="/" className="hover:text-primary transition-colors">
               Home
@@ -406,7 +406,7 @@ export function LanguageQuestionDetailView({
                 <Badge className="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-primary/10 border border-primary/20 text-primary">
                   Q{String(entry.index + 1).padStart(2, "0")}
                 </Badge>
-                <span className="text-[11px] font-semibold text-muted-foreground">
+                <span className="text-[0.6875rem] font-semibold text-muted-foreground">
                   {topic?.icon} {topic?.title}
                 </span>
                 {meta.difficulty && <CppDifficultyBadge difficulty={meta.difficulty} />}
@@ -418,7 +418,7 @@ export function LanguageQuestionDetailView({
                       <Badge
                         key={tag}
                         variant="outline"
-                        className="text-[10px] font-mono text-muted-foreground/70 px-2 py-0.5 rounded-full bg-muted/40 border-border/30"
+                        className="text-[0.625rem] font-mono text-muted-foreground/70 px-2 py-0.5 rounded-full bg-muted/40 border-border/30"
                       >
                         {tag}
                       </Badge>
@@ -430,12 +430,12 @@ export function LanguageQuestionDetailView({
                 ref={questionHeadingRef}
                 id="question-title"
                 tabIndex={-1}
-                className="text-2xl md:text-[32px] lg:text-[36px] font-bold tracking-tight leading-[1.25] mb-4"
+                className="text-2xl md:text-[2rem] lg:text-[2.25rem] font-semibold tracking-tight leading-[1.25] mb-4"
               >
                 {question.question}
               </h1>
               {question.explanation && (
-                <p className="cjd-mental-model text-[15px] md:text-base text-muted-foreground leading-relaxed border-l-2 border-primary/50 pl-4">
+                <p className="cjd-mental-model text-[0.9375rem] md:text-base text-muted-foreground leading-relaxed border-l-2 border-primary/50 pl-4">
                   <span className="font-semibold text-foreground">In short: </span>
                   {question.explanation}
                 </p>
@@ -507,7 +507,7 @@ export function LanguageQuestionDetailView({
                   Key Takeaways
                 </h2>
                 <div className="cjd-surface rounded-xl p-5 md:p-6">
-                  <p className="text-[15px] leading-[1.8] text-foreground/90">
+                  <p className="text-[0.9375rem] leading-[1.8] text-foreground/90">
                     {question.explanation}
                   </p>
                 </div>
@@ -541,7 +541,7 @@ export function LanguageQuestionDetailView({
                         <span className="text-sm font-semibold leading-snug group-hover:text-primary transition-colors">
                           {related.question.question}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary mt-2">
+                        <span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-primary mt-2">
                           Read <ArrowRight size={12} />
                         </span>
                       </Link>
@@ -671,7 +671,7 @@ export function LanguageQuestionDetailView({
         >
           <div className="flex shrink-0 items-center justify-between border-b border-border/30 px-5 py-4">
             <div>
-              <SheetTitle className="flex items-center gap-2 text-sm font-bold">
+              <SheetTitle className="flex items-center gap-2 text-sm font-semibold">
                 <BookOpen size={15} className="text-primary" aria-hidden="true" />
                 Topics
               </SheetTitle>

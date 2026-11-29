@@ -160,7 +160,7 @@ export function ContestLandingView() {
             <h1 className="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
               Contest
             </h1>
-            <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-2xl text-[0.9375rem] leading-7 text-muted-foreground">
               Two ways to be assessed: a randomized multiple-choice quiz, or a
               timed Java coding exam. Both run in a mandatory fullscreen
               examination environment and both warn you when you look away.
@@ -180,7 +180,7 @@ export function ContestLandingView() {
               </Badge>
               <Badge
                 variant="outline"
-                className="gap-1.5 rounded-md border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-500"
+                className="gap-1.5 rounded-md border-success/30 bg-success/10 px-2.5 py-1 text-xs font-medium text-success"
               >
                 <CheckCircle2 size={12} /> Auto-graded
               </Badge>

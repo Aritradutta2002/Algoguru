@@ -219,7 +219,7 @@ export function TopicView({
                           <ZoomOut size={13} />
                         </Button>
                       </AppTooltip>
-                      <span className="text-[11px] font-mono font-medium px-1.5 text-muted-foreground select-none">
+                      <span className="text-[0.6875rem] font-mono font-medium px-1.5 text-muted-foreground select-none">
                         {fontSize.toUpperCase()}
                       </span>
                       <AppTooltip content="Larger text">
@@ -294,7 +294,7 @@ export function TopicView({
                       <ChevronLeft size={16} />
                     </div>
                     <div>
-                      <div className="text-[10px] font-medium text-muted-foreground">Previous</div>
+                      <div className="text-[0.625rem] font-medium text-muted-foreground">Previous</div>
                       <div className="text-sm font-semibold text-foreground">{prevTopic.title}</div>
                     </div>
                   </Card>
@@ -309,7 +309,7 @@ export function TopicView({
                 <Link href={`/${nextTopic.id}`} className="block">
                   <Card className="flex items-center gap-3 p-4 rounded-2xl text-right transition-colors hover:bg-muted group">
                     <div className="flex-1">
-                      <div className="text-[10px] font-medium text-primary">Next</div>
+                      <div className="text-[0.625rem] font-medium text-primary">Next</div>
                       <div className="text-sm font-semibold text-foreground">{nextTopic.title}</div>
                     </div>
                     <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
@@ -325,7 +325,7 @@ export function TopicView({
 
       {/* Right TOC */}
       <aside className="hidden xl:flex flex-col w-56 flex-shrink-0 border-l border-border sticky top-14 h-[calc(100vh-3.5rem)] py-8 px-5">
-        <div className="text-[13px] font-medium mb-3 text-muted-foreground">
+        <div className="text-[0.8125rem] font-medium mb-3 text-muted-foreground">
           On this page
         </div>
         <ScrollArea className="flex-1 -mx-2 px-2">
@@ -361,7 +361,7 @@ export function TopicView({
         variant="outline"
         size="sm"
         onClick={() => setTocOpen(!tocOpen)}
-        className="xl:hidden fixed bottom-5 right-5 z-50 h-9 px-3.5 rounded-lg text-xs font-medium shadow-lg bg-card border-border text-foreground [&_svg]:size-3.5"
+        className="xl:hidden fixed bottom-5 right-5 z-50 h-9 px-3.5 rounded-lg text-xs font-medium shadow-overlay bg-card border-border text-foreground [&_svg]:size-3.5"
       >
         {tocOpen ? <X size={14} /> : <List size={14} />}
         {tocOpen ? "Close" : "Contents"}
@@ -376,7 +376,7 @@ export function TopicView({
             transition={{ duration: 0.18 }}
             className="xl:hidden fixed bottom-16 right-5 z-50 w-72"
           >
-            <Card className="p-4 shadow-xl">
+            <Card className="p-4 shadow-none">
               <div className="text-xs font-semibold text-muted-foreground mb-3">
                 Sections
               </div>

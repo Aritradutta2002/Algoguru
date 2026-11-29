@@ -2569,7 +2569,7 @@ function PlaygroundWorkspaceContent({
           isRunning
             ? "bg-warning text-warning-foreground"
             : "bg-primary text-primary-foreground hover:bg-primary/90",
-          compact ? "text-xs" : "text-[13px]",
+          compact ? "text-xs" : "text-[0.8125rem]",
         )}
         aria-label="Run code"
         aria-busy={isRunning}
@@ -2602,7 +2602,7 @@ function PlaygroundWorkspaceContent({
           disabled={isRunning || !code.trim() || breakpoints.size === 0}
           className={cn(
             "flex items-center justify-center gap-1 rounded-md border font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40",
-            compact ? "h-7 w-7" : "h-7 px-3 text-[12px]",
+            compact ? "h-7 w-7" : "h-7 px-3 text-[0.75rem]",
             breakpoints.size > 0
               ? "border-purple-500/25 bg-purple-500/10 text-purple-500 dark:text-purple-400"
               : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -2680,7 +2680,7 @@ function PlaygroundWorkspaceContent({
       return (
         <div className="space-y-4 px-5 py-5">
           <div
-            className="flex items-center gap-2.5 text-[15px] font-medium"
+            className="flex items-center gap-2.5 text-[0.9375rem] font-medium"
             style={{ color: "var(--lc-muted)" }}
           >
             <Loader2
@@ -2720,10 +2720,10 @@ function PlaygroundWorkspaceContent({
             <Play size={20} className="translate-x-0.5" />
           </div>
           <div className="space-y-1">
-            <p className="text-[12.5px] font-medium">
+            <p className="text-[0.7812rem] font-medium">
               You must run your code first
             </p>
-            <p className="text-[11px]">Press Ctrl+Enter to run</p>
+            <p className="text-[0.6875rem]">Press Ctrl+Enter to run</p>
           </div>
         </div>
       );
@@ -2767,7 +2767,7 @@ function PlaygroundWorkspaceContent({
               {overallTone === "pass" ? <Check size={18} strokeWidth={3} /> : <X size={18} strokeWidth={3} />}
               {overallStatusLabel}
             </span>
-            <span className="text-[12px] font-bold" style={{ color: overallTone === "pass" ? "var(--lc-green)" : "var(--lc-red)" }}>
+            <span className="text-[0.75rem] font-semibold" style={{ color: overallTone === "pass" ? "var(--lc-green)" : "var(--lc-red)" }}>
               {passedCount} / {totalCount} passed
             </span>
             {runMeta?.ms != null && (
@@ -2788,9 +2788,9 @@ function PlaygroundWorkspaceContent({
               return (
                 <div
                   key={tc.id}
-                  className={`group flex items-center gap-1 pl-3 pr-1 py-1 rounded-full text-[11px] font-bold border transition-colors min-w-max ${isActive ? (isFailed ? "bg-[color:var(--lc-red-soft)] text-[color:var(--lc-red)] border-[color:var(--lc-red)]" : isPassed ? "bg-[color:var(--lc-green-soft)] text-[color:var(--lc-green)] border-[color:var(--lc-green)]" : "bg-[color:var(--lc-panel-3)] text-[color:var(--lc-text)] border-[color:var(--lc-border)]") : "bg-transparent text-[color:var(--lc-muted)] border-transparent hover:text-[color:var(--lc-text)]"}`}
+                  className={`group flex items-center gap-1 pl-3 pr-1 py-1 rounded-full text-[0.6875rem] font-semibold border transition-colors min-w-max ${isActive ? (isFailed ? "bg-[color:var(--lc-red-soft)] text-[color:var(--lc-red)] border-[color:var(--lc-red)]" : isPassed ? "bg-[color:var(--lc-green-soft)] text-[color:var(--lc-green)] border-[color:var(--lc-green)]" : "bg-[color:var(--lc-panel-3)] text-[color:var(--lc-text)] border-[color:var(--lc-border)]") : "bg-transparent text-[color:var(--lc-muted)] border-transparent hover:text-[color:var(--lc-text)]"}`}
                 >
-                  <Button variant="bare" size="bare" onClick={() => setActiveTestcaseId(tc.id)} className="flex items-center gap-1 bg-transparent border-0 p-0 font-bold text-inherit">
+                  <Button variant="bare" size="bare" onClick={() => setActiveTestcaseId(tc.id)} className="flex items-center gap-1 bg-transparent border-0 p-0 font-semibold text-inherit">
                     {isFailed ? <X size={12} /> : isPassed ? <Check size={12} /> : null}
                     {tc.name}
                   </Button>
@@ -2819,7 +2819,7 @@ function PlaygroundWorkspaceContent({
                 setActiveTestcaseId(newId);
                 setConsoleTab("testcase");
               }}
-              className="ml-1 px-2 py-1 rounded-full text-[11px] font-bold border border-dashed"
+              className="ml-1 px-2 py-1 rounded-full text-[0.6875rem] font-semibold border border-dashed"
               style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border)" }}
               title="Add custom testcase"
             >
@@ -2832,22 +2832,22 @@ function PlaygroundWorkspaceContent({
             <div className="space-y-3">
               <div>
                 <div className="lc-io-label">{inputLabel}</div>
-                <div className="lc-io-card font-mono text-[12px] whitespace-pre-wrap break-all">{activeTab.value || "(empty)"}</div>
+                <div className="lc-io-card font-mono text-[0.75rem] whitespace-pre-wrap break-all">{activeTab.value || "(empty)"}</div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
                   <div className="lc-io-label">Your Output</div>
-                  <div className={`lc-io-card font-mono text-[12px] whitespace-pre-wrap break-all ${!activeStatus.passed && !activeStatus.isCustom ? "lc-io-card-error" : ""}`}>{activeStatus.your || "(no output)"}</div>
+                  <div className={`lc-io-card font-mono text-[0.75rem] whitespace-pre-wrap break-all ${!activeStatus.passed && !activeStatus.isCustom ? "lc-io-card-error" : ""}`}>{activeStatus.your || "(no output)"}</div>
                 </div>
                 <div>
                   <div className="lc-io-label">Expected Output</div>
-                  <div className="lc-io-card font-mono text-[12px] whitespace-pre-wrap break-all">
+                  <div className="lc-io-card font-mono text-[0.75rem] whitespace-pre-wrap break-all">
                     {activeStatus.isCustom ? <span style={{ color: "var(--lc-faint)", fontStyle: "italic" }}>No expected — custom case</span> : (activeStatus.expected || "(not found)")}
                   </div>
                 </div>
               </div>
               {!activeStatus.passed && !activeStatus.isCustom && (
-                <div className="text-[11px] font-medium" style={{ color: "var(--lc-red)" }}>
+                <div className="text-[0.6875rem] font-medium" style={{ color: "var(--lc-red)" }}>
                   Mismatch — check your logic for this case. Expected vs your output differ after normalization.
                 </div>
               )}
@@ -2916,7 +2916,7 @@ function PlaygroundWorkspaceContent({
           style={{ borderBottom: "1px solid var(--lc-border)" }}
         >
           <DialogTitle
-            className="flex items-center gap-2 text-[15px] font-semibold"
+            className="flex items-center gap-2 text-[0.9375rem] font-semibold"
             style={{ color: "var(--lc-text)" }}
           >
             <Settings size={16} style={{ color: "var(--lc-accent)" }} />
@@ -2957,7 +2957,7 @@ function PlaygroundWorkspaceContent({
                   >
                     <SelectTrigger
                       aria-label="Editor theme"
-                      className="lc-field h-9 text-[13px] font-medium"
+                      className="lc-field h-9 text-[0.8125rem] font-medium"
                       style={{ color: "var(--lc-text)" }}
                     >
                       <SelectValue />
@@ -2972,7 +2972,7 @@ function PlaygroundWorkspaceContent({
                     >
                       <SelectItem
                         value={THEME_AUTO}
-                        className="cursor-pointer text-[13px]"
+                        className="cursor-pointer text-[0.8125rem]"
                       >
                         <div className="flex items-center gap-2.5">
                           <span style={{ color: "var(--lc-muted)" }}>
@@ -2985,7 +2985,7 @@ function PlaygroundWorkspaceContent({
                         <SelectItem
                           key={theme.id}
                           value={theme.id}
-                          className="cursor-pointer text-[13px]"
+                          className="cursor-pointer text-[0.8125rem]"
                         >
                           <div className="flex items-center gap-2.5">
                             <span style={{ color: "var(--lc-muted)" }}>
@@ -3015,7 +3015,7 @@ function PlaygroundWorkspaceContent({
                   >
                     <SelectTrigger
                       aria-label="Font size"
-                      className="lc-field h-9 text-[13px] font-medium"
+                      className="lc-field h-9 text-[0.8125rem] font-medium"
                       style={{ color: "var(--lc-text)" }}
                     >
                       <SelectValue />
@@ -3033,7 +3033,7 @@ function PlaygroundWorkspaceContent({
                           <SelectItem
                             key={size}
                             value={size.toString()}
-                            className="cursor-pointer text-[13px]"
+                            className="cursor-pointer text-[0.8125rem]"
                           >
                             {size}px
                           </SelectItem>
@@ -3242,7 +3242,7 @@ function PlaygroundWorkspaceContent({
             <div className="mt-3 grid grid-cols-3 gap-2">
               <Button variant="bare" size="bare"
                 onClick={() => copyCode()}
-                className="lc-hover flex flex-col items-center justify-center gap-2 rounded-lg px-2 py-3.5 text-[12px] font-medium"
+                className="lc-hover flex flex-col items-center justify-center gap-2 rounded-lg px-2 py-3.5 text-[0.75rem] font-medium"
                 style={{
                   border: "1px solid var(--lc-border)",
                   color: "var(--lc-text)",
@@ -3261,7 +3261,7 @@ function PlaygroundWorkspaceContent({
                   downloadCode();
                   closeSettingsMenu();
                 }}
-                className="lc-hover flex flex-col items-center justify-center gap-2 rounded-lg px-2 py-3.5 text-[12px] font-medium"
+                className="lc-hover flex flex-col items-center justify-center gap-2 rounded-lg px-2 py-3.5 text-[0.75rem] font-medium"
                 style={{
                   border: "1px solid var(--lc-border)",
                   color: "var(--lc-text)",
@@ -3276,7 +3276,7 @@ function PlaygroundWorkspaceContent({
                   resetCode();
                   closeSettingsMenu();
                 }}
-                className="flex flex-col items-center justify-center gap-2 rounded-lg px-2 py-3.5 text-[12px] font-medium transition-colors"
+                className="flex flex-col items-center justify-center gap-2 rounded-lg px-2 py-3.5 text-[0.75rem] font-medium transition-colors"
                 style={{
                   border: "1px solid var(--lc-red)",
                   background: "var(--lc-red-soft)",
@@ -3313,7 +3313,7 @@ function PlaygroundWorkspaceContent({
       <Button variant="bare" size="bare"
         type="button"
         onClick={() => setNotesPreviewOpen((open) => !open)}
-        className={`lc-pill !py-1.5 !text-[12px] ${notesPreviewOpen ? "lc-pill-outline" : "lc-pill-muted"}`}
+        className={`lc-pill !py-1.5 !text-[0.75rem] ${notesPreviewOpen ? "lc-pill-outline" : "lc-pill-muted"}`}
       >
         <BookOpen size={13} />
         {notesPreviewOpen ? "Edit" : "Preview"}
@@ -3322,7 +3322,7 @@ function PlaygroundWorkspaceContent({
         type="button"
         onClick={() => saveNotesNow(notesContent, true)}
         disabled={Boolean(user) && !notesHydrated}
-        className="lc-pill lc-pill-green !py-1.5 !text-[12px]"
+        className="lc-pill lc-pill-green !py-1.5 !text-[0.75rem]"
       >
         <Save size={13} />
         Save
@@ -3336,14 +3336,14 @@ function PlaygroundWorkspaceContent({
           void saveNotesNow("");
         }}
         disabled={Boolean(user) && !notesHydrated}
-        className="lc-pill lc-pill-muted !py-1.5 !text-[12px] hover:!text-[color:var(--lc-red)]"
+        className="lc-pill lc-pill-muted !py-1.5 !text-[0.75rem] hover:!text-[color:var(--lc-red)]"
       >
         <Trash2 size={13} />
         Clear
       </Button>
       <div className="flex-1" />
       <span
-        className="text-[11px] font-medium"
+        className="text-[0.6875rem] font-medium"
         style={{ color: "var(--lc-faint)" }}
       >
         {notesSaveStatus}
@@ -3495,7 +3495,7 @@ function PlaygroundWorkspaceContent({
                       <DropdownMenuRadioItem
                         key={c.language}
                         value={c.language}
-                        className="flex w-full cursor-pointer items-center justify-between py-2.5 pr-4 text-left text-[13px] lc-hover"
+                        className="flex w-full cursor-pointer items-center justify-between py-2.5 pr-4 text-left text-[0.8125rem] lc-hover"
                         style={{
                           color: isActive
                             ? "var(--lc-accent)"
@@ -3505,7 +3505,7 @@ function PlaygroundWorkspaceContent({
                       >
                         <span>{c.label}</span>
                         <span
-                          className="ml-4 font-mono text-[10px]"
+                          className="ml-4 font-mono text-[0.625rem]"
                           style={{
                             color: isActive
                               ? "var(--lc-accent)"
@@ -3524,13 +3524,13 @@ function PlaygroundWorkspaceContent({
           <div className="group relative flex-shrink-0">
             <Button variant="bare" size="bare"
               type="button"
-              className="lc-icon-btn text-[13px] italic"
+              className="lc-icon-btn text-[0.8125rem] italic"
               aria-label={`Compiler Info: ${selectedLanguage.label} ${selectedLanguage.version}`}
             >
               i
             </Button>
             <div
-              className="lc-surface pointer-events-none absolute left-1/2 top-full z-[9999] mt-2 w-max max-w-[280px] -translate-x-1/2 rounded-lg px-3 py-2 text-[11px] opacity-0 transition-all duration-200 group-hover:opacity-100"
+              className="lc-surface pointer-events-none absolute left-1/2 top-full z-[9999] mt-2 w-max max-w-[280px] -translate-x-1/2 rounded-lg px-3 py-2 text-[0.6875rem] opacity-0 transition-all duration-200 group-hover:opacity-100"
               style={{ color: "var(--lc-muted)" }}
             >
               <span className="font-semibold" style={{ color: "var(--lc-text)" }}>
@@ -3543,7 +3543,7 @@ function PlaygroundWorkspaceContent({
             </div>
           </div>
           <span
-            className="hidden sm:inline-flex max-w-[140px] truncate text-[11px] font-medium"
+            className="hidden sm:inline-flex max-w-[140px] truncate text-[0.6875rem] font-medium"
             style={{ color: "var(--lc-muted)" }}
             title={activeCodeTab?.title}
           >
@@ -3557,7 +3557,7 @@ function PlaygroundWorkspaceContent({
           <RunButton />
           <DebugButton />
           {diagnostics.length > 0 && (
-            <span className="ml-1 hidden lg:inline-flex items-center gap-1 text-[11px]" style={{ color: "var(--lc-red)" }}>
+            <span className="ml-1 hidden lg:inline-flex items-center gap-1 text-[0.6875rem]" style={{ color: "var(--lc-red)" }}>
               {diagnostics.length} problem{diagnostics.length === 1 ? "" : "s"}
             </span>
           )}
@@ -3629,14 +3629,14 @@ function PlaygroundWorkspaceContent({
                             >
                               <div className="flex items-center gap-2">
                                 <span
-                                  className="text-[13px] font-medium"
+                                  className="text-[0.8125rem] font-medium"
                                   style={{ color: "var(--lc-text)" }}
                                 >
                                   {tmpl.name}
                                 </span>
                                 {isOverridden && (
                                   <span
-                                    className="rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase"
+                                    className="rounded px-1.5 py-0.5 text-[0.5625rem] font-semibold uppercase"
                                     style={{
                                       background: "var(--lc-accent-soft)",
                                       color: "var(--lc-accent)",
@@ -3647,7 +3647,7 @@ function PlaygroundWorkspaceContent({
                                 )}
                               </div>
                               <span
-                                className="text-[11px] leading-tight"
+                                className="text-[0.6875rem] leading-tight"
                                 style={{ color: "var(--lc-muted)" }}
                               >
                                 {override?.description ?? tmpl.description}
@@ -3726,14 +3726,14 @@ function PlaygroundWorkspaceContent({
                                 className="flex flex-1 flex-col gap-0.5 px-3.5 py-2.5 text-left"
                               >
                                 <span
-                                  className="text-[13px] font-medium"
+                                  className="text-[0.8125rem] font-medium"
                                   style={{ color: "var(--lc-text)" }}
                                 >
                                   {tmpl.name}
                                 </span>
                                 {tmpl.description && (
                                   <span
-                                    className="text-[11px] leading-tight"
+                                    className="text-[0.6875rem] leading-tight"
                                     style={{ color: "var(--lc-muted)" }}
                                   >
                                     {tmpl.description}
@@ -3809,7 +3809,7 @@ function PlaygroundWorkspaceContent({
                     <Button variant="bare" size="bare"
                       onClick={openCreateTemplate}
                       disabled={isTemplateMutationPending}
-                      className="group flex w-full items-center justify-center gap-2 px-6 py-3.5 text-[12px] font-medium lc-hover"
+                      className="group flex w-full items-center justify-center gap-2 px-6 py-3.5 text-[0.75rem] font-medium lc-hover"
                       style={{
                         borderTop: "1px solid var(--lc-border)",
                         color: "var(--lc-accent)",
@@ -3920,7 +3920,7 @@ function PlaygroundWorkspaceContent({
                   style={{ borderBottom: "1px solid var(--lc-border)" }}
                 >
                   <SheetTitle
-                    className="flex items-center gap-2 text-[13px] font-semibold"
+                    className="flex items-center gap-2 text-[0.8125rem] font-semibold"
                     style={{ color: "var(--lc-text)" }}
                   >
                     <ListTree size={14} /> Outline
@@ -4079,7 +4079,7 @@ function PlaygroundWorkspaceContent({
                         <div className="space-y-3">
                           <div className="flex items-center gap-3">
                             <span
-                              className={`flex items-center gap-1.5 text-[13px] font-medium ${difficultyClass}`}
+                              className={`flex items-center gap-1.5 text-[0.8125rem] font-medium ${difficultyClass}`}
                             >
                               <span
                                 className="inline-block h-2 w-2 rounded-full"
@@ -4091,7 +4091,7 @@ function PlaygroundWorkspaceContent({
                             </span>
                           </div>
                           <h1
-                            className="text-[22px] font-semibold leading-snug"
+                            className="text-[1.375rem] font-semibold leading-snug"
                             style={{ color: "var(--lc-text)" }}
                           >
                             {practiceData.title}
@@ -4104,7 +4104,7 @@ function PlaygroundWorkspaceContent({
                           <div className="flex flex-wrap gap-2">
                             {practiceData.timeComplexity && (
                               <span
-                                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[12px]"
+                                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[0.75rem]"
                                 style={{
                                   background: "var(--lc-panel-2)",
                                   border: "1px solid var(--lc-border)",
@@ -4117,7 +4117,7 @@ function PlaygroundWorkspaceContent({
                             )}
                             {practiceData.spaceComplexity && (
                               <span
-                                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[12px]"
+                                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[0.75rem]"
                                 style={{
                                   background: "var(--lc-panel-2)",
                                   border: "1px solid var(--lc-border)",
@@ -4145,7 +4145,7 @@ function PlaygroundWorkspaceContent({
                           practiceData.keyPoints.length > 0 && (
                             <div className="space-y-3 pt-2">
                               <div
-                                className="flex items-center gap-2 text-[13px] font-semibold"
+                                className="flex items-center gap-2 text-[0.8125rem] font-semibold"
                                 style={{ color: "var(--lc-text)" }}
                               >
                                 <Target size={14} style={{ color: "var(--lc-accent)" }} />
@@ -4156,7 +4156,7 @@ function PlaygroundWorkspaceContent({
                                   (point: string, i: number) => (
                                     <li key={i} className="flex items-start gap-3">
                                       <span
-                                        className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
+                                        className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[0.625rem] font-semibold"
                                         style={{
                                           background: "var(--lc-accent-soft)",
                                           color: "var(--lc-accent)",
@@ -4165,7 +4165,7 @@ function PlaygroundWorkspaceContent({
                                         {i + 1}
                                       </span>
                                       <span
-                                        className="text-[13.5px] leading-relaxed"
+                                        className="text-[0.8438rem] leading-relaxed"
                                         style={{ color: "var(--lc-muted)" }}
                                       >
                                         {point}
@@ -4344,7 +4344,7 @@ function PlaygroundWorkspaceContent({
                   <div className="mx-auto max-w-2xl space-y-7 px-6 py-7">
                     <div className="space-y-3">
                       <span
-                        className={`flex items-center gap-1.5 text-[13px] font-medium ${difficultyClass}`}
+                        className={`flex items-center gap-1.5 text-[0.8125rem] font-medium ${difficultyClass}`}
                       >
                         <span
                           className="inline-block h-2 w-2 rounded-full"
@@ -4353,7 +4353,7 @@ function PlaygroundWorkspaceContent({
                         {practiceData.difficulty || "Medium"}
                       </span>
                       <h1
-                        className="text-[22px] font-semibold leading-snug"
+                        className="text-[1.375rem] font-semibold leading-snug"
                         style={{ color: "var(--lc-text)" }}
                       >
                         {practiceData.title}
@@ -4365,7 +4365,7 @@ function PlaygroundWorkspaceContent({
                       <div className="flex flex-wrap gap-2">
                         {practiceData.timeComplexity && (
                           <span
-                            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[12px]"
+                            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[0.75rem]"
                             style={{
                               background: "var(--lc-panel-2)",
                               border: "1px solid var(--lc-border)",
@@ -4378,7 +4378,7 @@ function PlaygroundWorkspaceContent({
                         )}
                         {practiceData.spaceComplexity && (
                           <span
-                            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[12px]"
+                            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[0.75rem]"
                             style={{
                               background: "var(--lc-panel-2)",
                               border: "1px solid var(--lc-border)",
@@ -4404,7 +4404,7 @@ function PlaygroundWorkspaceContent({
                       practiceData.keyPoints.length > 0 && (
                         <div className="space-y-3 pt-2">
                           <div
-                            className="flex items-center gap-2 text-[13px] font-semibold"
+                            className="flex items-center gap-2 text-[0.8125rem] font-semibold"
                             style={{ color: "var(--lc-text)" }}
                           >
                             <Target
@@ -4421,7 +4421,7 @@ function PlaygroundWorkspaceContent({
                                   className="flex items-start gap-3"
                                 >
                                   <span
-                                    className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
+                                    className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[0.625rem] font-semibold"
                                     style={{
                                       background: "var(--lc-accent-soft)",
                                       color: "var(--lc-accent)",
@@ -4430,7 +4430,7 @@ function PlaygroundWorkspaceContent({
                                     {i + 1}
                                   </span>
                                   <span
-                                    className="text-[13.5px] leading-relaxed"
+                                    className="text-[0.8438rem] leading-relaxed"
                                     style={{ color: "var(--lc-muted)" }}
                                   >
                                     {point}
@@ -4583,7 +4583,7 @@ function PlaygroundWorkspaceContent({
                       style={{ color: "var(--lc-accent)" }}
                     >
                       <Keyboard size={18} />
-                      <span className="rotate-180 text-[11px] font-medium tracking-widest [writing-mode:vertical-rl]" style={{ color: "var(--lc-text)" }}>
+                      <span className="rotate-180 text-[0.6875rem] font-medium tracking-widest [writing-mode:vertical-rl]" style={{ color: "var(--lc-text)" }}>
                         Console
                       </span>
                       <span
@@ -4653,7 +4653,7 @@ function PlaygroundWorkspaceContent({
                           Problems
                           {diagnostics.length > 0 && (
                             <span
-                              className="inline-flex min-w-[16px] justify-center rounded-full px-1 text-[10px] font-semibold leading-none py-0.5"
+                              className="inline-flex min-w-[16px] justify-center rounded-full px-1 text-[0.625rem] font-semibold leading-none py-0.5"
                               style={{
                                 background: diagnostics.some((d) => d.severity === "error")
                                   ? "var(--lc-red)"
@@ -4672,7 +4672,7 @@ function PlaygroundWorkspaceContent({
                           Debug
                           {breakpoints.size > 0 && (
                             <span
-                              className="inline-flex min-w-[16px] justify-center rounded-full px-1 text-[10px] font-semibold leading-none py-0.5"
+                              className="inline-flex min-w-[16px] justify-center rounded-full px-1 text-[0.625rem] font-semibold leading-none py-0.5"
                               style={{ background: "var(--lc-red)", color: "hsl(var(--destructive-foreground))" }}
                             >
                               {breakpoints.size}
@@ -4707,9 +4707,9 @@ function PlaygroundWorkspaceContent({
                               {testcaseTabs.map((tc) => (
                                 <div
                                   key={tc.id}
-                                  className={`group flex items-center gap-1 pl-3 pr-1 py-1 rounded-full text-[11px] font-bold border transition-colors ${activeTestcaseId === tc.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-muted text-muted-foreground hover:text-foreground"}`}
+                                  className={`group flex items-center gap-1 pl-3 pr-1 py-1 rounded-full text-[0.6875rem] font-semibold border transition-colors ${activeTestcaseId === tc.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-muted text-muted-foreground hover:text-foreground"}`}
                                 >
-                                  <Button variant="bare" size="bare" onClick={() => setActiveTestcaseId(tc.id)} className="bg-transparent border-0 p-0 font-bold text-inherit">
+                                  <Button variant="bare" size="bare" onClick={() => setActiveTestcaseId(tc.id)} className="bg-transparent border-0 p-0 font-semibold text-inherit">
                                     {tc.name}
                                   </Button>
                                   {testcaseTabs.length > 1 && (
@@ -4738,7 +4738,7 @@ function PlaygroundWorkspaceContent({
                                   setTestcaseTabs((prev) => [...prev, { id: newId, name: `Case ${prev.length + 1}`, value: "" }]);
                                   setActiveTestcaseId(newId);
                                 }}
-                                className="px-2 py-1 rounded-full text-[11px] font-bold border border-dashed"
+                                className="px-2 py-1 rounded-full text-[0.6875rem] font-semibold border border-dashed"
                                 style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border)" }}
                               >
                                 + Add
@@ -4747,7 +4747,7 @@ function PlaygroundWorkspaceContent({
                             <div className="lc-io-label flex items-center justify-between">
                               <span>Input — {activePracticeProblem.title} ({activePracticeProblem.difficulty})</span>
                               {activePracticeProblem.link && (
-                                <a href={activePracticeProblem.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-medium hover:underline" style={{ color: "var(--lc-accent)" }}>
+                                <a href={activePracticeProblem.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[0.6875rem] font-medium hover:underline" style={{ color: "var(--lc-accent)" }}>
                                   LeetCode <ExternalLink size={11} />
                                 </a>
                               )}
@@ -4761,9 +4761,9 @@ function PlaygroundWorkspaceContent({
                               }}
                               placeholder="Edit test case… each param on new line, e.g. [2,7,11,15]&#10;9"
                               spellCheck={false}
-                              className="lc-field min-h-[120px] w-full resize-none px-3.5 py-3 font-mono text-[13px] leading-relaxed flex-1 shadow-none hover:border-transparent focus-visible:border-[var(--lc-accent)] focus-visible:bg-[var(--lc-panel-3)]"
+                              className="lc-field min-h-[120px] w-full resize-none px-3.5 py-3 font-mono text-[0.8125rem] leading-relaxed flex-1 shadow-none hover:border-transparent focus-visible:border-[var(--lc-accent)] focus-visible:bg-[var(--lc-panel-3)]"
                             />
-                            <div className="text-[11px] leading-relaxed p-2 rounded-lg border" style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border-soft)", background: "var(--lc-panel-2)" }}>
+                            <div className="text-[0.6875rem] leading-relaxed p-2 rounded-lg border" style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border-soft)", background: "var(--lc-panel-2)" }}>
                               <span style={{ color: "var(--lc-text)" }}>{testcaseTabs.length} case(s)</span> ready — hit <b>Run</b> to execute. Add cases or switch tabs before Run.
                             </div>
                           </>
@@ -4775,11 +4775,11 @@ function PlaygroundWorkspaceContent({
                               onChange={(e) => setStdin(e.target.value)}
                               placeholder="Enter input for your program…"
                               spellCheck={false}
-                              className="lc-field min-h-[120px] w-full resize-none px-3.5 py-3 font-mono text-[13px] leading-relaxed shadow-none hover:border-transparent focus-visible:border-[var(--lc-accent)] focus-visible:bg-[var(--lc-panel-3)]"
+                              className="lc-field min-h-[120px] w-full resize-none px-3.5 py-3 font-mono text-[0.8125rem] leading-relaxed shadow-none hover:border-transparent focus-visible:border-[var(--lc-accent)] focus-visible:bg-[var(--lc-panel-3)]"
                               style={{ height: "calc(100% - 26px)" }}
                             />
                             {activePracticeProblem && (
-                              <div className="text-[11px] p-2 rounded border" style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border-soft)" }}>
+                              <div className="text-[0.6875rem] p-2 rounded border" style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border-soft)" }}>
                                 No sample testcases for this problem — using raw stdin mode.
                               </div>
                             )}
@@ -4802,7 +4802,7 @@ function PlaygroundWorkspaceContent({
                         </div>
                         <div className="flex-1 min-h-[280px] overflow-hidden flex flex-col" style={{ background: "var(--lc-panel)" }}>
                           <div className="px-3 py-2 flex items-center gap-2 shrink-0" style={{ borderBottom: "1px solid var(--lc-border)", background: "var(--lc-panel-2)" }}>
-                            <span className="text-[12px] font-bold" style={{ color: "var(--lc-text)" }}>
+                            <span className="text-[0.75rem] font-semibold" style={{ color: "var(--lc-text)" }}>
                               Practice Library
                             </span>
                           </div>
@@ -4877,7 +4877,7 @@ function PlaygroundWorkspaceContent({
                       style={{ color: "var(--lc-accent)" }}
                     >
                       <GuruAvatar size={22} title={null} />
-                      <span className="rotate-180 text-[11px] font-medium tracking-widest [writing-mode:vertical-rl]" style={{ color: "var(--lc-text)" }}>
+                      <span className="rotate-180 text-[0.6875rem] font-medium tracking-widest [writing-mode:vertical-rl]" style={{ color: "var(--lc-text)" }}>
                         GuruBot
                       </span>
                       <Button variant="bare" size="bare"
@@ -4950,7 +4950,7 @@ function PlaygroundWorkspaceContent({
       >
         {/* Left: cursor + editor info */}
         <div
-          className="flex items-center gap-3 font-mono text-[11px]"
+          className="flex items-center gap-3 font-mono text-[0.6875rem]"
           style={{ color: "var(--lc-muted)" }}
         >
           <span>
@@ -5013,7 +5013,7 @@ function PlaygroundWorkspaceContent({
                   setGuruBotOpen(false);
                 }
               }}
-              className="flex h-full items-center gap-1.5 px-3 text-[11px] font-medium transition-colors hover:text-[color:var(--lc-accent)]"
+              className="flex h-full items-center gap-1.5 px-3 text-[0.6875rem] font-medium transition-colors hover:text-[color:var(--lc-accent)]"
               style={{
                 color:
                   guruBotOpen && !guruBotCollapsed
@@ -5043,7 +5043,7 @@ function PlaygroundWorkspaceContent({
                   prev === "notes" ? "editor" : "notes",
                 );
               }}
-              className="flex h-full items-center gap-1 px-3 text-[11px] font-medium lc-hover"
+              className="flex h-full items-center gap-1 px-3 text-[0.6875rem] font-medium lc-hover"
               style={{
                 color:
                   practiceTab === "notes"
@@ -5073,7 +5073,7 @@ function PlaygroundWorkspaceContent({
                 );
                 openGuruBotPanel();
               }}
-              className="flex h-full items-center gap-1 px-3 text-[11px] font-medium lc-hover"
+              className="flex h-full items-center gap-1 px-3 text-[0.6875rem] font-medium lc-hover"
               style={{ color: "var(--lc-yellow)" }}
               aria-label="Ask GuruBot for a hint"
             >
@@ -5105,11 +5105,11 @@ function PlaygroundWorkspaceContent({
         <div className="absolute top-3 right-3 z-50">
           <Button variant="bare" size="bare"
             onClick={toggleZenMode}
-            className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-bold text-card-foreground shadow-overlay"
+            className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-[0.6875rem] font-semibold text-card-foreground shadow-overlay"
           >
             <Focus size={13} style={{ color: "var(--lc-accent)" }} />
             Exit Zen Mode
-            <span className="ml-1 px-1.5 py-0.5 rounded text-[10px] font-mono" style={{ background: "var(--lc-panel-2)", color: "var(--lc-muted)", border: "1px solid var(--lc-border)" }}>Esc</span>
+            <span className="ml-1 px-1.5 py-0.5 rounded text-[0.625rem] font-mono" style={{ background: "var(--lc-panel-2)", color: "var(--lc-muted)", border: "1px solid var(--lc-border)" }}>Esc</span>
           </Button>
         </div>
       )}
@@ -5161,7 +5161,7 @@ function PlaygroundWorkspaceContent({
                   ? "Edit Template"
                   : "Save as Template"}
             </DialogTitle>
-            <DialogDescription className="text-[13px] leading-relaxed text-muted-foreground">
+            <DialogDescription className="text-[0.8125rem] leading-relaxed text-muted-foreground">
               {editingBuiltinPrefix
                 ? "Update this built-in template's description. Current editor code will be saved as your custom version."
                 : editingTemplate
@@ -5202,7 +5202,7 @@ function PlaygroundWorkspaceContent({
                 rows={2}
               />
             </div>
-            <div className="rounded-lg bg-primary/10 px-3.5 py-2.5 text-[12px] text-primary">
+            <div className="rounded-lg bg-primary/10 px-3.5 py-2.5 text-[0.75rem] text-primary">
               The current editor code will be saved with this template.
             </div>
           </div>

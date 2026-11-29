@@ -20,7 +20,7 @@ export function DifficultyBadge({ difficulty, className }: DifficultyBadgeProps)
     <span
       className={cn(
         badgeVariants({ variant: "outline" }),
-        "gap-1.5 rounded-[5px] px-2 py-[3px] text-[11px] leading-none capitalize",
+        "gap-1.5 rounded-[5px] px-2 py-[3px] text-[0.6875rem] leading-none capitalize",
         DIFFICULTY_STYLES[difficulty],
         className,
       )}
@@ -55,7 +55,7 @@ export function PriorityBadge({ priority, className }: PriorityBadgeProps) {
     <span
       className={cn(
         badgeVariants({ variant: "outline" }),
-        "gap-1 rounded-[5px] px-2 py-[3px] text-[11px] leading-none",
+        "gap-1 rounded-[5px] px-2 py-[3px] text-[0.6875rem] leading-none",
         PRIORITY_STYLES[priority],
         className,
       )}
@@ -76,7 +76,7 @@ export function JavaVersionBadge({ version, className }: JavaVersionBadgeProps) 
     <span
       className={cn(
         badgeVariants({ variant: "outline" }),
-        "rounded-[5px] border-info/25 bg-info/10 px-2 py-[3px] text-[11px] leading-none text-info",
+        "rounded-[5px] border-info/25 bg-info/10 px-2 py-[3px] text-[0.6875rem] leading-none text-info",
         className,
       )}
     >

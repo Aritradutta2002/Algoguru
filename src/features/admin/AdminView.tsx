@@ -189,7 +189,7 @@ export function AdminView() {
               Platform control
             </h1>
 
-            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-[0.9375rem] leading-7 text-muted-foreground">
               Manage user accounts, monitor platform growth, and oversee roles. This dashboard is
               for authorized administrators only.
             </p>
@@ -342,7 +342,7 @@ function UsersTab({
                       <div className="font-medium text-foreground text-xs truncate">
                         {user.profile?.display_name || "Guest learner"}
                       </div>
-                      <div className="text-[11px] text-muted-foreground truncate">
+                      <div className="text-[0.6875rem] text-muted-foreground truncate">
                         {user.email}
                       </div>
                     </div>
@@ -359,7 +359,7 @@ function UsersTab({
                   ) : (
                     <Badge
                       variant="outline"
-                      className="gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                      className="gap-1.5 border-success/30 bg-success/10 text-success"
                     >
                       <ShieldCheck size={11} /> Active
                     </Badge>
@@ -408,7 +408,7 @@ function UsersTab({
                             variant="outline"
                             size="icon"
                             onClick={() => onUnban(user.id)}
-                            className="h-8 w-8 border-obsidian-border bg-obsidian-pane hover:bg-obsidian-elevated text-emerald-400 hover:text-emerald-300"
+                            className="h-8 w-8 border-obsidian-border bg-obsidian-pane hover:bg-obsidian-elevated text-success hover:text-success"
                             aria-label="Unban user"
                           >
                             <ShieldCheck size={14} />

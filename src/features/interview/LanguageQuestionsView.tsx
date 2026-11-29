@@ -163,7 +163,7 @@ const _QuestionCard = ({
             aria-label={isDone ? "Mark as not learned" : "Mark as learned"}
             className={`mt-1 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
               isDone
-                ? "bg-success border-success text-white shadow-sm"
+                ? "bg-success border-success text-success-foreground"
                 : "border-border/50 hover:border-success/60 bg-card hover:bg-success/10"
             }`}
           >
@@ -172,10 +172,10 @@ const _QuestionCard = ({
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="text-[11px] font-mono font-medium text-muted-foreground bg-muted/30 px-2 py-0.5 rounded-md">
+              <span className="text-[0.6875rem] font-mono font-medium text-muted-foreground bg-muted/30 px-2 py-0.5 rounded-md">
                 Q{String(entry.index + 1).padStart(2, "0")}
               </span>
-              <span className="text-[10px] font-semibold text-muted-foreground/70 flex items-center gap-1">
+              <span className="text-[0.625rem] font-semibold text-muted-foreground/70 flex items-center gap-1">
                 {topic.icon} {topic.title}
               </span>
               {meta.difficulty && <CppDifficultyBadge difficulty={meta.difficulty} />}
@@ -184,12 +184,12 @@ const _QuestionCard = ({
               )}
               {extraMeta}
               {isDone && (
-                <Badge className="text-[10px] font-bold bg-success/10 text-success rounded-full border-transparent">
+                <Badge className="text-[0.625rem] font-semibold bg-success/10 text-success rounded-full border-transparent">
                   Learned
                 </Badge>
               )}
               {hasNote && (
-                <Badge className="text-[10px] font-bold bg-warning/10 text-warning rounded-full border-transparent">
+                <Badge className="text-[0.625rem] font-semibold bg-warning/10 text-warning rounded-full border-transparent">
                   Note Added
                 </Badge>
               )}
@@ -197,7 +197,7 @@ const _QuestionCard = ({
 
             <Link href={detailPath} className="group/title block">
               <h3
-                className={`text-[19px] font-bold leading-[1.5] mb-2.5 transition-colors group-hover/title:text-primary ${
+                className={`text-[1.1875rem] font-semibold leading-[1.5] mb-2.5 transition-colors group-hover/title:text-primary ${
                   isDone ? "opacity-40 line-through text-foreground" : "text-foreground"
                 }`}
               >
@@ -207,7 +207,7 @@ const _QuestionCard = ({
 
             {question.explanation && (
               <p
-                className={`text-[14.5px] leading-[1.75] mb-4 ${
+                className={`text-[0.9062rem] leading-[1.75] mb-4 ${
                   isDone ? "opacity-40" : "text-muted-foreground"
                 }`}
               >
@@ -222,9 +222,9 @@ const _QuestionCard = ({
                 size="sm"
                 onClick={() => onToggleView(question.id, "theory")}
                 aria-expanded={activeView === "theory"}
-                className={`h-auto px-4 py-2 min-h-[36px] text-[13px] font-semibold ${
+                className={`h-auto px-4 py-2 min-h-[36px] text-[0.8125rem] font-semibold ${
                   activeView === "theory"
-                    ? "shadow-md shadow-primary/20"
+                    ? ""
                     : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
@@ -239,9 +239,9 @@ const _QuestionCard = ({
                   size="sm"
                   onClick={() => onToggleView(question.id, "code")}
                   aria-expanded={activeView === "code"}
-                  className={`h-auto px-4 py-2 min-h-[36px] text-[13px] font-semibold ${
+                  className={`h-auto px-4 py-2 min-h-[36px] text-[0.8125rem] font-semibold ${
                     activeView === "code"
-                      ? "bg-accent text-accent-foreground shadow-md shadow-accent/20"
+                      ? "bg-accent text-accent-foreground"
                       : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
@@ -258,7 +258,7 @@ const _QuestionCard = ({
                 aria-label={
                   hasNote ? "Edit note for this question" : "Add note for this question"
                 }
-                className={`h-auto px-4 py-2 min-h-[36px] text-[13px] font-semibold ${
+                className={`h-auto px-4 py-2 min-h-[36px] text-[0.8125rem] font-semibold ${
                   hasNote
                     ? "bg-warning/15 text-warning hover:bg-warning/25 hover:text-warning"
                     : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -281,7 +281,7 @@ const _QuestionCard = ({
                 asChild
                 variant="ghost"
                 size="sm"
-                className="h-auto px-3.5 py-2 min-h-[36px] bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground text-[12px] font-semibold"
+                className="h-auto px-3.5 py-2 min-h-[36px] bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground text-[0.75rem] font-semibold"
               >
                 <Link
                   href={detailPath}
@@ -312,7 +312,7 @@ const _QuestionCard = ({
                 </div>
               )}
               {activeView === "code" && question.code && (
-                <div className="rounded-xl overflow-hidden shadow-lg border border-border/30">
+                <div className="rounded-xl overflow-hidden border border-border/30">
                   <CodeBlock
                     language={question.codeLanguage || codeLanguage}
                     code={question.code}
@@ -688,7 +688,7 @@ export function LanguageQuestionsView({
               <div className="min-w-0">
                 <nav
                   aria-label="Breadcrumb"
-                  className="hidden md:flex items-center gap-1 text-[10px] text-muted-foreground/70 font-mono mb-0.5"
+                  className="hidden md:flex items-center gap-1 text-[0.625rem] text-muted-foreground/70 font-mono mb-0.5"
                 >
                   <Link href="/" className="hover:text-primary transition-colors">
                     Home
@@ -703,7 +703,7 @@ export function LanguageQuestionsView({
                   <ChevronRight size={9} aria-hidden="true" />
                   <span className="text-foreground/70">{languageLabel}</span>
                 </nav>
-                <h1 className="text-lg md:text-xl font-bold tracking-tight truncate">
+                <h1 className="text-lg md:text-xl font-semibold tracking-tight truncate">
                   {languageLabel} <span className="text-primary">Q&amp;A</span>
                 </h1>
               </div>
@@ -739,7 +739,7 @@ export function LanguageQuestionsView({
               <StickyNote size={14} />
               <span className="hidden sm:inline">Notes</span>
               {Object.keys(notesMap).length > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-warning/20 text-warning text-[11px] font-bold">
+                <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-warning/20 text-warning text-[0.6875rem] font-semibold">
                   {Object.keys(notesMap).length}
                 </span>
               )}
@@ -810,7 +810,7 @@ export function LanguageQuestionsView({
               type="button"
               onClick={() => handleFilterClick(filter.id)}
               aria-pressed={activeFilter === filter.id}
-              className={`px-3.5 py-1.5 min-h-[34px] rounded-full text-[12.5px] font-semibold border whitespace-nowrap shrink-0 transition-all ${
+              className={`px-3.5 py-1.5 min-h-[34px] rounded-full text-[0.7812rem] font-semibold border whitespace-nowrap shrink-0 transition-all ${
                 activeFilter === filter.id
                   ? "bg-primary text-primary-foreground border-primary shadow-sm shadow-primary/20"
                   : "bg-muted/30 border-border/40 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -823,14 +823,14 @@ export function LanguageQuestionsView({
                 ` (${bookmarkedIds.length})`}
             </Button>
           ))}
-          <span className="text-[11px] font-mono text-muted-foreground/60 whitespace-nowrap shrink-0 ml-1">
+          <span className="text-[0.6875rem] font-mono text-muted-foreground/60 whitespace-nowrap shrink-0 ml-1">
             {filteredEntries.length} of {totalQuestions} questions
           </span>
           {hasActiveFilters && (
             <Button variant="bare" size="bare"
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[34px] rounded-full text-[12px] font-semibold text-destructive border border-destructive/30 bg-destructive/5 hover:bg-destructive/10 whitespace-nowrap shrink-0 transition-all"
+              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[34px] rounded-full text-[0.75rem] font-semibold text-destructive border border-destructive/30 bg-destructive/5 hover:bg-destructive/10 whitespace-nowrap shrink-0 transition-all"
             >
               <X size={12} /> Clear Filters
             </Button>
@@ -844,7 +844,7 @@ export function LanguageQuestionsView({
             <div className="p-4">
               <h2 className="text-xs font-semibold text-muted-foreground mb-3 flex items-center justify-between">
                 <span>Topics</span>
-                <span className="text-[10px] bg-muted/50 px-2 py-0.5 rounded-full text-foreground/80 lowercase tracking-normal font-mono">
+                <span className="text-[0.625rem] bg-muted/50 px-2 py-0.5 rounded-full text-foreground/80 lowercase tracking-normal font-mono">
                   {doneCount}/{totalQuestions}
                 </span>
               </h2>
@@ -863,7 +863,7 @@ export function LanguageQuestionsView({
                   <span className="text-base" aria-hidden="true">
                     📚
                   </span>
-                  <span className="text-[13px] font-semibold">All Topics</span>
+                  <span className="text-[0.8125rem] font-semibold">All Topics</span>
                 </div>
               </Button>
 
@@ -891,10 +891,10 @@ export function LanguageQuestionsView({
                         <span className="text-base shrink-0" aria-hidden="true">
                           {topic.icon}
                         </span>
-                        <span className="text-[12.5px] font-semibold truncate flex-1 leading-tight">
+                        <span className="text-[0.7812rem] font-semibold truncate flex-1 leading-tight">
                           {topic.title}
                         </span>
-                        <span className="text-[10px] font-mono text-muted-foreground/60 shrink-0">
+                        <span className="text-[0.625rem] font-mono text-muted-foreground/60 shrink-0">
                           {topicDone}/{topicTotal}
                         </span>
                       </div>
@@ -922,10 +922,10 @@ export function LanguageQuestionsView({
               {!user && !authLoading && (
                 <Alert className="rounded-2xl border-warning/30 bg-warning/5 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <AlertTitle className="text-sm font-bold text-warning mb-1">
+                    <AlertTitle className="text-sm font-semibold text-warning mb-1">
                       Your progress isn&apos;t being saved
                     </AlertTitle>
-                    <AlertDescription className="text-[13px] text-muted-foreground leading-relaxed">
+                    <AlertDescription className="text-[0.8125rem] text-muted-foreground leading-relaxed">
                       Sign in to save your completed questions, bookmarks and personal notes
                       across devices.
                     </AlertDescription>
@@ -933,7 +933,7 @@ export function LanguageQuestionsView({
                   <Button
                     type="button"
                     onClick={() => router.push("/auth")}
-                    className="rounded-lg bg-warning text-warning-foreground font-bold text-sm shrink-0 hover:bg-warning/90 min-h-[40px] px-6"
+                    className="rounded-lg bg-warning text-warning-foreground font-semibold text-sm shrink-0 hover:bg-warning/90 min-h-[40px] px-6"
                   >
                     Sign In
                   </Button>
@@ -945,10 +945,10 @@ export function LanguageQuestionsView({
                   <div className="w-16 h-16 rounded-full bg-muted/30 flex items-center justify-center mb-6">
                     <Search size={28} className="text-muted-foreground/50" />
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-2">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">
                     No questions found
                   </h3>
-                  <p className="text-[15px] text-muted-foreground max-w-sm">
+                  <p className="text-[0.9375rem] text-muted-foreground max-w-sm">
                     Try a different search or clear your filters.
                   </p>
                   {hasActiveFilters && (
@@ -974,10 +974,10 @@ export function LanguageQuestionsView({
                       {group.topic.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h2 className="text-[20px] font-bold tracking-tight text-foreground leading-tight">
+                      <h2 className="text-[1.25rem] font-semibold tracking-tight text-foreground leading-tight">
                         {group.topic.title}
                       </h2>
-                      <p className="text-[13px] text-muted-foreground mt-0.5">
+                      <p className="text-[0.8125rem] text-muted-foreground mt-0.5">
                         {group.entries.length} question
                         {group.entries.length !== 1 ? "s" : ""}
                         {selectedTopic && ` · filtered from ${group.topic.questions.length}`}
@@ -1022,7 +1022,7 @@ export function LanguageQuestionsView({
           <div className="flex items-center gap-2.5">
             <BookOpen size={18} className="text-primary" aria-hidden="true" />
             <div>
-              <SheetTitle className="text-[15px] font-bold tracking-tight">
+              <SheetTitle className="text-[0.9375rem] font-semibold tracking-tight">
                 Topics
               </SheetTitle>
               <SheetDescription className="sr-only">
@@ -1059,7 +1059,7 @@ export function LanguageQuestionsView({
                 <span className="text-xl" aria-hidden="true">
                   📚
                 </span>
-                <span className="text-[14px] font-semibold">All Topics</span>
+                <span className="text-[0.875rem] font-semibold">All Topics</span>
               </div>
             </Button>
 
@@ -1087,10 +1087,10 @@ export function LanguageQuestionsView({
                     <span className="text-xl leading-none" aria-hidden="true">
                       {topic.icon}
                     </span>
-                    <span className="text-[14px] font-semibold truncate flex-1">
+                    <span className="text-[0.875rem] font-semibold truncate flex-1">
                       {topic.title}
                     </span>
-                    <span className="text-[11px] font-mono text-muted-foreground/60 shrink-0">
+                    <span className="text-[0.6875rem] font-mono text-muted-foreground/60 shrink-0">
                       {topicDone}/{topicTotal}
                     </span>
                   </div>

@@ -117,13 +117,13 @@ const QuestionCard = memo(function QuestionCard({
           </Button>
 
           <div className="min-w-0 flex-1">
-            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[0.6875rem] text-muted-foreground">
               <span className="font-mono font-semibold text-primary">
                 Q{number}
               </span>
               <Badge
                 variant="outline"
-                className="rounded-md border-border/50 bg-muted/60 px-1.5 py-0.5 text-[11px] text-muted-foreground"
+                className="rounded-md border-border/50 bg-muted/60 px-1.5 py-0.5 text-[0.6875rem] text-muted-foreground"
               >
                 {topic.icon} {topic.shortTitle}
               </Badge>
@@ -135,7 +135,7 @@ const QuestionCard = memo(function QuestionCard({
                 <Badge
                   key={v}
                   variant="outline"
-                  className="rounded-md border-info/25 bg-info/10 px-1.5 py-0.5 text-[11px] text-info"
+                  className="rounded-md border-info/25 bg-info/10 px-1.5 py-0.5 text-[0.6875rem] text-info"
                 >
                   {v}
                 </Badge>
@@ -144,7 +144,7 @@ const QuestionCard = memo(function QuestionCard({
 
             <Link
               href={`${BACKEND_QUESTIONS_PATH}/${slug}`}
-              className="cjq-list-title block text-[15px] font-semibold leading-snug text-foreground transition-colors hover:text-primary"
+              className="cjq-list-title block text-[0.9375rem] font-semibold leading-snug text-foreground transition-colors hover:text-primary"
             >
               {question.question}
             </Link>
@@ -155,7 +155,7 @@ const QuestionCard = memo(function QuestionCard({
                   <Badge
                     key={tag}
                     variant="outline"
-                    className="rounded border-border/40 px-1.5 py-0.5 text-[10px] text-muted-foreground font-normal"
+                    className="rounded border-border/40 px-1.5 py-0.5 text-[0.625rem] text-muted-foreground font-normal"
                   >
                     {tag}
                   </Badge>
@@ -237,7 +237,7 @@ const QuestionCard = memo(function QuestionCard({
                   <>
                     <BackendAnswer answer={question.answer} />
                     <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-3">
-                      <p className="text-[13px] font-medium text-primary">
+                      <p className="text-[0.8125rem] font-medium text-primary">
                         Interviewer is testing
                       </p>
                       <p className="mt-1 text-sm text-foreground">
@@ -567,7 +567,7 @@ export default function BackendQuestionsView({
 
         {relatedPractice.length > 0 && (
           <section className="mt-8 rounded-2xl border border-warning/25 bg-warning/5 p-5">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
               <Dumbbell className="h-4 w-4 text-warning" />
               Practice this topic
             </h2>

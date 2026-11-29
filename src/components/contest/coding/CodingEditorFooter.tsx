@@ -33,9 +33,9 @@ const SAVE_ICONS = {
 } as const;
 
 const SAVE_TONES = {
-  Saved: "text-emerald-600 dark:text-emerald-400",
+  Saved: "text-success dark:text-success",
   Saving: "text-muted-foreground",
-  Unsaved: "text-amber-600 dark:text-amber-400",
+  Unsaved: "text-warning dark:text-warning",
   "Local draft": "text-muted-foreground",
 } as const;
 

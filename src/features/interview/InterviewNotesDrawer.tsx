@@ -71,10 +71,10 @@ export function InterviewNotesDrawer({
                   <StickyNote size={18} className="text-primary" />
                 </div>
                 <div>
-                  <SheetTitle className="text-lg font-bold leading-none">
+                  <SheetTitle className="text-lg font-semibold leading-none">
                     My Notes
                   </SheetTitle>
-                  <SheetDescription className="mt-1 text-[13px] text-muted-foreground">
+                  <SheetDescription className="mt-1 text-[0.8125rem] text-muted-foreground">
                     {entries.length} saved note{entries.length === 1 ? "" : "s"}
                   </SheetDescription>
                 </div>
@@ -114,8 +114,8 @@ export function InterviewNotesDrawer({
                     <div className="w-16 h-16 rounded-full bg-muted/40 flex items-center justify-center mb-6">
                       <StickyNote size={28} className="text-muted-foreground/40" />
                     </div>
-                    <h3 className="text-lg font-bold text-foreground mb-2">No notes yet</h3>
-                    <p className="text-[14.5px] text-muted-foreground max-w-[250px]">
+                    <h3 className="text-lg font-semibold text-foreground mb-2">No notes yet</h3>
+                    <p className="text-[0.9062rem] text-muted-foreground max-w-[250px]">
                       Add notes to questions while studying. They will appear here for review.
                     </p>
                   </div>
@@ -131,12 +131,12 @@ export function InterviewNotesDrawer({
                           {meta.href ? (
                             <Link
                               href={meta.href}
-                              className="font-bold text-[14.5px] leading-snug hover:text-primary transition-colors"
+                              className="font-semibold text-[0.9062rem] leading-snug hover:text-primary transition-colors"
                             >
                               {meta.title}
                             </Link>
                           ) : (
-                            <p className="font-bold text-[14.5px] leading-snug">{meta.title}</p>
+                            <p className="font-semibold text-[0.9062rem] leading-snug">{meta.title}</p>
                           )}
                         </div>
                         <Button variant="bare" size="bare"
@@ -155,7 +155,7 @@ export function InterviewNotesDrawer({
                         </Button>
                         <div className="bg-muted/20 rounded-xl p-4 border border-border/20">
                           <div
-                            className="text-[13.5px] text-foreground/90 prose prose-invert prose-p:leading-relaxed prose-pre:bg-muted/50 max-w-none"
+                            className="text-[0.8438rem] text-foreground/90 prose prose-invert prose-p:leading-relaxed prose-pre:bg-muted/50 max-w-none"
                             dangerouslySetInnerHTML={{ __html: renderNoteMarkdown(note) }}
                           />
                         </div>
@@ -167,7 +167,7 @@ export function InterviewNotesDrawer({
                               onEditNote(id);
                               onClose();
                             }}
-                            className="mt-2.5 text-[11px] font-semibold text-primary hover:underline"
+                            className="mt-2.5 text-[0.6875rem] font-semibold text-primary hover:underline"
                           >
                             Edit note →
                           </Button>

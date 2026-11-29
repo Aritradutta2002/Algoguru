@@ -404,7 +404,7 @@ export function PrimaryNavigation({
             }
             onClick={megaMenu ? clearTimers : undefined}
             className={cn(
-              "header-nav-link group relative inline-flex h-8 items-center gap-2 rounded-lg px-3 text-[13.5px] font-medium leading-none transition-colors duration-150 ease-out select-none whitespace-nowrap",
+              "header-nav-link group relative inline-flex h-8 items-center gap-2 rounded-lg px-3 text-[0.8438rem] font-medium leading-none transition-colors duration-150 ease-out select-none whitespace-nowrap",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
               active
                 ? "bg-foreground/[0.06] text-foreground ring-1 ring-inset ring-obsidian-border/80 [&_svg]:text-foreground"
@@ -417,8 +417,8 @@ export function PrimaryNavigation({
                 aria-label="Contest live"
                 className="relative flex h-2 w-2 shrink-0"
               >
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-warning opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-warning" />
               </span>
             )}
           </Link>
@@ -472,10 +472,10 @@ export function PrimaryNavigation({
                   onMouseLeave={scheduleClose}
                 >
                   <div className="mb-1 flex items-center justify-between px-2.5 pt-1">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                    <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                       {label}
                     </span>
-                    <span className="text-[11px] text-muted-foreground/70">
+                    <span className="text-[0.6875rem] text-muted-foreground/70">
                       Quick links
                     </span>
                   </div>
@@ -492,7 +492,7 @@ export function PrimaryNavigation({
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-1">
-                            <p className="truncate text-[13px] font-medium text-foreground">
+                            <p className="truncate text-[0.8125rem] font-medium text-foreground">
                               {entry.title}
                             </p>
                             <ArrowUpRight
@@ -532,7 +532,7 @@ export function PrimaryNavigation({
                 aria-label="More navigation options"
                 aria-expanded={moreOpen}
                 className={cn(
-                  "header-nav-link group relative inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13.5px] font-medium leading-none transition-colors duration-150 ease-out select-none whitespace-nowrap cursor-pointer",
+                  "header-nav-link group relative inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[0.8438rem] font-medium leading-none transition-colors duration-150 ease-out select-none whitespace-nowrap cursor-pointer",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
                   isOverflowActive
                     ? "bg-foreground/[0.06] text-foreground ring-1 ring-inset ring-obsidian-border/80 [&_svg]:text-foreground"
@@ -553,8 +553,8 @@ export function PrimaryNavigation({
                     aria-label="Contest live"
                     className="relative flex h-2 w-2 shrink-0 ml-0.5"
                   >
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-warning opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-warning" />
                   </span>
                 )}
               </Button>
@@ -598,8 +598,8 @@ export function PrimaryNavigation({
                             aria-label="Contest live"
                             className="relative flex h-2 w-2 shrink-0"
                           >
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-warning opacity-75" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-warning" />
                           </span>
                         )}
                       </Link>
@@ -679,7 +679,7 @@ export function MobileNavigationMenu({
         aria-labelledby="header-navigation-menu-title"
         aria-describedby="header-navigation-menu-description"
         showClose={false}
-        className="ag-theme header-menu-sheet fixed inset-x-0 top-16 bottom-0 z-50 flex h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-y-auto border-t border-obsidian-border bg-obsidian-pane p-4 text-foreground shadow-2xl sm:left-auto sm:w-80 sm:border-l"
+        className="ag-theme header-menu-sheet fixed inset-x-0 top-16 bottom-0 z-50 flex h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-y-auto border-t border-obsidian-border bg-obsidian-pane p-4 text-foreground shadow-overlay sm:left-auto sm:w-80 sm:border-l"
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           (
@@ -728,7 +728,7 @@ export function MobileNavigationMenu({
             )}
             {/* Primary Links */}
             <div className="space-y-1.5">
-              <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/75">
+              <p className="px-3 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-muted-foreground/75">
                 Navigation
               </p>
               <div className="flex flex-col gap-1">
@@ -743,7 +743,7 @@ export function MobileNavigationMenu({
                       onClick={onClose}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "header-mobile-link flex min-h-[44px] items-center gap-2.5 rounded-lg border px-3 text-[14px] font-medium transition-colors duration-150 select-none",
+                        "header-mobile-link flex min-h-[44px] items-center gap-2.5 rounded-lg border px-3 text-[0.875rem] font-medium transition-colors duration-150 select-none",
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
                         active
                           ? "border-obsidian-border bg-foreground/[0.06] text-foreground [&_svg]:text-primary shadow-[inset_0_1px_0_hsl(var(--obsidian-specular))]"
@@ -754,8 +754,8 @@ export function MobileNavigationMenu({
                       <span className="flex-1 truncate">{label}</span>
                       {showLiveDot && (
                         <span className="relative flex h-2 w-2 shrink-0">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
-                          <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-warning opacity-75" />
+                          <span className="relative inline-flex h-2 w-2 rounded-full bg-warning" />
                         </span>
                       )}
                     </Link>
@@ -768,7 +768,7 @@ export function MobileNavigationMenu({
 
             {/* Secondary actions inside mobile drawer */}
             <div className="space-y-2">
-              <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/75">
+              <p className="px-3 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-muted-foreground/75">
                 Quick actions
               </p>
               <div className="flex flex-col gap-2">
@@ -794,7 +794,7 @@ export function MobileNavigationMenu({
                       </span>
                       <span>Ask Guru</span>
                     </span>
-                    <kbd className="inline-flex items-center rounded border border-obsidian-border bg-foreground/[0.05] px-1.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
+                    <kbd className="inline-flex items-center rounded border border-obsidian-border bg-foreground/[0.05] px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium text-muted-foreground">
                       ⌘J
                     </kbd>
                   </Button>

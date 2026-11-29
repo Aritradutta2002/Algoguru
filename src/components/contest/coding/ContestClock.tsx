@@ -24,13 +24,13 @@ import { cn } from "@/lib/utils";
 
 const TONE_PILL_CLASSES: Record<TimerUrgencyTone, string> = {
   normal: "bg-surface-panel text-foreground",
-  warn: "bg-surface-panel text-amber-600 ring-1 ring-inset ring-amber-500/40 dark:text-amber-400",
+  warn: "bg-surface-panel text-warning ring-1 ring-inset ring-warning/40 dark:text-warning",
   danger: "bg-destructive/15 text-destructive ring-1 ring-inset ring-destructive/50",
 };
 
 const TONE_ICON_CLASSES: Record<TimerUrgencyTone, string> = {
   normal: "text-primary",
-  warn: "text-amber-600 dark:text-amber-400",
+  warn: "text-warning dark:text-warning",
   danger: "text-destructive",
 };
 
@@ -66,7 +66,7 @@ export function ContestClock({
       <span
         role="timer"
         aria-label="Time remaining"
-        className="font-mono text-sm font-bold tabular-nums tracking-wide"
+        className="font-mono text-sm font-semibold tabular-nums tracking-wide"
       >
         {formatContestClock(remainingSeconds)}
       </span>

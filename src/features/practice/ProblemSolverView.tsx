@@ -461,7 +461,7 @@ function CodeBlockActions({
         <Button variant="bare" size="bare"
           onClick={() => onInsert(codeText)}
           title="Insert this solution into the code editor"
-          className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md transition-colors text-zinc-400 hover:text-zinc-100 hover:bg-foreground/[0.08]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md transition-colors text-[#bbccc0] hover:text-[#f2f5e9] hover:bg-foreground/[0.08]"
         >
           <CornerDownLeft size={13} />
           Insert into editor
@@ -474,10 +474,10 @@ function CodeBlockActions({
           setTimeout(() => setCopied(false), 2000);
         }}
         className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md transition-colors ${
-          copied ? "bg-[#1f3a2a] text-emerald-400" : "text-zinc-400 hover:text-zinc-100 hover:bg-foreground/[0.08]"
+          copied ? "bg-[#1c342a] text-[var(--ag-lime)]" : "text-[#bbccc0] hover:text-[#f2f5e9] hover:bg-foreground/[0.08]"
         }`}
       >
-        {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+        {copied ? <Check size={13} className="text-[var(--ag-lime)]" /> : <Copy size={13} />}
         {copied ? "Copied" : "Copy"}
       </Button>
     </div>
@@ -497,12 +497,12 @@ function CodeBlockShell({
   codeText: string;
 }) {
   return (
-    <div className="my-5 rounded-xl overflow-hidden border border-[#2e2e2e] bg-[#1a1a1a]">
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#232323] border-b border-[#2e2e2e]">
+    <div className="my-5 rounded-xl overflow-hidden border border-[#3b5348] bg-[var(--ag-editor)]">
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[var(--ag-pine)] border-b border-[#3b5348]">
         {toolbarLeft}
         {actions}
       </div>
-      <div className="bg-[#1a1a1a] overflow-x-auto">
+      <div className="bg-[var(--ag-editor)] overflow-x-auto">
         <SyntaxHighlighter
           language={lang}
           style={vscDarkPlus}
@@ -535,7 +535,7 @@ function EditorialCodeBlock({
       lang={lang}
       codeText={codeText}
       toolbarLeft={
-        <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium font-mono tracking-wide uppercase bg-[#2d2d2d] text-zinc-400 border border-[#3a3a3a]">
+        <span className="inline-flex items-center px-2 py-0.5 rounded text-[0.6875rem] font-medium font-mono tracking-wide uppercase bg-[var(--ag-pine)] text-[#bbccc0] border border-[#3b5348]">
           {lang}
         </span>
       }
@@ -598,16 +598,16 @@ function EditorialSolutionBlock({
             <SelectTrigger
               id={languageId}
               aria-label="Solution language"
-              className="h-auto w-auto appearance-none rounded-md border border-[#3a3a3a] bg-[#2d2d2d] py-1 pl-2.5 pr-7 text-[11px] font-medium tracking-wide text-zinc-200 outline-none transition-colors hover:bg-[#333] focus:border-primary/60 focus:ring-0 cursor-pointer"
+              className="h-auto w-auto appearance-none rounded-md border border-[#3b5348] bg-[var(--ag-pine)] py-1 pl-2.5 pr-7 text-[0.6875rem] font-medium tracking-wide text-[#e3ecdc] outline-none transition-colors hover:bg-[#1c342a] focus:border-primary/60 focus:ring-0 cursor-pointer"
             >
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="border-[#3a3a3a] bg-[#232323] text-zinc-100">
+            <SelectContent className="border-[#3b5348] bg-[var(--ag-pine)] text-[#f2f5e9]">
               {languages.map((l) => (
                 <SelectItem
                   key={l.langSlug}
                   value={l.langSlug}
-                  className="bg-[#232323] text-zinc-100"
+                  className="bg-[var(--ag-pine)] text-[#f2f5e9]"
                 >
                   {l.label}
                 </SelectItem>
@@ -615,7 +615,7 @@ function EditorialSolutionBlock({
             </SelectContent>
           </Select>
           {languages.length > 1 && (
-            <span className="hidden sm:inline text-[10px] font-medium text-zinc-500">
+            <span className="hidden sm:inline text-[0.625rem] font-medium text-[#9fb3a0]">
               {languages.length} languages
             </span>
           )}
@@ -1140,7 +1140,7 @@ function CodeEditorPane({
         <div className="solver-panel-header flex shrink-0 items-center justify-between gap-2 border-b border-border px-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <Code className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-            <h2 className="text-[13px] font-semibold">Code</h2>
+            <h2 className="text-[0.8125rem] font-semibold">Code</h2>
             <span className="ml-1 border-l border-border pl-3 text-xs text-muted-foreground">Java 21</span>
           </div>
 
@@ -1360,7 +1360,7 @@ function CodeEditorPane({
         {/* --- Editor Footer --- */}
         <div className="solver-editor-footer flex shrink-0 items-center justify-between gap-3 border-t border-border px-3 py-2">
           <div className="flex items-center gap-2">
-            <label htmlFor="solver-font-size" className="text-[11px] text-muted-foreground">Font size</label>
+            <label htmlFor="solver-font-size" className="text-[0.6875rem] text-muted-foreground">Font size</label>
             <Select
               value={String(editorFontSize)}
               onValueChange={(value) => setEditorFontSize(Number(value))}
@@ -1368,7 +1368,7 @@ function CodeEditorPane({
               <SelectTrigger
                 id="solver-font-size"
                 aria-label="Editor font size"
-                className="h-7 w-auto rounded border border-border bg-card px-1.5 py-0 text-[11px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-7 w-auto rounded border border-border bg-card px-1.5 py-0 text-[0.6875rem] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -1377,7 +1377,7 @@ function CodeEditorPane({
                   <SelectItem
                     key={size}
                     value={String(size)}
-                    className="bg-background text-foreground text-[11px]"
+                    className="bg-background text-foreground text-[0.6875rem]"
                   >
                     {size}px
                   </SelectItem>
@@ -1386,7 +1386,7 @@ function CodeEditorPane({
             </Select>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-1 text-[11px] text-muted-foreground sm:inline-flex" aria-hidden="true">
+            <span className="hidden items-center gap-1 text-[0.6875rem] text-muted-foreground sm:inline-flex" aria-hidden="true">
               Ctrl <span className="text-muted-foreground/50">+</span> Enter
             </span>
             <Button variant="bare" size="bare"
@@ -1516,7 +1516,7 @@ function CodeEditorPane({
                       <div className="flex items-center justify-between gap-3">
                         <span
                           className={cn(
-                            "flex items-center gap-1.5 text-sm font-bold",
+                            "flex items-center gap-1.5 text-sm font-semibold",
                             runResult.status === "compile_error" ? "text-destructive" : "text-warning",
                           )}
                         >
@@ -1640,7 +1640,7 @@ function CodeEditorPane({
                       <div className="space-y-4">
                         <div>
                           <div className="mb-2 text-sm font-semibold text-foreground/90">Input</div>
-                          <div className="w-full rounded-md border border-border bg-muted/30 px-3 py-2.5 font-mono text-[13px] leading-relaxed">
+                          <div className="w-full rounded-md border border-border bg-muted/30 px-3 py-2.5 font-mono text-[0.8125rem] leading-relaxed">
                             {(() => {
                               const lines = (activeTab.value || "").split("\n");
                               const perParam = paramNames.length > 1 && lines.length === paramNames.length;
@@ -1667,7 +1667,7 @@ function CodeEditorPane({
                           <div className="mb-2 text-sm font-semibold text-foreground/90">Output</div>
                           <div
                             className={cn(
-                              "w-full break-all whitespace-pre-wrap rounded-md border px-3 py-2.5 font-mono text-[13px] leading-relaxed",
+                              "w-full break-all whitespace-pre-wrap rounded-md border px-3 py-2.5 font-mono text-[0.8125rem] leading-relaxed",
                               activeStatus.passed || activeStatus.isCustom
                                 ? "border-border/60 bg-muted/40 text-foreground"
                                 : "border-destructive/30 bg-destructive/5 text-destructive",
@@ -1679,7 +1679,7 @@ function CodeEditorPane({
                         {(!activeStatus.passed && !activeStatus.isCustom) && (
                           <div>
                             <div className="mb-2 text-sm font-semibold text-foreground/90">Expected Output</div>
-                            <div className="w-full break-all whitespace-pre-wrap rounded-md border border-border bg-muted/30 px-3 py-2.5 font-mono text-[13px] leading-relaxed text-foreground">
+                            <div className="w-full break-all whitespace-pre-wrap rounded-md border border-border bg-muted/30 px-3 py-2.5 font-mono text-[0.8125rem] leading-relaxed text-foreground">
                               {activeStatus.expected || "(not found)"}
                             </div>
                           </div>
@@ -1755,7 +1755,7 @@ function CodeEditorPane({
 
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <label htmlFor="solver-test-input" className="text-xs font-medium text-foreground">Input</label>
-                    <span id="solver-input-help" className="text-[11px] text-muted-foreground">One argument per line · JSON format</span>
+                    <span id="solver-input-help" className="text-[0.6875rem] text-muted-foreground">One argument per line · JSON format</span>
                   </div>
                   <Textarea
                     id="solver-test-input"
@@ -1769,7 +1769,7 @@ function CodeEditorPane({
                     }}
                     placeholder="Enter custom testcase..."
                     aria-label="Test case input"
-                    className="solver-test-input min-h-28 w-full resize-y rounded-md border border-border bg-muted/30 p-3 font-mono text-[13px] leading-6 text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:bg-muted/30 hover:border-border shadow-none"
+                    className="solver-test-input min-h-28 w-full resize-y rounded-md border border-border bg-muted/30 p-3 font-mono text-[0.8125rem] leading-6 text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:bg-muted/30 hover:border-border shadow-none"
                   />
                 </div>
               </motion.div>
@@ -1800,10 +1800,10 @@ function CodeEditorPane({
               <AlertTriangle className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <DialogTitle className="text-[15px] font-semibold leading-tight text-foreground">
+              <DialogTitle className="text-[0.9375rem] font-semibold leading-tight text-foreground">
                 Reset this file?
               </DialogTitle>
-              <DialogDescription className="mt-1.5 text-[13px] leading-[1.45] text-muted-foreground">
+              <DialogDescription className="mt-1.5 text-[0.8125rem] leading-[1.45] text-muted-foreground">
                 Your changes to this file will be replaced with the starter template. This cannot be undone.
               </DialogDescription>
             </div>
@@ -2290,7 +2290,7 @@ function ProblemDetails({
                 {problem.topicTags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5" aria-label="Problem topics">
                     {problem.topicTags.map((topic) => (
-                      <span key={topic.name} className="rounded bg-muted/70 px-2 py-1 text-[11px] text-muted-foreground">
+                      <span key={topic.name} className="rounded bg-muted/70 px-2 py-1 text-[0.6875rem] text-muted-foreground">
                         {topic.name}
                       </span>
                     ))}
@@ -2436,7 +2436,7 @@ function ProblemDetails({
                   side="right"
                   showClose={false}
                   overlayClassName="z-[100] bg-black/40 backdrop-blur-[2px] duration-200"
-                  className="z-[100] h-full w-full gap-0 overflow-hidden p-0 sm:w-[38vw] sm:max-w-[38vw] sm:min-w-[380px] flex flex-col border-l border-border bg-background shadow-2xl data-[state=open]:duration-200"
+                  className="z-[100] h-full w-full gap-0 overflow-hidden p-0 sm:w-[38vw] sm:max-w-[38vw] sm:min-w-[380px] flex flex-col border-l border-border bg-background shadow-overlay data-[state=open]:duration-200"
                   onEscapeKeyDown={handleFullscreenEscapeKeyDown}
                   onInteractOutside={handleFullscreenInteractOutside}
                   onPointerDownOutside={handleFullscreenInteractOutside}

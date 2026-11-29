@@ -177,46 +177,55 @@ export const BRAND_GLYPH = {
 } as const;
 
 /* ── Colour ─────────────────────────────────────────────────────────────
-   One ramp, three applications. The tile composes the indigo→cyan run on a
-   135° axis; the loader's sweep, node and glow all sample the same stops so
-   the motion can never introduce a colour the static mark doesn't own. */
+   One ramp, three applications. The tile composes the pine→sage run on a
+   135° axis — the landing page's paper/pine/lime world — and the junction
+   node lights lime, the single accent of the redesign. The loader's sweep,
+   node and glow all sample the same stops so the motion can never introduce
+   a colour the static mark doesn't own. */
 
 /** Full ramp — display mark, lockups, app icon, social card. */
 export const BRAND_RAMP = [
-  { offset: "0%", color: "#6366F1" },
-  { offset: "42%", color: "#3B82F6" },
-  { offset: "78%", color: "#22D3EE" },
-  { offset: "100%", color: "#0EA5E9" },
+  { offset: "0%", color: "#1C3A2D" },
+  { offset: "45%", color: "#244538" },
+  { offset: "78%", color: "#35624B" },
+  { offset: "100%", color: "#4C8265" },
 ] as const;
 
 /**
- * Full-colour tile ramp. Four stops from electric indigo through cobalt to a
- * clean sky cyan — no near-black stop, so the glyph keeps its contrast at
+ * Full-colour tile ramp. Four stops from pine through deep sage to a lifted
+ * sage edge — no near-black stop (the adversarial test enforces a luminance
+ * floor), so the glyph keeps its contrast at
  * every size and the tile reads as one material rather than a corner smudge.
  */
 export const BRAND_BADGE_STOPS = BRAND_RAMP;
 
 /**
  * High-contrast compact ramp for 16–32px browser tab icons: one tighter
- * indigo→cobalt run, which survives the antialiasing of a 16px raster.
+ * pine→sage run, which survives the antialiasing of a 16px raster.
  */
 export const BRAND_BADGE_STOPS_COMPACT = [
-  { offset: "0%", color: "#7C7CFF" },
-  { offset: "52%", color: "#4F63FF" },
-  { offset: "100%", color: "#2E4BF5" },
+  { offset: "0%", color: "#1C3A2D" },
+  { offset: "52%", color: "#2B5C46" },
+  { offset: "100%", color: "#3F7458" },
 ] as const;
 
-/** Glyph ramp: porcelain at the apex to slate at the feet, so the A reads as lit. */
+/** Glyph ramp: porcelain at the apex to warm paper at the feet, so the A reads as lit. */
 export const BRAND_GLYPH_STOPS = [
   { offset: "0%", color: "#FFFFFF" },
-  { offset: "58%", color: "#F1F5F9" },
-  { offset: "100%", color: "#DCE4EE" },
+  { offset: "58%", color: "#F4F8EC" },
+  { offset: "100%", color: "#E3ECD9" },
 ] as const;
 
-export const BRAND_INK = "#070709";
-export const BRAND_BLUE = "#3B82F6";
-export const BRAND_ACCENT = "#22D3EE";
-export const BRAND_ACCENT_DEEP = "#0EA5E9";
+export const BRAND_INK = "#12211B";
+/**
+ * Sage brand accent (hsl(152 38% 25%)) — the "Guru" wordmark tint on light
+ * ground and the junction fill on the reverse (white-tile) mark. Kept under
+ * its historical name so existing imports keep working.
+ */
+export const BRAND_BLUE = "#285841";
+/** The lime junction (--ag-lime): the one deliberate accent of the redesign. */
+export const BRAND_ACCENT = "#D6F477";
+export const BRAND_ACCENT_DEEP = "#9FC46A";
 
 export const WORDMARK_FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
 

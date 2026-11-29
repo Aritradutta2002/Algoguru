@@ -47,7 +47,7 @@ function CopyButton({ text }: { text: string }) {
       variant="outline"
       size="sm"
       onClick={handleCopy}
-      className={`h-8 gap-1.5 px-3 text-xs ${copied ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/15" : "hover:bg-foreground/[0.05]"}`}
+      className={`h-8 gap-1.5 px-3 text-xs ${copied ? "bg-success/10 border-success/30 text-success hover:bg-success/15" : "hover:bg-foreground/[0.05]"}`}
     >
       {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? "Copied" : "Copy"}
     </Button>
@@ -102,7 +102,7 @@ export function SupportModal({ onClose }: { onClose: () => void }) {
           event.preventDefault();
           returnFocusRef.current?.focus();
         }}
-        className="flex w-full max-w-[560px] flex-col gap-0 overflow-hidden rounded-[0.875rem] border border-obsidian-border bg-obsidian-pane p-0 shadow-2xl sm:p-0"
+        className="flex w-full max-w-[560px] flex-col gap-0 overflow-hidden rounded-[0.875rem] border border-obsidian-border bg-obsidian-pane p-0 shadow-overlay sm:p-0"
         style={{ maxHeight: "92vh" }}
       >
           <div className="relative z-10 flex items-start justify-between border-b border-obsidian-border p-5">
@@ -152,8 +152,8 @@ export function SupportModal({ onClose }: { onClose: () => void }) {
                           <div className="w-12 h-12 mx-auto rounded-lg bg-obsidian-elevated border border-obsidian-border flex items-center justify-center text-xl">🎉</div>
                           <h3 className="text-base font-semibold text-foreground">Huge thanks!</h3>
                           <p className="text-sm text-muted-foreground px-6">Your support fuels new features and high-quality content.</p>
-                          <Badge variant="outline" className="inline-flex items-center gap-2 px-3 py-1.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-500 text-xs font-medium">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Closing…
+                          <Badge variant="outline" className="inline-flex items-center gap-2 px-3 py-1.5 border-success/30 bg-success/10 text-success text-xs font-medium">
+                            <span className="w-1.5 h-1.5 rounded-full bg-success" /> Closing…
                           </Badge>
                         </div>
                       ) : (
@@ -278,7 +278,7 @@ export function SupportModal({ onClose }: { onClose: () => void }) {
             </div>
 
             <div className="px-5 py-3 bg-obsidian-elevated border-t border-obsidian-border flex items-center justify-center gap-2 text-xs text-muted-foreground">
-              <Shield size={12} className="text-emerald-500" /> 100% used for platform maintenance
+              <Shield size={12} className="text-success" /> 100% used for platform maintenance
             </div>
           </Tabs>
       </DialogContent>

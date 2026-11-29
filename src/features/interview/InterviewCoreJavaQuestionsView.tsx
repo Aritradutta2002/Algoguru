@@ -629,7 +629,7 @@ export default function InterviewCoreJavaQuestionsView({
               </Button>
               <div className="flex items-center gap-3 min-w-0">
                 <div className="min-w-0">
-                  <h1 className="text-lg md:text-xl font-bold tracking-tight truncate">
+                  <h1 className="text-lg md:text-xl font-semibold tracking-tight truncate">
                     Core Java <span className="text-primary">Q&amp;A</span>
                   </h1>
                 </div>
@@ -940,7 +940,7 @@ export default function InterviewCoreJavaQuestionsView({
             <div className="flex items-center gap-2.5">
               <BookOpen size={18} className="text-primary" />
               <div>
-                <SheetTitle className="text-[15px] font-bold tracking-tight">
+                <SheetTitle className="text-[0.9375rem] font-semibold tracking-tight">
                   Knowledge Areas
                 </SheetTitle>
                 <SheetDescription className="sr-only">

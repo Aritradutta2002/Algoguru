@@ -1,5 +1,18 @@
 "use client";
+import Link from "next/link";
+import {
+  AlertCircle,
+  AlertTriangle,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  Copy,
+  Info,
+} from "lucide-react";
+
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 /**
  * Shared page-level primitives.
@@ -75,11 +88,11 @@ export function PageHeader({
           {eyebrow && (
             <p className="lp-kicker mb-3">{eyebrow}</p>
           )}
-          <h1 className="text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
+          <h1 className="font-display text-3xl font-[650] leading-[1.08] tracking-[-0.04em] text-balance text-foreground md:text-4xl">
             {title}
           </h1>
           {description && (
-            <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-2xl text-pretty text-[0.9375rem] leading-7 text-muted-foreground">
               {description}
             </p>
           )}
@@ -124,12 +137,12 @@ export function Section({
         <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="min-w-0">
             {title && (
-              <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground md:text-2xl">
+              <h2 className="font-display text-xl font-[650] leading-[1.2] tracking-[-0.03em] text-foreground md:text-2xl">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="mt-1.5 max-w-2xl text-[15px] leading-6 text-muted-foreground">
+              <p className="mt-1.5 max-w-2xl text-pretty text-[0.9375rem] leading-7 text-muted-foreground">
                 {description}
               </p>
             )}
@@ -192,7 +205,7 @@ export function StatCard({
       {...props}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[13px] text-muted-foreground">{label}</span>
+        <span className="text-[0.8125rem] leading-5 text-muted-foreground">{label}</span>
         {icon && (
           <span className="text-muted-foreground/70" aria-hidden="true">
             {icon}
@@ -238,7 +251,7 @@ export function EmptyState({
         </div>
       )}
       <div className="space-y-1">
-        <p className="text-[15px] font-semibold text-foreground">{title}</p>
+        <p className="text-[0.9375rem] font-semibold text-foreground">{title}</p>
         {description && (
           <p className="mx-auto max-w-sm text-sm leading-6 text-muted-foreground">
             {description}
@@ -304,7 +317,7 @@ export function SegmentedControl<T extends string>({
               aria-controls={undefined}
               className={cn(
                 "inline-flex items-center justify-center gap-1.5 rounded-md font-medium transition-colors",
-                size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[13px]",
+                size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[0.8125rem]",
                 fullWidth && "flex-1",
                 active
                   ? "bg-foreground/[0.08] text-foreground shadow-none data-[state=active]:bg-foreground/[0.08] data-[state=active]:text-foreground data-[state=active]:shadow-none"
@@ -350,7 +363,7 @@ export const Pill = React.forwardRef<
     ref={ref}
     type="button"
     className={cn(
-      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
+      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors max-sm:min-h-11",
       active
         ? "border-obsidian-border bg-foreground/[0.08] text-foreground"
         : "border-obsidian-border bg-obsidian-pane text-muted-foreground hover:bg-obsidian-elevated hover:text-foreground",
@@ -394,6 +407,388 @@ export function Field({
       ) : hint ? (
         <p className="text-xs text-muted-foreground">{hint}</p>
       ) : null}
+    </div>
+  );
+}
+
+/* ─── Callout (content note / tip / warning) ─────────────────────── */
+
+export type CalloutTone = "info" | "success" | "warning" | "destructive";
+
+export interface CalloutProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
+  /** Colour role for the border, tint, label and icon. Defaults to "info". */
+  tone?: CalloutTone;
+  /** Mono uppercase label above the body (e.g. "Note"). Omit for body-only callouts. */
+  label?: React.ReactNode;
+  /** Replaces the default tone icon. Pass a `size-4` icon. */
+  icon?: React.ReactNode;
+  children: React.ReactNode;
+}
+
+const CALLOUT_TONES: Record<
+  CalloutTone,
+  { frame: string; ink: string; icon: React.ReactNode }
+> = {
+  info: {
+    frame: "border-info/25 bg-info/[0.07]",
+    ink: "text-info",
+    icon: <Info className="size-4" aria-hidden="true" />,
+  },
+  success: {
+    frame: "border-success/25 bg-success/[0.07]",
+    ink: "text-success",
+    icon: <CheckCircle2 className="size-4" aria-hidden="true" />,
+  },
+  warning: {
+    frame: "border-warning/25 bg-warning/[0.07]",
+    ink: "text-warning",
+    icon: <AlertTriangle className="size-4" aria-hidden="true" />,
+  },
+  destructive: {
+    frame: "border-destructive/25 bg-destructive/[0.07]",
+    ink: "text-destructive",
+    icon: <AlertCircle className="size-4" aria-hidden="true" />,
+  },
+};
+
+export function Callout({
+  tone = "info",
+  label,
+  icon,
+  className,
+  children,
+  ...props
+}: CalloutProps) {
+  const styles = CALLOUT_TONES[tone];
+  return (
+    <aside
+      className={cn(
+        "my-5 flex items-start gap-3 rounded-[0.875rem] border p-4 text-sm leading-6",
+        styles.frame,
+        className,
+      )}
+      {...props}
+    >
+      <span
+        className={cn("mt-0.5 inline-flex size-4 shrink-0", styles.ink)}
+        aria-hidden="true"
+      >
+        {icon ?? styles.icon}
+      </span>
+      <div className="min-w-0">
+        {label && (
+          <p
+            className={cn(
+              "font-mono text-[0.72rem] font-medium uppercase tracking-[0.08em]",
+              styles.ink,
+            )}
+          >
+            {label}
+          </p>
+        )}
+        <div className={cn("text-foreground/90", label && "mt-1")}>{children}</div>
+      </div>
+    </aside>
+  );
+}
+
+/* ─── List row (landing `ag-track` style) ───────────────────────── */
+
+export interface ListRowProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
+  /** Renders the whole row as a Next.js link: hover tint plus a trailing arrow. */
+  href?: string;
+  /** Leading icon tile content, e.g. `<Layers size={17} aria-hidden="true" />`. */
+  icon?: React.ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** Secondary column: a short label over a value (e.g. "Playlist" / "Arrays, Graphs"). */
+  meta?: { label?: React.ReactNode; value?: React.ReactNode };
+  /** Row actions (icon buttons) rendered instead of the trailing arrow. */
+  actions?: React.ReactNode;
+  /** Heading element for the title. Defaults to "h3". */
+  titleAs?: "h2" | "h3" | "h4";
+}
+
+export function ListRow({
+  href,
+  icon,
+  title,
+  description,
+  meta,
+  actions,
+  titleAs = "h3",
+  className,
+  ...props
+}: ListRowProps) {
+  const Title = titleAs;
+  const hasIcon = icon != null;
+  const trailing =
+    actions ??
+    (href ? (
+      <ArrowRight
+        size={18}
+        className="text-primary transition-transform duration-150 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    ) : null);
+
+  const body = (
+    <>
+      {hasIcon && (
+        <span
+          className="grid size-10 place-items-center rounded-[0.45rem] bg-[var(--ag-tint)] text-primary"
+          aria-hidden="true"
+        >
+          {icon}
+        </span>
+      )}
+      <div className={cn("min-w-0", hasIcon ? "col-start-2" : "col-start-1")}>
+        <Title className="font-display text-[1.05rem] font-[650] text-foreground">
+          {title}
+        </Title>
+        {description && (
+          <p className="mt-1 max-w-[68ch] text-[0.875rem] leading-[1.55] text-muted-foreground">
+            {description}
+          </p>
+        )}
+      </div>
+      {meta && (
+        <span
+          className={cn(
+            "row-start-2 text-[0.77rem] text-muted-foreground md:row-start-1",
+            hasIcon ? "col-start-2 md:col-start-3" : "col-start-1 md:col-start-2",
+          )}
+        >
+          {meta.label && (
+            <span className="block font-[650] text-primary">{meta.label}</span>
+          )}
+          {meta.value}
+        </span>
+      )}
+      {trailing && (
+        <span
+          className={cn(
+            "row-start-1 flex items-center justify-end gap-1",
+            hasIcon ? "col-start-3 md:col-start-4" : "col-start-2 md:col-start-3",
+          )}
+        >
+          {trailing}
+        </span>
+      )}
+    </>
+  );
+
+  const rowClassName = cn(
+    "grid items-center gap-x-2.5 gap-y-1.5 py-4 md:gap-x-6 md:px-3",
+    hasIcon
+      ? "grid-cols-[auto_minmax(0,1fr)_auto] md:grid-cols-[auto_minmax(0,1fr)_minmax(11rem,0.35fr)_auto]"
+      : "grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_minmax(11rem,0.35fr)_auto]",
+    href && "group transition-colors hover:bg-card",
+    className,
+  );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className={rowClassName}
+        {...(props as React.ComponentProps<typeof Link>)}
+      >
+        {body}
+      </Link>
+    );
+  }
+
+  return (
+    <div className={rowClassName} {...props}>
+      {body}
+    </div>
+  );
+}
+
+/* ─── Code block (header + language label + copy + line numbers) ─── */
+
+export interface CodeBlockProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  /** Raw source. Each line becomes one numbered `hero-code-line`. */
+  code: string;
+  /** File name shown on the left of the header (e.g. "Solution.java"). */
+  filename?: React.ReactNode;
+  /** Language label shown on the right of the header (e.g. "Java 17"). */
+  language?: React.ReactNode;
+  /** Accessible name for the `<pre>`. Defaults to "<language> code" or "Code block". */
+  ariaLabel?: string;
+  /** Number the lines with the `lp-line` counter. Default true. */
+  lineNumbers?: boolean;
+  /** Show the copy button. Defaults to true when the block has more than three lines. */
+  copyable?: boolean;
+}
+
+export function CodeBlock({
+  code,
+  filename,
+  language,
+  ariaLabel,
+  lineNumbers = true,
+  copyable,
+  className,
+  ...props
+}: CodeBlockProps) {
+  const [copied, setCopied] = React.useState(false);
+  const resetTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lines = React.useMemo(
+    () => code.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n"),
+    [code],
+  );
+  const showCopy = copyable ?? lines.length > 3;
+  const hasHeader = filename != null || language != null || showCopy;
+
+  React.useEffect(
+    () => () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current);
+    },
+    [],
+  );
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      if (resetTimer.current) clearTimeout(resetTimer.current);
+      resetTimer.current = setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Clipboard access can be denied (permissions, insecure context); leave the button as is.
+    }
+  };
+
+  return (
+    <div className={cn("code-block-wrapper rounded-[0.875rem]", className)} {...props}>
+      {hasHeader && (
+        <div className="code-block-header px-4 py-2.5">
+          <span className="min-w-0 truncate font-mono text-xs text-foreground">{filename}</span>
+          <span className="ml-auto flex shrink-0 items-center gap-3">
+            {language && (
+              <span className="font-mono text-[0.72rem] text-muted-foreground">{language}</span>
+            )}
+            {showCopy && (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={copied ? "Copied" : "Copy code"}
+                onClick={handleCopy}
+              >
+                {copied ? (
+                  <Check className="text-success" aria-hidden="true" />
+                ) : (
+                  <Copy aria-hidden="true" />
+                )}
+              </Button>
+            )}
+          </span>
+        </div>
+      )}
+      <pre
+        tabIndex={0}
+        aria-label={
+          ariaLabel ?? (typeof language === "string" ? `${language} code` : "Code block")
+        }
+        className="landing-code"
+      >
+        {lines.map((line, index) => (
+          <span
+            key={index}
+            className={lineNumbers ? "hero-code-line" : "block whitespace-pre px-4"}
+          >
+            {line.length > 0 ? line : " "}
+          </span>
+        ))}
+      </pre>
+    </div>
+  );
+}
+
+/* ─── Page error (Alert + retry) ─────────────────────────────────── */
+
+export interface PageErrorProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  /** Alert title. Defaults to "Couldn't load this page". */
+  title?: React.ReactNode;
+  /** Alert body. Defaults to "Something went wrong on our side". */
+  description?: React.ReactNode;
+  /** Renders an outline retry button that calls this handler. */
+  onRetry?: () => void;
+  retryLabel?: React.ReactNode;
+}
+
+/** Destructive `Alert` (role="alert") with an optional retry action. */
+export function PageError({
+  title = "Couldn't load this page",
+  description = "Something went wrong on our side.",
+  onRetry,
+  retryLabel = "Try again",
+  ...props
+}: PageErrorProps) {
+  return (
+    <Alert variant="destructive" {...props}>
+      <AlertCircle className="size-4" aria-hidden="true" />
+      <AlertTitle>{title}</AlertTitle>
+      <AlertDescription className="mt-1 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <span>{description}</span>
+        {onRetry && (
+          <Button variant="outline" size="sm" onClick={onRetry}>
+            {retryLabel}
+          </Button>
+        )}
+      </AlertDescription>
+    </Alert>
+  );
+}
+
+/* ─── Skeleton card (loading placeholder shaped like Surface) ────── */
+
+export interface SkeletonCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Number of body text lines. Default 3. */
+  lines?: number;
+  /** Adds a button-sized placeholder under the text lines. */
+  withAction?: boolean;
+}
+
+const SKELETON_LINE_WIDTHS = ["w-full", "w-11/12", "w-4/5", "w-2/3", "w-5/6"];
+
+/** Decorative by default (`aria-hidden`); wrap in `role="status" aria-live="polite"`. */
+export function SkeletonCard({
+  className,
+  lines = 3,
+  withAction = false,
+  ...props
+}: SkeletonCardProps) {
+  return (
+    <div
+      className={cn(
+        "rounded-[0.875rem] border border-obsidian-border bg-obsidian-pane p-5",
+        className,
+      )}
+      aria-hidden="true"
+      {...props}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <Skeleton className="h-3.5 w-1/3 rounded-full bg-muted" />
+        <Skeleton className="size-4 rounded-full bg-muted" />
+      </div>
+      <div className="mt-4 space-y-2.5">
+        {Array.from({ length: Math.max(0, lines) }, (_, index) => (
+          <Skeleton
+            key={index}
+            className={cn(
+              "h-3 rounded-full bg-muted",
+              SKELETON_LINE_WIDTHS[index % SKELETON_LINE_WIDTHS.length],
+            )}
+          />
+        ))}
+      </div>
+      {withAction && <Skeleton className="mt-5 h-8 w-24 rounded-lg bg-muted" />}
     </div>
   );
 }

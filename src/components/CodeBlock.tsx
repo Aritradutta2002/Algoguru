@@ -70,14 +70,14 @@ export const CodeBlock = memo(function CodeBlock({
   /* ── Editor surface: fixed dark, independent of the app theme ────── */
   if (!reader) {
     return (
-      <div className={`${hideHeader ? "" : "my-6"} rounded-xl overflow-hidden border border-[#2e2e2e] bg-[#1a1a1a]`}>
+      <div className={`${hideHeader ? "" : "my-6"} rounded-xl overflow-hidden border border-[#3b5348] bg-[var(--ag-editor)]`}>
         {!hideHeader && (
-          <div className="flex items-center justify-between px-4 py-2.5 bg-[#232323] border-b border-[#2e2e2e]">
+          <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--ag-pine)] border-b border-[#3b5348]">
             <div className="flex items-center gap-2 min-w-0">
-              {title ? <span className="text-[13px] font-semibold text-zinc-300 tracking-tight truncate">{title}</span> : null}
+              {title ? <span className="text-[0.8125rem] font-semibold text-[#bbccc0] tracking-tight truncate">{title}</span> : null}
               <Badge
                 variant="outline"
-                className="px-2 py-0.5 text-[11px] font-medium font-mono tracking-wide uppercase bg-[#2d2d2d] text-zinc-400 border-[#3a3a3a]"
+                className="px-2 py-0.5 text-[0.6875rem] font-medium font-mono tracking-wide uppercase bg-[var(--ag-pine)] text-[#bbccc0] border-[#3b5348]"
               >
                 {displayLang}
               </Badge>
@@ -91,17 +91,17 @@ export const CodeBlock = memo(function CodeBlock({
               aria-label={copied ? "Copied" : "Copy code"}
               className={`h-7 px-2.5 gap-1.5 text-xs font-medium shrink-0 ${
                 copied
-                  ? "bg-[#1f3a2a] text-emerald-400 hover:bg-[#1f3a2a] hover:text-emerald-400"
-                  : "text-zinc-400 hover:text-zinc-100 hover:bg-foreground/[0.08]"
+                  ? "bg-[#1c342a] text-[var(--ag-lime)] hover:bg-[#1c342a] hover:text-[var(--ag-lime)]"
+                  : "text-[#bbccc0] hover:text-[#f2f5e9] hover:bg-foreground/[0.08]"
               }`}
             >
-              {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+              {copied ? <Check size={13} className="text-[var(--ag-lime)]" /> : <Copy size={13} />}
               <span>{copied ? "Copied" : "Copy"}</span>
             </Button>
           </div>
         )}
 
-        <div className="relative bg-[#1a1a1a] overflow-x-auto">
+        <div className="relative bg-[var(--ag-editor)] overflow-x-auto">
           <SyntaxHighlighter
             language={displayLang}
             style={vscDarkPlus}
@@ -171,13 +171,13 @@ export const CodeBlock = memo(function CodeBlock({
         >
           <div className="flex items-center gap-2 min-w-0">
             {title ? (
-              <span className="text-[13px] font-semibold tracking-tight truncate" style={{ color: label }}>
+              <span className="text-[0.8125rem] font-semibold tracking-tight truncate" style={{ color: label }}>
                 {title}
               </span>
             ) : null}
             <Badge
               variant="outline"
-              className="px-2 py-0.5 text-[10.5px] font-semibold font-mono tracking-wider uppercase"
+              className="px-2 py-0.5 text-[0.6562rem] font-semibold font-mono tracking-wider uppercase"
               style={{ color: muted, borderColor: rule, background: isDark ? "hsl(222 20% 18%)" : "hsl(0 0% 100%)" }}
             >
               {displayLang}

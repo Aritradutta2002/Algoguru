@@ -155,7 +155,7 @@ export default function BackendPracticeDetailView({
           transition={{ duration: 0.3 }}
           className="cjd-surface rounded-2xl border border-border/50 bg-card/70 p-5 sm:p-6"
         >
-          <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px]">
+          <div className="mb-3 flex flex-wrap items-center gap-2 text-[0.6875rem]">
             <span className="font-mono font-semibold text-primary">
               {problem.id}
             </span>
@@ -170,7 +170,7 @@ export default function BackendPracticeDetailView({
             <Badge
               variant="outline"
               className={cn(
-                "rounded-md px-1.5 py-0.5 text-[11px] capitalize",
+                "rounded-md px-1.5 py-0.5 text-[0.6875rem] capitalize",
                 DIFFICULTY_STYLES[problem.difficulty],
               )}
             >
@@ -204,7 +204,7 @@ export default function BackendPracticeDetailView({
         </motion.header>
 
         <section className="cjd-section mt-6">
-          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
             <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Play className="h-4 w-4" />
             </span>
@@ -216,7 +216,7 @@ export default function BackendPracticeDetailView({
         </section>
 
         <section className="cjd-section mt-8">
-          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
             <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-info/10 text-info">
               <ListChecks className="h-4 w-4" />
             </span>
@@ -276,7 +276,7 @@ export default function BackendPracticeDetailView({
 
         {problem.starterCode && (
           <section className="cjd-section mt-8">
-            <h2 className="cjd-section-heading text-lg font-bold text-foreground">
+            <h2 className="cjd-section-heading text-lg font-semibold text-foreground">
               Starter Code
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -294,7 +294,7 @@ export default function BackendPracticeDetailView({
         )}
 
         <section className="cjd-section mt-8">
-          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
             <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-warning/10 text-warning">
               <Lightbulb className="h-4 w-4" />
             </span>
@@ -311,7 +311,7 @@ export default function BackendPracticeDetailView({
                 animate={{ opacity: 1, y: 0 }}
                 className="flex gap-3 rounded-xl border border-warning/25 bg-warning/5 p-3"
               >
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-warning/20 text-[11px] font-bold text-warning">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-warning/20 text-[0.6875rem] font-semibold text-warning">
                   {idx + 1}
                 </span>
                 <span className="text-sm leading-relaxed text-foreground">
@@ -335,7 +335,7 @@ export default function BackendPracticeDetailView({
         </section>
 
         <section className="cjd-section mt-8">
-          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
             <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-success/10 text-success">
               <Eye className="h-4 w-4" />
             </span>
@@ -382,7 +382,7 @@ export default function BackendPracticeDetailView({
         </section>
 
         <section className="cjd-section mt-8">
-          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+          <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
             <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <MessageSquareQuote className="h-4 w-4" />
             </span>
@@ -395,7 +395,7 @@ export default function BackendPracticeDetailView({
 
         {related.length > 0 && (
           <section className="cjd-section mt-8">
-            <h2 className="cjd-section-heading text-lg font-bold text-foreground">
+            <h2 className="cjd-section-heading text-lg font-semibold text-foreground">
               Read the theory
             </h2>
             <div className="mt-3 space-y-1.5">
@@ -405,7 +405,7 @@ export default function BackendPracticeDetailView({
                   href={`${BACKEND_QUESTIONS_PATH}/${item.slug}`}
                   className="flex items-center gap-2 rounded-lg border border-border/40 bg-card/50 px-3 py-2 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                 >
-                  <span className="font-mono text-[11px] text-primary">
+                  <span className="font-mono text-[0.6875rem] text-primary">
                     Q{item.number}
                   </span>
                   <span className="truncate">{item.question.question}</span>
@@ -422,7 +422,7 @@ export default function BackendPracticeDetailView({
               href={`${BACKEND_PRACTICE_PATH}/${previous.id}`}
               className="group rounded-xl border border-border/50 bg-card/60 p-4 transition-colors hover:border-primary/40"
             >
-              <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
+              <span className="flex items-center gap-1.5 text-[0.8125rem] font-medium text-muted-foreground">
                 <ArrowLeft className="h-3 w-3" />
                 Previous
               </span>
@@ -438,7 +438,7 @@ export default function BackendPracticeDetailView({
               href={`${BACKEND_PRACTICE_PATH}/${next.id}`}
               className="group rounded-xl border border-border/50 bg-card/60 p-4 text-right transition-colors hover:border-primary/40"
             >
-              <span className="flex items-center justify-end gap-1.5 text-[13px] font-medium text-muted-foreground">
+              <span className="flex items-center justify-end gap-1.5 text-[0.8125rem] font-medium text-muted-foreground">
                 Next
                 <ArrowRight className="h-3 w-3" />
               </span>

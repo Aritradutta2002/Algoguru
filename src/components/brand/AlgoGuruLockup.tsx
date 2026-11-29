@@ -4,6 +4,8 @@ import { useId } from "react";
 import { cn } from "@/lib/utils";
 import {
   BRAND_A,
+  BRAND_ACCENT,
+  BRAND_ACCENT_DEEP,
   BRAND_BADGE_STOPS,
   BRAND_BLUE,
   BRAND_GLYPH_STOPS,
@@ -61,7 +63,7 @@ export function AlgoGuruLockup({
         cx={BRAND_A.node.cx}
         cy={BRAND_A.node.cy}
         r={BRAND_A.node.r + 1.7}
-        fill={BRAND_RAMP[2].color}
+        fill={BRAND_ACCENT}
         opacity="0.34"
       />
       <circle
@@ -109,8 +111,8 @@ export function AlgoGuruLockup({
         </radialGradient>
         <radialGradient id={nodeId} cx="0.34" cy="0.3" r="0.78">
           <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="48%" stopColor={BRAND_RAMP[2].color} />
-          <stop offset="100%" stopColor={BRAND_RAMP[1].color} />
+          <stop offset="48%" stopColor={BRAND_ACCENT} />
+          <stop offset="100%" stopColor={BRAND_ACCENT_DEEP} />
         </radialGradient>
       </defs>
 

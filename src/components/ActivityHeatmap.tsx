@@ -81,7 +81,7 @@ const normalizeCalendarDateKey = (dateKey: string) => {
    ────────────────────────────────────────────────────────────────────────── */
 export const MODE_INTENSITY_COLORS: Record<HeatmapMode, string[]> = {
   website: [
-    /* 0 */ "bg-stone-200/70 dark:bg-[#1a1f1a]",
+    /* 0 */ "bg-muted/70",
     /* 1 */ "bg-emerald-200/80 dark:bg-emerald-900/60",
     /* 2 */ "bg-emerald-300/90 dark:bg-emerald-800/70",
     /* 3 */ "bg-emerald-400 dark:bg-emerald-600/80",
@@ -89,27 +89,27 @@ export const MODE_INTENSITY_COLORS: Record<HeatmapMode, string[]> = {
     /* 5 */ "bg-emerald-600 dark:bg-emerald-400",
   ],
   leetcode: [
-    /* 0 */ "bg-stone-200/70 dark:bg-[#1f1a14]",
-    /* 1 */ "bg-blue-200/80 dark:bg-blue-900/50",
-    /* 2 */ "bg-blue-300/90 dark:bg-blue-800/60",
-    /* 3 */ "bg-blue-400 dark:bg-blue-600/70",
-    /* 4 */ "bg-blue-500 dark:bg-blue-500/85",
-    /* 5 */ "bg-blue-600 dark:bg-blue-400",
+    /* 0 */ "bg-muted/70",
+    /* 1 */ "bg-primary/25",
+    /* 2 */ "bg-primary/40",
+    /* 3 */ "bg-primary/55",
+    /* 4 */ "bg-primary/75",
+    /* 5 */ "bg-primary/90",
   ],
   codechef: [
-    /* 0 */ "bg-stone-200/70 dark:bg-[#1f1812]",
-    /* 1 */ "bg-blue-200/80 dark:bg-blue-900/50",
-    /* 2 */ "bg-blue-300/90 dark:bg-blue-800/55",
-    /* 3 */ "bg-blue-400 dark:bg-blue-600/70",
-    /* 4 */ "bg-blue-500 dark:bg-blue-500/85",
-    /* 5 */ "bg-blue-600 dark:bg-blue-400",
+    /* 0 */ "bg-muted/70",
+    /* 1 */ "bg-primary/25",
+    /* 2 */ "bg-primary/40",
+    /* 3 */ "bg-primary/55",
+    /* 4 */ "bg-primary/75",
+    /* 5 */ "bg-primary/90",
   ],
 };
 
 /* Ring colors on hover — light rings for day mode, saturated for dark */
 const MODE_RING_COLORS: Record<HeatmapMode, string[]> = {
   website: [
-    "ring-stone-300/50 dark:ring-white/10",
+    "ring-border",
     "ring-emerald-400/40 dark:ring-emerald-500/30",
     "ring-emerald-400/50 dark:ring-emerald-400/35",
     "ring-emerald-500/50 dark:ring-emerald-400/40",
@@ -117,28 +117,28 @@ const MODE_RING_COLORS: Record<HeatmapMode, string[]> = {
     "ring-emerald-700/40 dark:ring-emerald-300/50",
   ],
   leetcode: [
-    "ring-stone-300/50 dark:ring-white/10",
-    "ring-blue-400/40 dark:ring-blue-500/30",
-    "ring-blue-400/50 dark:ring-blue-400/35",
-    "ring-blue-500/50 dark:ring-blue-400/40",
-    "ring-blue-600/50 dark:ring-blue-300/45",
-    "ring-blue-700/40 dark:ring-blue-300/50",
+    "ring-border",
+    "ring-primary/40",
+    "ring-primary/50",
+    "ring-primary/50",
+    "ring-primary/50",
+    "ring-primary/40",
   ],
   codechef: [
-    "ring-stone-300/50 dark:ring-white/10",
-    "ring-blue-400/40 dark:ring-blue-500/25",
-    "ring-blue-400/50 dark:ring-blue-400/30",
-    "ring-blue-500/50 dark:ring-blue-400/40",
-    "ring-blue-600/50 dark:ring-blue-300/40",
-    "ring-blue-700/40 dark:ring-blue-300/50",
+    "ring-border",
+    "ring-primary/40",
+    "ring-primary/50",
+    "ring-primary/50",
+    "ring-primary/50",
+    "ring-primary/40",
   ],
 };
 
 /* Hover shadow color per mode */
 const MODE_HOVER_SHADOW: Record<HeatmapMode, string> = {
-  website: "hover:shadow-emerald-500/25 dark:hover:shadow-emerald-500/20",
-  leetcode: "hover:shadow-blue-500/25 dark:hover:shadow-blue-500/20",
-  codechef: "hover:shadow-blue-500/25 dark:hover:shadow-blue-500/20",
+  website: "hover:shadow-success/25",
+  leetcode: "hover:shadow-primary/25",
+  codechef: "hover:shadow-primary/25",
 };
 
 export function ActivityHeatmap({
@@ -217,15 +217,15 @@ export function ActivityHeatmap({
       },
       leetcode: {
         label: "LeetCode",
-        color: "text-blue-600 dark:text-[#60A5FA]",
-        dot: "bg-blue-500 dark:bg-[#60A5FA]/75",
-        activeBg: "bg-blue-100 border-blue-300/50 dark:bg-[#60A5FA]/15 dark:border-[#60A5FA]/20",
+        color: "text-primary",
+        dot: "bg-primary",
+        activeBg: "bg-primary/15 border-primary/40",
       },
       codechef: {
         label: "CodeChef",
-        color: "text-blue-600 dark:text-[#3B82F6]",
-        dot: "bg-blue-500 dark:bg-[#3B82F6]/75",
-        activeBg: "bg-blue-100 border-blue-300/50 dark:bg-[#1D4ED8]/20 dark:border-[#3B82F6]/20",
+        color: "text-primary",
+        dot: "bg-primary",
+        activeBg: "bg-primary/15 border-primary/40",
       },
     }),
     [],
@@ -460,7 +460,7 @@ export function ActivityHeatmap({
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className="w-44 p-0 overflow-hidden">
-              <div className="px-3 py-1.5 text-[11px] font-semibold text-muted-foreground border-b border-border">
+              <div className="px-3 py-1.5 text-[0.6875rem] font-semibold text-muted-foreground border-b border-border">
                 Select range
               </div>
               <div className="flex flex-col">
@@ -473,7 +473,7 @@ export function ActivityHeatmap({
                       setIsDropdownOpen(false);
                     }}
                     className={cn(
-                      "w-full text-left px-4 py-3 text-[12px] font-semibold transition-all duration-150 hover:bg-muted active:scale-[0.98]",
+                      "w-full text-left px-4 py-3 text-[0.75rem] font-semibold transition-all duration-150 hover:bg-muted active:scale-[0.98]",
                       selectedYear === year
                         ? "text-foreground bg-muted/70"
                         : "text-muted-foreground hover:text-foreground",
@@ -481,7 +481,7 @@ export function ActivityHeatmap({
                   >
                     {year === "Last 12 months" ? "Last 12 months" : year}
                     {year === currentYear && (
-                      <span className="ml-2 text-[9px] font-bold uppercase tracking-wider text-emerald-600/80 dark:text-emerald-400/60">
+                      <span className="ml-2 text-[0.5625rem] font-semibold uppercase tracking-wider text-emerald-600/80 dark:text-emerald-400/60">
                         Current
                       </span>
                     )}
@@ -564,7 +564,7 @@ export function ActivityHeatmap({
                   return (
                     <div
                       key={i}
-                      className="absolute text-[10px] font-semibold text-muted-foreground tracking-wide"
+                      className="absolute text-[0.625rem] font-semibold text-muted-foreground tracking-wide"
                       style={{
                         left: `${left}px`,
                         transform: "translateX(-50%)",
@@ -588,7 +588,7 @@ export function ActivityHeatmap({
               {DAY_LABELS.map((label, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-end pr-2 text-[10px] font-medium text-muted-foreground/70"
+                  className="flex items-center justify-end pr-2 text-[0.625rem] font-medium text-muted-foreground/70"
                   style={{ height: `${cellSize}px` }}
                 >
                   {label}
@@ -608,7 +608,7 @@ export function ActivityHeatmap({
               >
                 <div className="flex flex-col items-center gap-2 text-center">
                   <BarChart3 size={20} className="text-muted-foreground/40" />
-                  <span className="text-[11px] font-medium text-muted-foreground">
+                  <span className="text-[0.6875rem] font-medium text-muted-foreground">
                     No activity recorded in this period
                   </span>
                 </div>
@@ -649,7 +649,7 @@ export function ActivityHeatmap({
                               <div className="flex items-center gap-2">
                                 <span
                                   className={cn(
-                                    "text-[11px] font-bold",
+                                    "text-[0.6875rem] font-semibold",
                                     count > 0
                                       ? activeModeColor
                                       : "text-muted-foreground",
@@ -659,7 +659,7 @@ export function ActivityHeatmap({
                                   {count === 1 ? "submission" : "submissions"}
                                 </span>
                               </div>
-                              <span className="text-[10px] font-medium text-muted-foreground">
+                              <span className="text-[0.625rem] font-medium text-muted-foreground">
                                 {day.date.toLocaleDateString(undefined, {
                                   weekday: "short",
                                   month: "short",
@@ -669,7 +669,7 @@ export function ActivityHeatmap({
                               </span>
                               {count > 0 && (
                                 <div className="flex items-center gap-1.5 mt-0.5">
-                                  <span className="text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400/70">
+                                  <span className="text-[0.5625rem] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400/70">
                                     Active
                                   </span>
                                   <span className="w-1 h-1 rounded-full bg-emerald-500 dark:bg-emerald-400/50" />
@@ -687,10 +687,10 @@ export function ActivityHeatmap({
                               isFuture && "opacity-15",
                               !isFuture &&
                                 count > 0 &&
-                                `cursor-pointer hover:shadow-lg ${hoverShadow}`,
+                                `cursor-pointer ${hoverShadow}`,
                               !isFuture &&
                                 count === 0 &&
-                                "hover:ring-1 hover:ring-border dark:hover:ring-white/[0.12]",
+                                "hover:ring-1 hover:ring-border",
                               animReady && "animate-in fade-in",
                             )}
                             style={{
@@ -719,38 +719,38 @@ export function ActivityHeatmap({
           <div className="flex items-center gap-2.5 rounded-xl border border-border/40 bg-muted/30 px-3 py-2">
             <div className="flex items-center gap-1.5">
               <div className={cn("w-2 h-2 rounded-full", activeDotColor)} />
-              <span className="text-[11px] font-semibold text-foreground">
+              <span className="text-[0.6875rem] font-semibold text-foreground">
                 {activeDays}
               </span>
             </div>
-            <span className="text-[10px] font-medium text-muted-foreground">
+            <span className="text-[0.625rem] font-medium text-muted-foreground">
               active days
             </span>
           </div>
           <div className="flex items-center gap-2.5 rounded-xl border border-border/40 bg-muted/30 px-3 py-2">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-semibold text-blue-600 dark:text-[#60A5FA]/90">
+              <span className="text-[0.6875rem] font-semibold text-primary">
                 {maxStreak}
               </span>
             </div>
-            <span className="text-[10px] font-medium text-muted-foreground">
+            <span className="text-[0.625rem] font-medium text-muted-foreground">
               longest streak
             </span>
           </div>
           <div className="flex items-center gap-2.5 rounded-xl border border-border/40 bg-muted/30 px-3 py-2">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-semibold text-foreground">
+              <span className="text-[0.6875rem] font-semibold text-foreground">
                 {totalSubmissions.toLocaleString()}
               </span>
             </div>
-            <span className="text-[10px] font-medium text-muted-foreground">
+            <span className="text-[0.625rem] font-medium text-muted-foreground">
               total
             </span>
           </div>
         </div>
 
         {/* Legend */}
-        <div className="flex items-center gap-2.5 text-[10px] font-medium text-muted-foreground">
+        <div className="flex items-center gap-2.5 text-[0.625rem] font-medium text-muted-foreground">
           <span>Less</span>
           <div className="flex items-center gap-[2px]">
             {intensityColors.map((colorClass, idx) => (

@@ -323,7 +323,7 @@ export default function PracticeSolutionView({
                 ))}
               </Tabs>
 
-              <CardFooter className="px-4 py-2.5 bg-obsidian-elevated/40 border-t border-obsidian-border text-[11px] text-muted-foreground flex items-center justify-between">
+              <CardFooter className="px-4 py-2.5 bg-obsidian-elevated/40 border-t border-obsidian-border text-[0.6875rem] text-muted-foreground flex items-center justify-between">
                 <span>
                   LeetCode style · Dark editor · JetBrains Mono 13.5px
                 </span>

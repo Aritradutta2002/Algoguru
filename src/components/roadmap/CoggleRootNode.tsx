@@ -53,10 +53,10 @@ function CoggleRootNodeImpl({ data, selected }: NodeProps<Node<CoggleNodeData>>)
         )}
       />
       <div className="relative z-10 flex flex-col items-center">
-        <h2 className="text-[30px] font-extrabold leading-[1.08] tracking-[-0.02em] line-clamp-2">
+        <h2 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.02em] line-clamp-2">
           {title}
         </h2>
-        <p className="mt-1 text-[15px] font-semibold leading-none text-slate-600">
+        <p className="mt-1 text-[0.9375rem] font-semibold leading-none text-muted-foreground">
           {totalTopics} topics · {percent}% done
         </p>
       </div>

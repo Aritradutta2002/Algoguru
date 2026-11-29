@@ -906,7 +906,7 @@ export function ProfileView() {
               </GlanceRow>
               <GlanceRow label="Best streak">
                 <span className="inline-flex items-center gap-1.5">
-                  <Flame size={13} className="text-orange-500 dark:text-orange-400" />
+                  <Flame size={13} className="text-warning dark:text-warning" />
                   {glanceHighlights.longestStreak}{" "}
                   {glanceHighlights.longestStreak === 1 ? "day" : "days"}
                 </span>
@@ -1029,7 +1029,7 @@ export function ProfileView() {
                       <Label htmlFor="profile-bio" className="text-xs font-medium text-muted-foreground">
                         About me
                       </Label>
-                      <span className="text-[10px] font-medium tabular-nums text-muted-foreground/70">
+                      <span className="text-[0.625rem] font-medium tabular-nums text-muted-foreground/70">
                         {bio.length}/{BIO_MAX_LENGTH}
                       </span>
                     </div>
@@ -1147,7 +1147,7 @@ export function ProfileView() {
                 {joinedLabel && (
                   <Badge
                     variant="outline"
-                    className="absolute left-4 top-4 gap-1.5 border-obsidian-border bg-obsidian-pane px-2.5 py-1 text-[11px] font-normal text-muted-foreground"
+                    className="absolute left-4 top-4 gap-1.5 border-obsidian-border bg-obsidian-pane px-2.5 py-1 text-[0.6875rem] font-normal text-muted-foreground"
                   >
                     <CalendarDays size={12} />
                     Joined {joinedLabel}
@@ -1173,7 +1173,7 @@ export function ProfileView() {
                     aria-label="Share profile"
                     className="h-8 w-8 border-border/60 bg-background/70 backdrop-blur hover:bg-muted [&_svg]:size-[13px]"
                   >
-                    {copied ? <Check size={13} className="text-emerald-500" /> : <Share2 size={13} />}
+                    {copied ? <Check size={13} className="text-success" /> : <Share2 size={13} />}
                   </Button>
                 </div>
               </div>
@@ -1182,7 +1182,7 @@ export function ProfileView() {
                 <div className="group relative inline-block">
                   <Avatar className="h-24 w-24 border border-border ring-4 ring-card">
                     <AvatarImage src={resolvedAvatar ?? undefined} alt="Avatar" />
-                    <AvatarFallback className="border border-primary/20 bg-primary/10 text-2xl font-bold text-primary">
+                    <AvatarFallback className="border border-primary/20 bg-primary/10 text-2xl font-semibold text-primary">
                       {avatarInitial}
                     </AvatarFallback>
                   </Avatar>
@@ -1213,11 +1213,11 @@ export function ProfileView() {
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <h2 className="text-xl font-bold tracking-tight text-foreground">
+                  <h2 className="text-xl font-semibold tracking-tight text-foreground">
                     {displayName || "Add your name"}
                   </h2>
                   {roleTitle ? (
-                    <Badge variant="secondary" className="rounded-full px-2.5 py-1 text-[11px]">
+                    <Badge variant="secondary" className="rounded-full px-2.5 py-1 text-[0.6875rem]">
                       <Briefcase size={10} />
                       {roleTitle}
                     </Badge>
@@ -1227,7 +1227,7 @@ export function ProfileView() {
                       variant="bare"
                       size="bare"
                       onClick={() => setIsEditing(true)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary [&_svg]:size-2.5"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border px-2.5 py-1 text-[0.6875rem] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary [&_svg]:size-2.5"
                     >
                       <Briefcase size={10} />
                       Add a role
@@ -1272,7 +1272,7 @@ export function ProfileView() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <SectionHeading>Consistency</SectionHeading>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[11px] font-medium text-muted-foreground">
+                <span className="text-[0.6875rem] font-medium text-muted-foreground">
                   {platformsConnected} {platformsConnected === 1 ? "platform" : "platforms"} connected
                 </span>
                 <Select
@@ -1342,27 +1342,27 @@ export function ProfileView() {
             <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-border/50 pt-4">
               <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
                 <div>
-                  <div className="text-lg font-bold tabular-nums tracking-tight text-foreground">
+                  <div className="text-lg font-semibold tabular-nums tracking-tight text-foreground">
                     {consistencyStats.total}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-muted-foreground">
+                  <div className="mt-0.5 text-[0.6875rem] text-muted-foreground">
                     Contributions · {consistencyRange === "Last 12 months" ? "12 mos" : consistencyRange}
                   </div>
                 </div>
                 <div>
-                  <div className="text-lg font-bold tabular-nums tracking-tight text-foreground">
+                  <div className="text-lg font-semibold tabular-nums tracking-tight text-foreground">
                     {consistencyStats.activeDays}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-muted-foreground">Active days</div>
+                  <div className="mt-0.5 text-[0.6875rem] text-muted-foreground">Active days</div>
                 </div>
                 <div>
-                  <div className="text-lg font-bold tabular-nums tracking-tight text-foreground">
+                  <div className="text-lg font-semibold tabular-nums tracking-tight text-foreground">
                     {consistencyStats.maxStreak}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-muted-foreground">Best streak</div>
+                  <div className="mt-0.5 text-[0.6875rem] text-muted-foreground">Best streak</div>
                 </div>
               </div>
-              <div className="flex items-center gap-2 text-[10px] font-medium text-muted-foreground">
+              <div className="flex items-center gap-2 text-[0.625rem] font-medium text-muted-foreground">
                 <span>Less</span>
                 <div className="flex items-center gap-[2px]">
                   {(MODE_INTENSITY_COLORS[consistencyHeatmapMode] || MODE_INTENSITY_COLORS.website).map(
@@ -1536,18 +1536,18 @@ export function ProfileView() {
                           })}
                       </svg>
                       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="mb-1 text-[28px] font-semibold leading-none tracking-tight text-foreground">
+                        <span className="mb-1 text-[1.75rem] font-semibold leading-none tracking-tight text-foreground">
                           {currentTotalSolved}
                         </span>
                         {dsaMode !== "codechef" ? (
                           <>
                             <div className="my-1 h-[1px] w-8 bg-border" />
-                            <span className="text-[12px] font-medium tracking-wider text-muted-foreground">
+                            <span className="text-[0.75rem] font-medium tracking-wider text-muted-foreground">
                               {currentTotalQuestions}
                             </span>
                           </>
                         ) : (
-                          <span className="mt-1 text-[10px] font-medium text-muted-foreground">
+                          <span className="mt-1 text-[0.625rem] font-medium text-muted-foreground">
                             Rating
                           </span>
                         )}
@@ -1621,7 +1621,7 @@ export function ProfileView() {
                     <span className="text-xs font-semibold text-foreground">
                       DSA Topic-wise Analysis
                     </span>
-                    <span className="mt-0.5 text-[11px] text-muted-foreground">
+                    <span className="mt-0.5 text-[0.6875rem] text-muted-foreground">
                       {startedTopics} of {topicProgress.length} topics started · AlgoGuru practice sheet
                     </span>
                     {currentTotalSolved === 0 ? (
@@ -1649,7 +1649,7 @@ export function ProfileView() {
                               : 0;
                           return (
                             <div key={topic.id} className="flex items-center gap-3">
-                              <span className="w-24 shrink-0 truncate text-right text-[11px] font-medium text-muted-foreground sm:w-32">
+                              <span className="w-24 shrink-0 truncate text-right text-[0.6875rem] font-medium text-muted-foreground sm:w-32">
                                 {topic.title}
                               </span>
                               <div className="relative h-4 flex-1 rounded-[4px] bg-background/60">
@@ -1658,7 +1658,7 @@ export function ProfileView() {
                                   style={{ width: `${width}%` }}
                                 />
                                 <span
-                                  className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] font-semibold tabular-nums text-foreground"
+                                  className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[0.625rem] font-semibold tabular-nums text-foreground"
                                   style={{ left: `calc(${width}% + 6px)` }}
                                 >
                                   {topic.solved}
@@ -1870,14 +1870,14 @@ function CodingProfileRow({
       </div>
       <div className="min-w-0 flex-1">
         <div className="text-sm font-medium text-foreground">{name}</div>
-        <div className="truncate text-[11px] text-muted-foreground">
+        <div className="truncate text-[0.6875rem] text-muted-foreground">
           {connected ? `@${username}` : "Not connected"}
         </div>
       </div>
       {connected ? (
         <Badge
           variant="outline"
-          className="border-emerald-500/30 bg-emerald-500/10 text-[11px] font-semibold text-emerald-500 dark:text-emerald-400"
+          className="border-success/30 bg-success/10 text-[0.6875rem] font-semibold text-success dark:text-success"
         >
           <Check size={11} />
           Synced
@@ -1885,7 +1885,7 @@ function CodingProfileRow({
       ) : (
         <Badge
           variant="outline"
-          className="px-2 py-1 text-[11px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          className="px-2 py-1 text-[0.6875rem] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
         >
           Connect
         </Badge>

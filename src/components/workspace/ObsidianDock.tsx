@@ -60,7 +60,7 @@ export function ObsidianDock({
             whileTap={{ scale: 0.96 }}
             onClick={() => onSelect(id)}
             className={cn(
-              "group relative inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border px-3 text-[11.5px] font-semibold transition-colors duration-200",
+              "group relative inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border px-3 text-[0.7188rem] font-semibold transition-colors duration-200",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
               isActive
                 ? "border-obsidian-border bg-foreground/[0.08] text-foreground"

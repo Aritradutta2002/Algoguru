@@ -71,7 +71,7 @@ export function QuizSection() {
           </p>
 
           <div className="mt-8">
-            <p className="text-[13px] text-muted-foreground">Start a quiz in</p>
+            <p className="text-[0.8125rem] text-muted-foreground">Start a quiz in</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {LANGUAGES.map((item) => (
                 <Button
@@ -79,7 +79,7 @@ export function QuizSection() {
                   asChild
                   variant="outline"
                   size="sm"
-                  className="lp-btn lp-btn-secondary min-h-9 px-3.5 text-[13px]"
+                  className="lp-btn lp-btn-secondary min-h-9 px-3.5 text-[0.8125rem]"
                 >
                   <Link
                     href={`/contest/quiz?language=${item.id}`}
@@ -106,7 +106,7 @@ export function QuizSection() {
 
         <Card className="overflow-hidden rounded-[0.875rem] border-obsidian-border bg-obsidian-pane shadow-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-obsidian-border px-6 py-4">
-            <p className="text-[14px] font-medium text-foreground">Exam rules</p>
+            <p className="text-[0.875rem] font-medium text-foreground">Exam rules</p>
             <Badge variant="outline" className="lp-chip">
               MCQ
             </Badge>
@@ -120,13 +120,13 @@ export function QuizSection() {
                     aria-hidden="true"
                     className={
                       item.highlight
-                        ? "mt-0.5 shrink-0 text-amber-600 dark:text-amber-400"
+                        ? "mt-0.5 shrink-0 text-warning dark:text-warning"
                         : "mt-0.5 shrink-0 text-muted-foreground"
                     }
                   />
                   <div>
-                    <h3 className="text-[14.5px] text-foreground">{item.title}</h3>
-                    <p className="mt-1 text-[13.5px] leading-6 text-muted-foreground">
+                    <h3 className="text-[0.9062rem] text-foreground">{item.title}</h3>
+                    <p className="mt-1 text-[0.8438rem] leading-6 text-muted-foreground">
                       {item.text}
                     </p>
                   </div>

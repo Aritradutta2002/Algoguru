@@ -28,7 +28,7 @@ export default function NotFound() {
         <h1 className="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
           This path doesn&apos;t exist.
         </h1>
-        <p className="mx-auto mt-3 max-w-md text-[15px] leading-7 text-muted-foreground">
+        <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-7 text-muted-foreground">
           The page you&apos;re looking for may have moved, or the link might be
           out of date. Your workspace is still right here.
         </p>

@@ -153,7 +153,7 @@ export const CppCopyTextButton = memo(function CppCopyTextButton({
       size="sm"
       onClick={handleCopy}
       className={cn(
-        "h-auto gap-1.5 px-3 py-1.5 min-h-[36px] font-medium text-[11px] transition-all duration-200",
+        "h-auto gap-1.5 px-3 py-1.5 min-h-[36px] font-medium text-[0.6875rem] transition-all duration-200",
         copied
           ? "bg-success/10 border-success/30 text-success hover:bg-success/15 hover:text-success"
           : "bg-card border-border/50 text-muted-foreground hover:bg-muted/60 hover:text-foreground",

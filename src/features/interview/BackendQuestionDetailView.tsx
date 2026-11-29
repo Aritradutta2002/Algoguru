@@ -171,13 +171,13 @@ export default function BackendQuestionDetailView({
               transition={{ duration: 0.3 }}
               className="rounded-2xl border border-border/50 bg-card/70 p-5 sm:p-6"
             >
-              <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px]">
+              <div className="mb-3 flex flex-wrap items-center gap-2 text-[0.6875rem]">
                 <span className="font-mono font-semibold text-primary">
                   Question {number} of {BACKEND_TOTAL_QUESTIONS}
                 </span>
                 <Badge
                   variant="outline"
-                  className="rounded-md border-border/50 bg-muted/60 px-1.5 py-0.5 text-[11px] text-muted-foreground"
+                  className="rounded-md border-border/50 bg-muted/60 px-1.5 py-0.5 text-[0.6875rem] text-muted-foreground"
                 >
                   {topic.icon} {topic.shortTitle}
                 </Badge>
@@ -187,7 +187,7 @@ export default function BackendQuestionDetailView({
                   <Badge
                     key={v}
                     variant="outline"
-                    className="rounded-md border-info/25 bg-info/10 px-1.5 py-0.5 text-[11px] text-info"
+                    className="rounded-md border-info/25 bg-info/10 px-1.5 py-0.5 text-[0.6875rem] text-info"
                   >
                     {v}
                   </Badge>
@@ -244,7 +244,7 @@ export default function BackendQuestionDetailView({
                     <Link
                       key={tag}
                       href={`${BACKEND_QUESTIONS_PATH}?q=${encodeURIComponent(tag)}`}
-                      className="rounded border border-border/40 px-1.5 py-0.5 text-[10px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                      className="rounded border border-border/40 px-1.5 py-0.5 text-[0.625rem] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                     >
                       {tag}
                     </Link>
@@ -254,7 +254,7 @@ export default function BackendQuestionDetailView({
             </motion.header>
 
             <section id="quick-answer" className="cjd-section mt-6 scroll-mt-24">
-              <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+              <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
                 <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <Sparkles className="h-4 w-4" />
                 </span>
@@ -270,7 +270,7 @@ export default function BackendQuestionDetailView({
                 id="detailed-answer"
                 className="cjd-section mt-8 scroll-mt-24"
               >
-                <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+                <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
                   <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-info/10 text-info">
                     <List className="h-4 w-4" />
                   </span>
@@ -287,7 +287,7 @@ export default function BackendQuestionDetailView({
                 id="code-example"
                 className="cjd-section mt-8 scroll-mt-24"
               >
-                <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+                <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
                   <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-success/10 text-success">
                     <Code2 className="h-4 w-4" />
                   </span>
@@ -307,7 +307,7 @@ export default function BackendQuestionDetailView({
               id="key-takeaways"
               className="cjd-section mt-8 scroll-mt-24"
             >
-              <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+              <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
                 <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-warning/10 text-warning">
                   <Lightbulb className="h-4 w-4" />
                 </span>
@@ -328,7 +328,7 @@ export default function BackendQuestionDetailView({
                 id="follow-ups"
                 className="cjd-section mt-8 scroll-mt-24"
               >
-                <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+                <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
                   <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
                     <MessageCircleQuestion className="h-4 w-4" />
                   </span>
@@ -344,7 +344,7 @@ export default function BackendQuestionDetailView({
                       key={idx}
                       className="flex gap-3 rounded-xl border border-border/50 bg-card/60 p-3 text-sm text-foreground"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-muted text-[11px] font-bold text-muted-foreground">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-muted text-[0.6875rem] font-semibold text-muted-foreground">
                         {idx + 1}
                       </span>
                       <span className="leading-relaxed">
@@ -357,7 +357,7 @@ export default function BackendQuestionDetailView({
             )}
 
             <section id="practice" className="cjd-section mt-8 scroll-mt-24">
-              <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-bold text-foreground">
+              <h2 className="cjd-section-heading flex items-center gap-2 text-lg font-semibold text-foreground">
                 <span className="cjd-section-icon flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <Dumbbell className="h-4 w-4" />
                 </span>
@@ -372,7 +372,7 @@ export default function BackendQuestionDetailView({
                       className="group rounded-xl border border-border/50 bg-card/70 p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[13px] font-medium text-muted-foreground">
+                        <span className="text-[0.8125rem] font-medium text-muted-foreground">
                           {problem.difficulty} · {problem.estimatedMinutes} min
                         </span>
                         <ArrowRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
@@ -398,7 +398,7 @@ export default function BackendQuestionDetailView({
 
               {related.length > 0 && (
                 <div className="mt-6">
-                  <h3 className="text-sm font-bold text-foreground">
+                  <h3 className="text-sm font-semibold text-foreground">
                     More from {topic.shortTitle}
                   </h3>
                   <div className="mt-2 space-y-1.5">
@@ -408,7 +408,7 @@ export default function BackendQuestionDetailView({
                         href={`${BACKEND_QUESTIONS_PATH}/${item.slug}`}
                         className="flex items-center gap-2 rounded-lg border border-border/40 bg-card/50 px-3 py-2 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                       >
-                        <span className="font-mono text-[11px] text-primary">
+                        <span className="font-mono text-[0.6875rem] text-primary">
                           Q{item.number}
                         </span>
                         <span className="truncate">{item.question.question}</span>
@@ -425,7 +425,7 @@ export default function BackendQuestionDetailView({
                   href={`${BACKEND_QUESTIONS_PATH}/${neighbours.previous.slug}`}
                   className="group rounded-xl border border-border/50 bg-card/60 p-4 transition-colors hover:border-primary/40"
                 >
-                  <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
+                  <span className="flex items-center gap-1.5 text-[0.8125rem] font-medium text-muted-foreground">
                     <ArrowLeft className="h-3 w-3" />
                     Previous
                   </span>
@@ -441,7 +441,7 @@ export default function BackendQuestionDetailView({
                   href={`${BACKEND_QUESTIONS_PATH}/${neighbours.next.slug}`}
                   className="group rounded-xl border border-border/50 bg-card/60 p-4 text-right transition-colors hover:border-primary/40"
                 >
-                  <span className="flex items-center justify-end gap-1.5 text-[13px] font-medium text-muted-foreground">
+                  <span className="flex items-center justify-end gap-1.5 text-[0.8125rem] font-medium text-muted-foreground">
                     Next
                     <ArrowRight className="h-3 w-3" />
                   </span>
@@ -455,7 +455,7 @@ export default function BackendQuestionDetailView({
 
           <aside className="hidden w-56 shrink-0 lg:block">
             <div className="sticky top-6">
-              <p className="mb-2 text-[13px] font-medium text-muted-foreground">
+              <p className="mb-2 text-[0.8125rem] font-medium text-muted-foreground">
                 On this page
               </p>
               <ul className="space-y-0.5 border-l border-border/50">
@@ -483,7 +483,7 @@ export default function BackendQuestionDetailView({
                 <ArrowLeft className="h-3 w-3" />
                 All {topic.shortTitle} questions
               </Link>
-              <p className="mt-3 text-[11px] text-muted-foreground">
+              <p className="mt-3 text-[0.6875rem] text-muted-foreground">
                 {entry.positionInTopic} of {entry.topicSize} in this topic ·{" "}
                 <span className="font-mono">{slug}</span>
               </p>

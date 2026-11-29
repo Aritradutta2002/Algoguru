@@ -125,7 +125,7 @@ function DoubleVerticalArrow({ height = 36, className = "" }: { height?: number;
       width="22"
       height={height}
       viewBox={`0 0 22 ${height}`}
-      className={`shrink-0 text-slate-800 dark:text-slate-200 ${className}`}
+      className={`shrink-0 text-foreground dark:text-foreground/85 ${className}`}
     >
       {/* Top arrowhead */}
       <polygon points="11,1 6,8 16,8" fill="currentColor" />
@@ -143,7 +143,7 @@ function DoubleHorizontalArrow({ width = 42, className = "" }: { width?: number;
       width={width}
       height="22"
       viewBox={`0 0 ${width} 22`}
-      className={`shrink-0 text-slate-800 dark:text-slate-200 ${className}`}
+      className={`shrink-0 text-foreground dark:text-foreground/85 ${className}`}
     >
       {/* Left arrowhead */}
       <polygon points="1,11 8,6 8,16" fill="currentColor" />
@@ -161,7 +161,7 @@ function SingleHorizontalArrow({ width = 42, className = "" }: { width?: number;
       width={width}
       height="22"
       viewBox={`0 0 ${width} 22`}
-      className={`shrink-0 text-slate-800 dark:text-slate-200 ${className}`}
+      className={`shrink-0 text-foreground dark:text-foreground/85 ${className}`}
     >
       <line x1="2" y1="11" x2={width - 7} y2="11" stroke="currentColor" strokeWidth="3.5" />
       <polygon points={`${width - 1},11 ${width - 8},6 ${width - 8},16`} fill="currentColor" />
@@ -175,7 +175,7 @@ function SingleVerticalArrow({ height = 36, className = "" }: { height?: number;
       width="22"
       height={height}
       viewBox={`0 0 22 ${height}`}
-      className={`shrink-0 text-slate-800 dark:text-slate-200 ${className}`}
+      className={`shrink-0 text-foreground dark:text-foreground/85 ${className}`}
     >
       <line x1="11" y1="2" x2="11" y2={height - 7} stroke="currentColor" strokeWidth="3.5" />
       <polygon points={`11,${height - 1} 6,${height - 8} 16,${height - 8}`} fill="currentColor" />
@@ -211,14 +211,14 @@ function JVMArchitectureBlueprint() {
       <div className="min-w-[760px] max-w-[940px] mx-auto flex flex-col items-center">
         {/* ── 1. TOP CONTAINER: Class Loader Subsystem ── */}
         <AppTooltip content={JVM_TOOLTIPS["Class Loader"]}>
-          <div className="w-full max-w-[620px] rounded-xl border-[2.5px] border-slate-800 dark:border-slate-300 bg-[#cbe8f8] dark:bg-[#18334d] p-3 shadow-md">
-            <div className="text-center font-bold text-sm md:text-base text-slate-900 dark:text-slate-100 mb-2.5 tracking-tight">
+          <div className="w-full max-w-[620px] rounded-xl border-[2.5px] border-border dark:border-border bg-[#cbe8f8] dark:bg-[#18334d] p-3">
+            <div className="text-center font-semibold text-sm md:text-base text-foreground dark:text-foreground mb-2.5 tracking-tight">
               Class Loader
             </div>
             <div className="grid grid-cols-3 gap-3">
               {["Loading", "Linking", "Initialization"].map((step) => (
                 <AppTooltip key={step} content={JVM_TOOLTIPS[step] || step}>
-                  <div className="flex items-center justify-center py-2.5 px-3 rounded-lg border-[2px] border-slate-800 dark:border-slate-300 bg-[#9fd1f0] dark:bg-[#234e75] text-slate-900 dark:text-slate-100 font-bold text-xs md:text-sm text-center shadow-xs cursor-default hover:brightness-95 transition-all">
+                  <div className="flex items-center justify-center py-2.5 px-3 rounded-lg border-[2px] border-border dark:border-border bg-[#9fd1f0] dark:bg-[#234e75] text-foreground dark:text-foreground font-semibold text-xs md:text-sm text-center shadow-xs cursor-default hover:brightness-95 transition-all">
                     {step}
                   </div>
                 </AppTooltip>
@@ -234,8 +234,8 @@ function JVMArchitectureBlueprint() {
 
         {/* ── 2. MIDDLE CONTAINER: Runtime Data Area ── */}
         <AppTooltip content={JVM_TOOLTIPS["Runtime Data Area"]}>
-          <div className="w-full rounded-xl border-[2.5px] border-slate-800 dark:border-slate-300 bg-[#fde7be] dark:bg-[#45321a] p-3 shadow-md">
-            <div className="text-center font-bold text-sm md:text-base text-slate-900 dark:text-slate-100 mb-2.5 tracking-tight">
+          <div className="w-full rounded-xl border-[2.5px] border-border dark:border-border bg-[#fde7be] dark:bg-[#45321a] p-3">
+            <div className="text-center font-semibold text-sm md:text-base text-foreground dark:text-foreground mb-2.5 tracking-tight">
               Runtime Data Area
             </div>
             <div className="grid grid-cols-5 gap-2.5">
@@ -247,7 +247,7 @@ function JVMArchitectureBlueprint() {
                 "Native Method Stack",
               ].map((area) => (
                 <AppTooltip key={area} content={JVM_TOOLTIPS[area] || area}>
-                  <div className="flex items-center justify-center py-3.5 px-2 rounded-lg border-[2px] border-slate-800 dark:border-slate-300 bg-[#fbc984] dark:bg-[#6e4b23] text-slate-900 dark:text-slate-100 font-bold text-xs md:text-sm text-center leading-tight shadow-xs cursor-default hover:brightness-95 transition-all">
+                  <div className="flex items-center justify-center py-3.5 px-2 rounded-lg border-[2px] border-border dark:border-border bg-[#fbc984] dark:bg-[#6e4b23] text-foreground dark:text-foreground font-semibold text-xs md:text-sm text-center leading-tight shadow-xs cursor-default hover:brightness-95 transition-all">
                     {area}
                   </div>
                 </AppTooltip>
@@ -271,8 +271,8 @@ function JVMArchitectureBlueprint() {
         <div className="w-full flex items-center justify-between gap-3">
           {/* Execution Engine Box */}
           <AppTooltip content={JVM_TOOLTIPS["Execution Engine"]}>
-            <div className="flex-1 max-w-[430px] rounded-xl border-[2.5px] border-slate-800 dark:border-slate-300 bg-[#ded4eb] dark:bg-[#3a2b52] p-3 shadow-md">
-              <div className="text-center font-bold text-sm md:text-base text-slate-900 dark:text-slate-100 mb-2.5 tracking-tight">
+            <div className="flex-1 max-w-[430px] rounded-xl border-[2.5px] border-border dark:border-border bg-[#ded4eb] dark:bg-[#3a2b52] p-3">
+              <div className="text-center font-semibold text-sm md:text-base text-foreground dark:text-foreground mb-2.5 tracking-tight">
                 Execution Engine
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -283,7 +283,7 @@ function JVMArchitectureBlueprint() {
                   const key = comp.replace(/\n/g, " ");
                   return (
                     <AppTooltip key={comp} content={JVM_TOOLTIPS[key] || comp}>
-                      <div className="flex items-center justify-center py-3 px-1.5 rounded-lg border-[2px] border-slate-800 dark:border-slate-300 bg-[#bfaee0] dark:bg-[#5c4382] text-slate-900 dark:text-slate-100 font-bold text-xs md:text-sm text-center leading-tight shadow-xs whitespace-pre-line cursor-default hover:brightness-95 transition-all">
+                      <div className="flex items-center justify-center py-3 px-1.5 rounded-lg border-[2px] border-border dark:border-border bg-[#bfaee0] dark:bg-[#5c4382] text-foreground dark:text-foreground font-semibold text-xs md:text-sm text-center leading-tight shadow-xs whitespace-pre-line cursor-default hover:brightness-95 transition-all">
                         {comp}
                       </div>
                     </AppTooltip>
@@ -298,7 +298,7 @@ function JVMArchitectureBlueprint() {
 
           {/* Native Method Interface (JNI) */}
           <AppTooltip content={JVM_TOOLTIPS["Native Method Interface (JNI)"]}>
-            <div className="w-[130px] h-[104px] flex items-center justify-center p-2 rounded-xl border-[2.5px] border-slate-800 dark:border-slate-300 bg-[#52aa90] dark:bg-[#1d5747] text-slate-900 dark:text-slate-100 font-bold text-xs md:text-sm text-center leading-tight shadow-md cursor-default hover:brightness-95 transition-all">
+            <div className="w-[130px] h-[104px] flex items-center justify-center p-2 rounded-xl border-[2.5px] border-border dark:border-border bg-[#52aa90] dark:bg-[#1d5747] text-foreground dark:text-foreground font-semibold text-xs md:text-sm text-center leading-tight cursor-default hover:brightness-95 transition-all">
               Native<br />Method<br />Interface<br />(JNI)
             </div>
           </AppTooltip>
@@ -308,7 +308,7 @@ function JVMArchitectureBlueprint() {
 
           {/* Native Method Library */}
           <AppTooltip content={JVM_TOOLTIPS["Native Method Library"]}>
-            <div className="w-[130px] h-[104px] flex items-center justify-center p-2 rounded-xl border-[2.5px] border-slate-800 dark:border-slate-300 bg-[#52aa90] dark:bg-[#1d5747] text-slate-900 dark:text-slate-100 font-bold text-xs md:text-sm text-center leading-tight shadow-md cursor-default hover:brightness-95 transition-all">
+            <div className="w-[130px] h-[104px] flex items-center justify-center p-2 rounded-xl border-[2.5px] border-border dark:border-border bg-[#52aa90] dark:bg-[#1d5747] text-foreground dark:text-foreground font-semibold text-xs md:text-sm text-center leading-tight cursor-default hover:brightness-95 transition-all">
               Native<br />Method<br />Library
             </div>
           </AppTooltip>
@@ -361,16 +361,16 @@ function LayersDiagram({ data }: { data: DiagramBox[] }) {
       return (
         <div
           key={box.label}
-          className="flex-1 min-w-[130px] rounded-lg border-[2px] border-slate-800 dark:border-slate-300 p-2.5 text-center shadow-xs"
+          className="flex-1 min-w-[130px] rounded-lg border-[2px] border-border dark:border-border p-2.5 text-center shadow-xs"
           style={{
             backgroundColor: pal.boxLight,
           }}
         >
-          <div className="font-bold text-xs md:text-sm text-slate-900 tracking-tight">
+          <div className="font-semibold text-xs md:text-sm text-foreground tracking-tight">
             {title}
           </div>
           {subtitle && (
-            <p className="text-xs text-slate-800 font-medium mt-1 leading-snug">
+            <p className="text-xs text-foreground font-medium mt-1 leading-snug">
               {subtitle}
             </p>
           )}
@@ -379,7 +379,7 @@ function LayersDiagram({ data }: { data: DiagramBox[] }) {
               {chips.map((chip, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center px-2 py-0.5 rounded border border-slate-800 bg-white text-slate-900 font-mono text-[11px] font-bold shadow-xs"
+                  className="inline-flex items-center px-2 py-0.5 rounded border border-border bg-popover text-foreground font-mono text-[0.6875rem] font-semibold shadow-xs"
                 >
                   {chip}
                 </span>
@@ -394,13 +394,13 @@ function LayersDiagram({ data }: { data: DiagramBox[] }) {
     return (
       <div
         key={box.label}
-        className="w-full rounded-xl border-[2.5px] border-slate-800 dark:border-slate-300 p-3.5 shadow-md space-y-3"
+        className="w-full rounded-xl border-[2.5px] border-border dark:border-border p-3.5 space-y-3"
         style={{
           backgroundColor: pal.containerLight,
         }}
       >
-        <div className="text-center font-bold text-sm md:text-base text-slate-900 tracking-tight">
-          {title} {subtitle && <span className="font-normal text-xs text-slate-700">({subtitle})</span>}
+        <div className="text-center font-semibold text-sm md:text-base text-foreground tracking-tight">
+          {title} {subtitle && <span className="font-normal text-xs text-foreground/80">({subtitle})</span>}
         </div>
         <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 justify-center items-stretch">
           {box.children!.map((child, cIdx) => renderLayer(child, depth + 1, cIdx))}
@@ -456,14 +456,14 @@ function FlowDiagram({
             <React.Fragment key={box.label}>
               {/* Process Box (Matching the image style) */}
               <div
-                className={`relative flex flex-col justify-between p-3.5 rounded-xl border-[2.5px] border-slate-800 dark:border-slate-300 shadow-sm ${
+                className={`relative flex flex-col justify-between p-3.5 rounded-xl border-[2.5px] border-border dark:border-border shadow-sm ${
                   isVert ? "w-full max-w-md" : "min-w-[175px] max-w-[250px]"
                 }`}
                 style={{
                   backgroundColor: pal.containerLight,
                 }}
               >
-                <div className="text-center text-xs md:text-sm font-bold text-slate-900 leading-snug space-y-0.5">
+                <div className="text-center text-xs md:text-sm font-semibold text-foreground leading-snug space-y-0.5">
                   {lines.map((line, lIdx) => (
                     <div key={lIdx}>{line}</div>
                   ))}
@@ -471,11 +471,11 @@ function FlowDiagram({
 
                 {/* Sub-steps inside (like child boxes in image) */}
                 {box.children && box.children.length > 0 && (
-                  <div className="mt-2.5 pt-2 border-t-[2px] border-slate-800/30 flex flex-wrap gap-1.5 justify-center">
+                  <div className="mt-2.5 pt-2 border-t-[2px] border-border/30 flex flex-wrap gap-1.5 justify-center">
                     {box.children.map((c, cIdx) => (
                       <span
                         key={cIdx}
-                        className="inline-block text-[11px] font-bold px-2 py-1 rounded-md border-[2px] border-slate-800 bg-white text-slate-900 shadow-xs"
+                        className="inline-block text-[0.6875rem] font-semibold px-2 py-1 rounded-md border-[2px] border-border bg-popover text-foreground shadow-xs"
                       >
                         {c.label}
                       </span>
@@ -535,17 +535,17 @@ function HierarchyDiagram({ data }: { data: DiagramBox[] }) {
       <div key={box.label} className="relative flex flex-col items-start min-w-0">
         {/* Node Box */}
         <div
-          className="group relative flex flex-col sm:flex-row sm:items-center gap-2 px-3.5 py-2.5 rounded-lg border-[2px] border-slate-800 dark:border-slate-300 shadow-sm"
+          className="group relative flex flex-col sm:flex-row sm:items-center gap-2 px-3.5 py-2.5 rounded-lg border-[2px] border-border dark:border-border shadow-sm"
           style={{
             backgroundColor: pal.boxLight,
           }}
         >
-          <span className="text-xs md:text-sm font-bold text-slate-900 tracking-tight">
+          <span className="text-xs md:text-sm font-semibold text-foreground tracking-tight">
             {name}
           </span>
 
           {subtitle && (
-            <span className="text-[11px] font-medium px-2 py-0.5 rounded border border-slate-800 bg-white/80 text-slate-900">
+            <span className="text-[0.6875rem] font-medium px-2 py-0.5 rounded border border-border bg-popover/80 text-foreground">
               {subtitle}
             </span>
           )}
@@ -553,10 +553,10 @@ function HierarchyDiagram({ data }: { data: DiagramBox[] }) {
 
         {/* Tree Branch Connectors */}
         {hasChildren && (
-          <div className="relative ml-4 md:ml-6 pl-5 md:pl-7 border-l-[2.5px] border-slate-800 dark:border-slate-400 mt-2 space-y-3 pt-1">
+          <div className="relative ml-4 md:ml-6 pl-5 md:pl-7 border-l-[2.5px] border-border dark:border-border mt-2 space-y-3 pt-1">
             {box.children!.map((child, cIdx) => (
               <div key={child.label} className="relative">
-                <div className="absolute -left-5 md:-left-7 top-4 w-4 md:w-6 h-[2.5px] bg-slate-800 dark:bg-slate-400" />
+                <div className="absolute -left-5 md:-left-7 top-4 w-4 md:w-6 h-[2.5px] bg-card dark:bg-muted-foreground/60" />
                 {renderNode(child, depth + 1, cIdx)}
               </div>
             ))}
@@ -587,11 +587,11 @@ function TableVisualDiagram({ data }: { data: DiagramBox[] }) {
         return (
           <div
             key={box.label}
-            className="rounded-xl border-[2.5px] border-slate-800 dark:border-slate-300 p-4 flex flex-col justify-between shadow-sm"
+            className="rounded-xl border-[2.5px] border-border dark:border-border p-4 flex flex-col justify-between shadow-sm"
             style={{ backgroundColor: pal.containerLight }}
           >
             <div>
-              <h4 className="text-sm md:text-base font-bold text-slate-900 mb-3 text-center tracking-tight border-b-[2px] border-slate-800/40 pb-2">
+              <h4 className="text-sm md:text-base font-semibold text-foreground mb-3 text-center tracking-tight border-b-[2px] border-border/40 pb-2">
                 {box.label}
               </h4>
 
@@ -601,7 +601,7 @@ function TableVisualDiagram({ data }: { data: DiagramBox[] }) {
                   {box.children.map((child, cIdx) => (
                     <div
                       key={cIdx}
-                      className="p-2.5 rounded-lg border-[2px] border-slate-800 text-xs md:text-sm font-bold text-slate-900 text-center shadow-xs"
+                      className="p-2.5 rounded-lg border-[2px] border-border text-xs md:text-sm font-semibold text-foreground text-center shadow-xs"
                       style={{ backgroundColor: pal.boxLight }}
                     >
                       {child.label}
@@ -699,14 +699,14 @@ function GraphDiagram({ data }: { data: GraphDiagramData }) {
   return (
     <div className="relative w-full p-2 md:p-4">
       {/* Zoom Toolbar */}
-      <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-white border-[2px] border-slate-800 rounded-lg p-1 shadow-sm">
+      <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-popover border-[2px] border-border rounded-lg p-1 shadow-sm">
         <AppTooltip content="Zoom in">
           <Button
             type="button"
             variant="ghost"
             size="icon"
             onClick={() => setZoomLevel((z) => Math.min(z + 0.15, 1.6))}
-            className="h-7 w-7 rounded text-slate-800 hover:bg-slate-100 hover:text-slate-900"
+            className="h-7 w-7 rounded text-foreground hover:bg-muted hover:text-foreground"
             aria-label="Zoom in"
           >
             <ZoomIn size={14} />
@@ -718,7 +718,7 @@ function GraphDiagram({ data }: { data: GraphDiagramData }) {
             variant="ghost"
             size="icon"
             onClick={() => setZoomLevel((z) => Math.max(z - 0.15, 0.75))}
-            className="h-7 w-7 rounded text-slate-800 hover:bg-slate-100 hover:text-slate-900"
+            className="h-7 w-7 rounded text-foreground hover:bg-muted hover:text-foreground"
             aria-label="Zoom out"
           >
             <ZoomOut size={14} />
@@ -730,7 +730,7 @@ function GraphDiagram({ data }: { data: GraphDiagramData }) {
             variant="ghost"
             size="icon"
             onClick={() => setZoomLevel(1)}
-            className="h-7 w-7 rounded text-slate-800 hover:bg-slate-100 hover:text-slate-900"
+            className="h-7 w-7 rounded text-foreground hover:bg-muted hover:text-foreground"
             aria-label="Reset zoom"
           >
             <RotateCcw size={14} />
@@ -871,28 +871,28 @@ function GraphDiagram({ data }: { data: GraphDiagramData }) {
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 mt-2 border-t-[2px] border-slate-800 text-[11px] font-mono">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 mt-2 border-t-[2px] border-border text-[0.6875rem] font-mono">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-slate-900 dark:text-slate-100">
+          <span className="font-semibold text-foreground dark:text-foreground">
             {directed ? "→ Directed Graph" : "— Undirected Graph"}
           </span>
           {weighted && (
-            <span className="text-slate-800 dark:text-slate-200 font-bold">
+            <span className="text-foreground dark:text-foreground/85 font-semibold">
               • Weighted Edges
             </span>
           )}
           {highlightPath.length > 0 && (
-            <span className="text-emerald-700 dark:text-emerald-400 font-bold">
+            <span className="text-success dark:text-success font-semibold">
               Path: {highlightPath.join(" → ")}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-bold">
-          <span className="px-2 py-0.5 rounded bg-white border border-slate-800 text-slate-900">
+        <div className="flex items-center gap-2 text-foreground dark:text-foreground/85 font-semibold">
+          <span className="px-2 py-0.5 rounded bg-popover border border-border text-foreground">
             |V| = {nodes.length}
           </span>
-          <span className="px-2 py-0.5 rounded bg-white border border-slate-800 text-slate-900">
+          <span className="px-2 py-0.5 rounded bg-popover border border-border text-foreground">
             |E| = {edges.length}
           </span>
         </div>
@@ -951,7 +951,7 @@ export function DiagramRenderer({ diagram }: { diagram: Diagram }) {
   return (
     <motion.div
       className={`diag-frame transition-all duration-300 ${
-        isExpanded ? "ring-2 ring-primary/40 shadow-2xl" : ""
+        isExpanded ? "ring-2 ring-primary/40 shadow-overlay" : ""
       }`}
       initial={{ opacity: 0, y: 6 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -961,11 +961,11 @@ export function DiagramRenderer({ diagram }: { diagram: Diagram }) {
       {/* ── Technical Header Bar ── */}
       <div className="diag-header-bar">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex items-center justify-center w-7 h-7 rounded-lg shrink-0 border-[2px] border-slate-800 bg-white text-slate-900 shadow-xs">
+          <div className="flex items-center justify-center w-7 h-7 rounded-lg shrink-0 border-[2px] border-border bg-popover text-foreground shadow-xs">
             {typeConfig.icon}
           </div>
 
-          <h3 className="text-xs md:text-sm font-bold text-slate-900 dark:text-slate-100 truncate tracking-tight">
+          <h3 className="text-xs md:text-sm font-semibold text-foreground dark:text-foreground truncate tracking-tight">
             {diagram.title}
           </h3>
         </div>
@@ -973,7 +973,7 @@ export function DiagramRenderer({ diagram }: { diagram: Diagram }) {
         <div className="flex items-center gap-2 shrink-0">
           <Badge
             variant="outline"
-            className="hidden sm:inline-flex text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 border-slate-800 bg-white text-slate-900 shadow-xs"
+            className="hidden sm:inline-flex text-[0.625rem] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 border-border bg-popover text-foreground shadow-xs"
           >
             {typeConfig.label}
           </Badge>
@@ -984,7 +984,7 @@ export function DiagramRenderer({ diagram }: { diagram: Diagram }) {
               variant="outline"
               size="icon"
               onClick={() => setIsExpanded(!isExpanded)}
-              className="h-7 w-7 rounded text-slate-700 hover:text-slate-900 border-slate-800 bg-white hover:bg-slate-100 shadow-xs"
+              className="h-7 w-7 rounded text-foreground/80 hover:text-foreground border-border bg-popover hover:bg-muted shadow-xs"
               aria-label="Toggle diagram size"
             >
               {isExpanded ? <Minimize2 size={13} /> : <Maximize2 size={13} />}

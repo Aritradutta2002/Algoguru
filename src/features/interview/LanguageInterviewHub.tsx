@@ -172,7 +172,7 @@ export function LanguageInterviewHub({
           {...fadeUp}
           transition={{ duration: 0.4 }}
           aria-label="Breadcrumb"
-          className="cjh-breadcrumb text-[11px] text-muted-foreground mb-8 font-mono"
+          className="cjh-breadcrumb text-[0.6875rem] text-muted-foreground mb-8 font-mono"
         >
           <Link href="/" className="hover:text-primary transition-colors">
             Home
@@ -200,10 +200,10 @@ export function LanguageInterviewHub({
               <div className="cjh-hero-badge mb-5">
                 <BadgeIcon size={13} /> {badgeText}
               </div>
-              <h1 className="cjh-hero-title text-3xl md:text-[2.75rem] lg:text-5xl 2xl:text-[3.5rem] font-bold leading-[1.1] mb-4">
+              <h1 className="cjh-hero-title text-3xl md:text-[2.75rem] lg:text-5xl 2xl:text-[3.5rem] font-semibold leading-[1.1] mb-4">
                 {heroHeadlinePrefix} <span>Crack the interview.</span>
               </h1>
-              <p className="text-[15px] md:text-base text-muted-foreground leading-relaxed mb-7 max-w-xl">
+              <p className="text-[0.9375rem] md:text-base text-muted-foreground leading-relaxed mb-7 max-w-xl">
                 {heroDescription}
               </p>
               <div className="flex flex-wrap items-center gap-3">
@@ -322,7 +322,7 @@ export function LanguageInterviewHub({
                 </span>
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary whitespace-nowrap shrink-0">
               Get started{" "}
               <ArrowRight
                 size={13}
@@ -362,7 +362,7 @@ export function LanguageInterviewHub({
                     <div className="cjh-path-icon border bg-obsidian-elevated border-obsidian-border text-foreground">
                       <Icon size={20} />
                     </div>
-                    <h3 className="text-[15px] font-bold mb-1.5 group-hover:text-primary transition-colors relative z-10">
+                    <h3 className="text-[0.9375rem] font-semibold mb-1.5 group-hover:text-primary transition-colors relative z-10">
                       {path.title}
                     </h3>
                     <p className="text-xs text-muted-foreground leading-relaxed relative z-10 flex-1">
@@ -415,10 +415,10 @@ export function LanguageInterviewHub({
                       {topic.icon}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-sm font-bold truncate group-hover:text-primary transition-colors">
+                      <h3 className="text-sm font-semibold truncate group-hover:text-primary transition-colors">
                         {topic.title}
                       </h3>
-                      <p className="text-[10px] font-mono text-muted-foreground mt-0.5">
+                      <p className="text-[0.625rem] font-mono text-muted-foreground mt-0.5">
                         Topic {String(number).padStart(2, "0")} · {done}/{total} solved
                       </p>
                     </div>
@@ -475,14 +475,14 @@ export function LanguageInterviewHub({
                   className="cjh-question-card group"
                 >
                   <div className="flex items-center gap-2 mb-2.5 flex-wrap">
-                    <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-primary">
+                    <span className="font-mono text-[0.625rem] font-semibold px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-primary">
                       Q{String(entry.index + 1).padStart(2, "0")}
                     </span>
                     {entry.meta.difficulty && (
                       <CppDifficultyBadge difficulty={entry.meta.difficulty} />
                     )}
                   </div>
-                  <h3 className="text-[14px] font-semibold leading-snug mb-3 group-hover:text-primary transition-colors line-clamp-2 flex-1">
+                  <h3 className="text-[0.875rem] font-semibold leading-snug mb-3 group-hover:text-primary transition-colors line-clamp-2 flex-1">
                     {entry.question.question}
                   </h3>
                   <div className="mt-auto">
@@ -511,7 +511,7 @@ export function LanguageInterviewHub({
               </div>
               <h2
                 id="quick-revision-heading"
-                className="text-xl md:text-2xl font-bold mb-2 flex items-center gap-2"
+                className="text-xl md:text-2xl font-semibold mb-2 flex items-center gap-2"
               >
                 <Timer size={20} className="text-primary" /> Interview tomorrow?
               </h2>

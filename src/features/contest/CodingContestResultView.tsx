@@ -223,9 +223,9 @@ export function CodingContestResultView({
                     <Card className="rounded-[0.875rem] border-obsidian-border bg-obsidian-pane p-5 shadow-none">
                       <div className="flex flex-wrap items-center gap-2">
                         {result?.solved ? (
-                          <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-emerald-600" />
+                          <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-success" />
                         ) : result?.submitted ? (
-                          <XCircle aria-hidden="true" className="h-4 w-4 text-rose-600" />
+                          <XCircle aria-hidden="true" className="h-4 w-4 text-destructive" />
                         ) : (
                           <CircleSlash aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                         )}

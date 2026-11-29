@@ -421,7 +421,7 @@ export default function PracticeView() {
               <h1 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-4xl md:text-5xl text-foreground">
                 Master code. Ace interviews.
               </h1>
-              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-muted-foreground">
+              <p className="mt-4 max-w-2xl text-[0.9375rem] leading-7 text-muted-foreground">
                 Curated by pattern — Array, String, Binary Search, Stack, Linked
                 List, Heap, Tree &amp; more. Track progress, save notes, and solve
                 with editorial.
@@ -465,7 +465,7 @@ export default function PracticeView() {
 
                 <div className="mt-4 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-md border border-obsidian-border bg-obsidian-elevated p-2">
-                    <div className="text-[11px] font-medium text-muted-foreground">
+                    <div className="text-[0.6875rem] font-medium text-muted-foreground">
                       Solved
                     </div>
                     <div className="mt-0.5 text-sm font-semibold text-foreground tabular-nums">
@@ -473,7 +473,7 @@ export default function PracticeView() {
                     </div>
                   </div>
                   <div className="rounded-md border border-obsidian-border bg-obsidian-elevated p-2">
-                    <div className="text-[11px] font-medium text-muted-foreground">
+                    <div className="text-[0.6875rem] font-medium text-muted-foreground">
                       Saved
                     </div>
                     <div className="mt-0.5 text-sm font-semibold text-foreground tabular-nums">
@@ -481,7 +481,7 @@ export default function PracticeView() {
                     </div>
                   </div>
                   <div className="rounded-md border border-primary/30 bg-primary/10 p-2">
-                    <div className="text-[11px] font-medium text-primary">
+                    <div className="text-[0.6875rem] font-medium text-primary">
                       Remaining
                     </div>
                     <div className="mt-0.5 text-sm font-semibold text-primary tabular-nums">
@@ -510,7 +510,7 @@ export default function PracticeView() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search problems or companies…"
                 aria-label="Search problems or companies"
-                className="h-10 w-full rounded-lg border-obsidian-border bg-obsidian-pane pl-9 pr-9 text-[13px] text-foreground shadow-none placeholder:text-muted-foreground/60 hover:border-obsidian-border focus-visible:border-foreground/30 focus-visible:bg-obsidian-elevated focus-visible:ring-0 md:text-[13px]"
+                className="h-10 w-full rounded-lg border-obsidian-border bg-obsidian-pane pl-9 pr-9 text-[0.8125rem] text-foreground shadow-none placeholder:text-muted-foreground/60 hover:border-obsidian-border focus-visible:border-foreground/30 focus-visible:bg-obsidian-elevated focus-visible:ring-0 md:text-[0.8125rem]"
               />
               {query.length > 0 && (
                 <Button
@@ -536,7 +536,7 @@ export default function PracticeView() {
                   onClick={() => setDifficultyFilter(level)}
                   aria-pressed={difficultyFilter === level}
                   className={cn(
-                    "h-8 rounded-lg border-obsidian-border px-3 text-[11.5px] font-medium",
+                    "h-8 rounded-lg border-obsidian-border px-3 text-[0.7188rem] font-medium",
                     difficultyFilter === level
                       ? "bg-foreground/[0.08] text-foreground hover:bg-foreground/[0.1]"
                       : "bg-obsidian-pane text-muted-foreground hover:bg-obsidian-elevated hover:text-foreground",
@@ -558,7 +558,7 @@ export default function PracticeView() {
                 onClick={() => setOnlyUnsolved((value) => !value)}
                 aria-pressed={onlyUnsolved}
                 className={cn(
-                  "h-8 gap-1.5 rounded-lg border-obsidian-border px-3 text-[11.5px] font-medium",
+                  "h-8 gap-1.5 rounded-lg border-obsidian-border px-3 text-[0.7188rem] font-medium",
                   onlyUnsolved
                     ? "bg-foreground/[0.08] text-foreground hover:bg-foreground/[0.1]"
                     : "bg-obsidian-pane text-muted-foreground hover:bg-obsidian-elevated hover:text-foreground",
@@ -574,7 +574,7 @@ export default function PracticeView() {
                 onClick={() => setOnlySaved((value) => !value)}
                 aria-pressed={onlySaved}
                 className={cn(
-                  "h-8 gap-1.5 rounded-lg border-obsidian-border px-3 text-[11.5px] font-medium",
+                  "h-8 gap-1.5 rounded-lg border-obsidian-border px-3 text-[0.7188rem] font-medium",
                   onlySaved
                     ? "bg-foreground/[0.08] text-foreground hover:bg-foreground/[0.1]"
                     : "bg-obsidian-pane text-muted-foreground hover:bg-obsidian-elevated hover:text-foreground",
@@ -586,7 +586,7 @@ export default function PracticeView() {
             </div>
           </div>
 
-          <div className="mt-2 flex items-center justify-between gap-3 text-[10.5px] text-muted-foreground">
+          <div className="mt-2 flex items-center justify-between gap-3 text-[0.6562rem] text-muted-foreground">
             <span>
               Showing{" "}
               <span className="font-semibold text-foreground/80">
@@ -600,7 +600,7 @@ export default function PracticeView() {
                 variant="ghost"
                 size="sm"
                 onClick={clearFilters}
-                className="h-auto gap-1 rounded-md px-1.5 py-1 text-[10.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="h-auto gap-1 rounded-md px-1.5 py-1 text-[0.6562rem] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 <RotateCcw size={10} />
                 Clear filters
@@ -637,7 +637,7 @@ export default function PracticeView() {
                         {topic.title}
                         <Badge
                           variant="outline"
-                          className="hidden border-obsidian-border bg-foreground/[0.04] px-2 py-0.5 text-[11px] font-medium text-muted-foreground md:inline-flex"
+                          className="hidden border-obsidian-border bg-foreground/[0.04] px-2 py-0.5 text-[0.6875rem] font-medium text-muted-foreground md:inline-flex"
                         >
                           {topicSolved}/{topicTotal}
                         </Badge>
@@ -673,7 +673,7 @@ export default function PracticeView() {
                         className="group flex flex-col overflow-hidden rounded-[0.875rem] border-obsidian-border bg-obsidian-pane shadow-none transition-all duration-200 hover:bg-obsidian-elevated/40"
                       >
                         <div
-                          className={`h-0.5 w-full ${isDone ? "bg-emerald-500" : "bg-obsidian-border"}`}
+                          className={`h-0.5 w-full ${isDone ? "bg-success" : "bg-obsidian-border"}`}
                         />
                         <Accordion
                           type="single"
@@ -698,7 +698,7 @@ export default function PracticeView() {
                                     className={cn(
                                       "shrink-0 px-2.5 py-0.5 text-xs font-medium",
                                       isDone
-                                        ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                                        ? "bg-success/10 border-success/30 text-success"
                                         : "bg-obsidian-elevated border-obsidian-border text-muted-foreground",
                                     )}
                                   >
@@ -711,7 +711,7 @@ export default function PracticeView() {
                                 </p>
                                 <div className="w-full h-1.5 bg-obsidian-elevated rounded-full overflow-hidden mt-2">
                                   <motion.div
-                                    className={`h-full ${isDone ? "bg-emerald-500" : "bg-foreground/50"}`}
+                                    className={`h-full ${isDone ? "bg-success" : "bg-foreground/50"}`}
                                     initial={{ width: 0 }}
                                     animate={{ width: `${progress}%` }}
                                     transition={{ duration: 0.5 }}
@@ -760,7 +760,7 @@ export default function PracticeView() {
                                           className={cn(
                                             "border-obsidian-border transition-colors",
                                             checked
-                                              ? "bg-emerald-500/5 hover:bg-emerald-500/10"
+                                              ? "bg-success/5 hover:bg-success/10"
                                               : "hover:bg-obsidian-elevated/70",
                                           )}
                                         >
@@ -771,7 +771,7 @@ export default function PracticeView() {
                                               onCheckedChange={() =>
                                                 void toggleProblem(prob.id)
                                               }
-                                              className="h-4 w-4 rounded border-obsidian-border data-[state=checked]:bg-emerald-500 data-[state=checked]:border-emerald-500 shrink-0"
+                                              className="h-4 w-4 rounded border-obsidian-border data-[state=checked]:bg-success data-[state=checked]:border-success shrink-0"
                                             />
                                           </TableCell>
                                           <TableCell className="px-3 py-3 align-middle min-w-[180px]">
@@ -790,7 +790,7 @@ export default function PracticeView() {
                                               {checked && (
                                                 <CheckCircle2
                                                   size={14}
-                                                  className="text-emerald-400 shrink-0 hidden sm:inline"
+                                                  className="text-success shrink-0 hidden sm:inline"
                                                 />
                                               )}
                                               {rowBusy && (
@@ -808,7 +808,7 @@ export default function PracticeView() {
                                                     <Badge
                                                       key={`${prob.id}-m-${c}`}
                                                       variant="secondary"
-                                                      className="border border-obsidian-border bg-obsidian-elevated px-1.5 py-0 text-[10px] font-normal text-muted-foreground"
+                                                      className="border border-obsidian-border bg-obsidian-elevated px-1.5 py-0 text-[0.625rem] font-normal text-muted-foreground"
                                                     >
                                                       {c}
                                                     </Badge>
@@ -824,7 +824,7 @@ export default function PracticeView() {
                                                   <Badge
                                                     key={`${prob.id}-${c}`}
                                                     variant="secondary"
-                                                    className="border border-obsidian-border bg-obsidian-elevated px-2 py-0.5 text-[11px] font-normal text-muted-foreground"
+                                                    className="border border-obsidian-border bg-obsidian-elevated px-2 py-0.5 text-[0.6875rem] font-normal text-muted-foreground"
                                                   >
                                                     {c}
                                                   </Badge>
@@ -1021,7 +1021,7 @@ export default function PracticeView() {
               />
             ))}
             <motion.div
-              className="absolute -left-7 -top-7 h-14 w-14 rounded-full border-2 border-amber-500/50"
+              className="absolute -left-7 -top-7 h-14 w-14 rounded-full border-2 border-warning/50"
               initial={{ scale: 0.25, opacity: 0.85 }}
               animate={{ scale: 1.7, opacity: 0 }}
               transition={{ duration: 0.65, ease: "easeOut" }}

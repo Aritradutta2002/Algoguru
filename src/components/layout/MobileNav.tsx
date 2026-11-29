@@ -51,7 +51,7 @@ export function MobileNav({ onMore, moreActive, moreOpen = false }: MobileNavPro
             href={item.path}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative touch-manipulation flex min-h-[52px] flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10.5px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 select-none",
+              "relative touch-manipulation flex min-h-[52px] flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[0.6562rem] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 select-none",
               active
                 ? "text-foreground [&_svg]:text-foreground"
                 : "text-muted-foreground [&_svg]:text-muted-foreground hover:text-foreground",
@@ -81,7 +81,7 @@ export function MobileNav({ onMore, moreActive, moreOpen = false }: MobileNavPro
         aria-expanded={moreOpen}
         aria-controls={moreOpen ? "header-navigation-menu" : undefined}
         className={cn(
-          "relative touch-manipulation flex min-h-[52px] flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10.5px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 select-none",
+          "relative touch-manipulation flex min-h-[52px] flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[0.6562rem] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 select-none",
           moreActive || moreOpen
             ? "text-foreground [&_svg]:text-foreground"
             : "text-muted-foreground [&_svg]:text-muted-foreground hover:text-foreground",

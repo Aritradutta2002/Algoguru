@@ -119,7 +119,7 @@ function CoggleNodeImpl({ data, selected }: NodeProps<Node<CoggleNodeData>>) {
           )}
         </span>
 
-        <span className="relative min-w-0 flex-1 truncate text-[18px] font-bold leading-none tracking-[-0.01em]">
+        <span className="relative min-w-0 flex-1 truncate text-[1.125rem] font-semibold leading-none tracking-[-0.01em]">
           {title}
         </span>
       </Button>
@@ -137,7 +137,7 @@ function CoggleNodeImpl({ data, selected }: NodeProps<Node<CoggleNodeData>>) {
           title={isCollapsed ? `Expand ${childCount} topics` : "Collapse branch"}
           aria-label={isCollapsed ? `Expand ${title}` : `Collapse ${title}`}
           className={cn(
-            "relative mr-4 flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full px-2 text-[13px] font-bold transition-all duration-150 [&_svg]:size-3.5",
+            "relative mr-4 flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full px-2 text-[0.8125rem] font-semibold transition-all duration-150 [&_svg]:size-3.5",
             isCollapsed
               ? "bg-white/95 scale-105 opacity-100"
               : cn(chipIdle, "opacity-0 group-hover:opacity-100 focus-visible:opacity-100")

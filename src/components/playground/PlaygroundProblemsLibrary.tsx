@@ -16,14 +16,14 @@ type Props = {
   activeSlug: string | null;
 };
 
-const TOPIC_ACCENT_FALLBACK = { bg: "bg-zinc-900", text: "text-zinc-900", border: "border-zinc-200", soft: "bg-zinc-50" };
+const TOPIC_ACCENT_FALLBACK = { bg: "bg-card", text: "text-zinc-900", border: "border-border", soft: "bg-background" };
 
 const TOPIC_ACCENTS: Record<string, { bg: string; text: string; border: string; soft: string }> = {
   array: { bg: "bg-blue-500", text: "text-blue-600", border: "border-blue-200", soft: "bg-blue-50 dark:bg-blue-950/30" },
-  strings: { bg: "bg-emerald-500", text: "text-emerald-600", border: "border-emerald-200", soft: "bg-emerald-50 dark:bg-emerald-950/30" },
+  strings: { bg: "bg-success", text: "text-success", border: "border-success", soft: "bg-success dark:bg-success/30" },
   "binary-search": { bg: "bg-blue-400", text: "text-blue-600", border: "border-blue-200", soft: "bg-blue-50 dark:bg-blue-950/30" },
   stack: { bg: "bg-purple-500", text: "text-purple-600", border: "border-purple-200", soft: "bg-purple-50 dark:bg-purple-950/30" },
-  "linked-list": { bg: "bg-rose-500", text: "text-rose-600", border: "border-rose-200", soft: "bg-rose-50 dark:bg-rose-950/30" },
+  "linked-list": { bg: "bg-destructive", text: "text-destructive", border: "border-destructive", soft: "bg-destructive dark:bg-destructive/30" },
   "double-linked-list": { bg: "bg-pink-500", text: "text-pink-600", border: "border-pink-200", soft: "bg-pink-50 dark:bg-pink-950/30" },
   hashmap: { bg: "bg-cyan-500", text: "text-cyan-600", border: "border-cyan-200", soft: "bg-cyan-50 dark:bg-cyan-950/30" },
   heap: { bg: "bg-indigo-500", text: "text-indigo-600", border: "border-indigo-200", soft: "bg-indigo-50 dark:bg-indigo-950/30" },
@@ -34,20 +34,20 @@ const TOPIC_ACCENTS: Record<string, { bg: string; text: string; border: string; 
   backtracking: { bg: "bg-fuchsia-500", text: "text-fuchsia-600", border: "border-fuchsia-200", soft: "bg-fuchsia-50 dark:bg-fuchsia-950/30" },
   greedy: { bg: "bg-yellow-500", text: "text-yellow-700", border: "border-yellow-200", soft: "bg-yellow-50 dark:bg-yellow-950/30" },
   "dynamic-programming": { bg: "bg-violet-600", text: "text-violet-700", border: "border-violet-200", soft: "bg-violet-50 dark:bg-violet-950/30" },
-  trie: { bg: "bg-emerald-600", text: "text-emerald-700", border: "border-emerald-200", soft: "bg-emerald-50 dark:bg-emerald-950/30" },
-  "bit-manipulation": { bg: "bg-slate-600", text: "text-slate-700", border: "border-slate-200", soft: "bg-slate-50 dark:bg-slate-900/30" },
+  trie: { bg: "bg-success", text: "text-success", border: "border-success", soft: "bg-success dark:bg-success/30" },
+  "bit-manipulation": { bg: "bg-muted-foreground", text: "text-foreground/80", border: "border-border", soft: "bg-background dark:bg-foreground/10" },
 };
 
 function getDifficultyColor(diff: string) {
   switch (diff) {
     case "Easy":
-      return "bg-emerald-500 text-white border-emerald-500";
+      return "bg-success text-success-foreground border-success";
     case "Medium":
-      return "bg-amber-500 text-white border-amber-500";
+      return "bg-warning text-warning-foreground border-warning";
     case "Hard":
-      return "bg-rose-500 text-white border-rose-500";
+      return "bg-destructive text-destructive-foreground border-destructive";
     default:
-      return "bg-zinc-500 text-white";
+      return "bg-muted-foreground text-foreground";
   }
 }
 
@@ -89,7 +89,7 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search practice problems…"
-            className="lc-field w-full pl-8 pr-3 h-8 text-[12px]"
+            className="lc-field w-full pl-8 pr-3 h-8 text-[0.75rem]"
           />
         </div>
         <div className="flex items-center gap-1.5">
@@ -100,12 +100,12 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
               variant="ghost"
               size="sm"
               onClick={() => setDifficultyFilter(d)}
-              className={`h-auto px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${difficultyFilter === d ? "bg-[color:var(--lc-text)] text-[color:var(--lc-panel)] border-[color:var(--lc-text)] hover:bg-[color:var(--lc-text)] hover:text-[color:var(--lc-panel)]" : "bg-transparent border-[color:var(--lc-border)] text-[color:var(--lc-muted)] hover:text-[color:var(--lc-text)]"}`}
+              className={`h-auto px-2.5 py-1 rounded-full text-[0.6875rem] font-semibold border transition-colors ${difficultyFilter === d ? "bg-[color:var(--lc-text)] text-[color:var(--lc-panel)] border-[color:var(--lc-text)] hover:bg-[color:var(--lc-text)] hover:text-[color:var(--lc-panel)]" : "bg-transparent border-[color:var(--lc-border)] text-[color:var(--lc-muted)] hover:text-[color:var(--lc-text)]"}`}
             >
               {d}
             </Button>
           ))}
-          <span className="ml-auto text-[11px]" style={{ color: "var(--lc-faint)" }}>
+          <span className="ml-auto text-[0.6875rem]" style={{ color: "var(--lc-faint)" }}>
             {totalVisible} problems
           </span>
         </div>
@@ -114,7 +114,7 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
       {/* List */}
       <div className="flex-1 overflow-auto p-2 space-y-3">
         {filtered.length === 0 ? (
-          <div className="px-3 py-10 text-center text-[12px]" style={{ color: "var(--lc-faint)" }}>
+          <div className="px-3 py-10 text-center text-[0.75rem]" style={{ color: "var(--lc-faint)" }}>
             No problems match your search.
           </div>
         ) : (
@@ -130,10 +130,10 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
                   <span className={`w-7 h-7 rounded-lg ${accent.bg} text-white flex items-center justify-center shrink-0`}>
                     <Layers size={13} />
                   </span>
-                  <span className="text-[13px] font-bold flex-1 truncate" style={{ color: "var(--lc-text)" }}>
+                  <span className="text-[0.8125rem] font-semibold flex-1 truncate" style={{ color: "var(--lc-text)" }}>
                     {topic.title}
                   </span>
-                  <span className="text-[11px] px-2 py-0.5 rounded-full border" style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border)" }}>
+                  <span className="text-[0.6875rem] px-2 py-0.5 rounded-full border" style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border)" }}>
                     {topic.subtopics.reduce((a, s) => a + s.problems.length, 0)}
                   </span>
                   <ChevronDown size={13} className={`transition-transform ${isTopicOpen ? "rotate-180" : ""}`} style={{ color: "var(--lc-muted)" }} />
@@ -149,10 +149,10 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
                             onClick={() => setExpandedSubtopic(isSubOpen ? null : sub.id)}
                             className="w-full flex items-center gap-2 px-3 py-2 text-left lc-hover"
                           >
-                            <span className="text-[12px] font-semibold flex-1 truncate" style={{ color: "var(--lc-text)" }}>
+                            <span className="text-[0.75rem] font-semibold flex-1 truncate" style={{ color: "var(--lc-text)" }}>
                               {sub.title}
                             </span>
-                            <span className="text-[11px]" style={{ color: "var(--lc-faint)" }}>
+                            <span className="text-[0.6875rem]" style={{ color: "var(--lc-faint)" }}>
                               {sub.problems.length}
                             </span>
                             <ChevronDown size={12} className={`transition-transform ${isSubOpen ? "rotate-180" : ""}`} style={{ color: "var(--lc-muted)" }} />
@@ -172,13 +172,13 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
                                   >
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center gap-1.5">
-                                        <span className="text-[12px] font-semibold truncate" style={{ color: "var(--lc-text)" }}>
+                                        <span className="text-[0.75rem] font-semibold truncate" style={{ color: "var(--lc-text)" }}>
                                           {prob.title}
                                         </span>
-                                        <Badge className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full border shrink-0 ${getDifficultyColor(prob.difficulty)}`}>{prob.difficulty}</Badge>
+                                        <Badge className={`text-[0.625rem] font-semibold px-1.5 py-0.5 rounded-full border shrink-0 ${getDifficultyColor(prob.difficulty)}`}>{prob.difficulty}</Badge>
                                       </div>
                                       <div className="flex items-center gap-1 mt-0.5">
-                                        <span className="text-[10px] font-mono truncate" style={{ color: "var(--lc-faint)" }}>
+                                        <span className="text-[0.625rem] font-mono truncate" style={{ color: "var(--lc-faint)" }}>
                                           {slug || prob.id}
                                         </span>
                                         {prob.leetcodeLink && (
@@ -187,7 +187,7 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
                                             target="_blank"
                                             rel="noreferrer"
                                             onClick={(e) => e.stopPropagation()}
-                                            className="p-0.5 rounded hover:bg-black/10 dark:hover:bg-white/10 shrink-0"
+                                            className="p-0.5 rounded hover:bg-foreground/10 shrink-0"
                                             title="Open LeetCode"
                                           >
                                             <ExternalLink size={10} style={{ color: "var(--lc-muted)" }} />
@@ -212,7 +212,7 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
                                         );
                                       }}
                                       disabled={isLoading}
-                                      className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors disabled:opacity-50 ${isActive ? "bg-[color:var(--lc-accent)] text-white border-[color:var(--lc-accent)]" : "bg-[color:var(--lc-panel)] text-[color:var(--lc-text)] border-[color:var(--lc-border)] hover:border-[color:var(--lc-accent)] hover:text-[color:var(--lc-accent)]"}`}
+                                      className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.6875rem] font-semibold border transition-colors disabled:opacity-50 ${isActive ? "bg-[color:var(--lc-accent)] text-white border-[color:var(--lc-accent)]" : "bg-[color:var(--lc-panel)] text-[color:var(--lc-text)] border-[color:var(--lc-border)] hover:border-[color:var(--lc-accent)] hover:text-[color:var(--lc-accent)]"}`}
                                     >
                                       {isLoading ? <Loader2 size={11} className="animate-spin" /> : <Code2 size={11} />}
                                       {isLoading ? "Loading" : isActive ? "Loaded" : "Load"}
@@ -231,7 +231,7 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
             );
           })
         )}
-        <div className="px-2 py-2 text-[11px] leading-relaxed rounded-lg border" style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border-soft)", background: "var(--lc-panel)" }}>
+        <div className="px-2 py-2 text-[0.6875rem] leading-relaxed rounded-lg border" style={{ color: "var(--lc-muted)", borderColor: "var(--lc-border-soft)", background: "var(--lc-panel)" }}>
           Click <b style={{ color: "var(--lc-text)" }}>Load</b> to open the problem in the editor with starter code and sample testcases. Add custom cases in the Testcase tab.
         </div>
       </div>

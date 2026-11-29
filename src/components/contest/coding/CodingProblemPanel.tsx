@@ -24,9 +24,9 @@ import {
  */
 
 const DIFFICULTY_TIER_STYLES: Record<PublicCodingProblem["difficulty"], string> = {
-  easy: "border-transparent bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
-  medium: "border-transparent bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  hard: "border-transparent bg-rose-500/15 text-rose-700 dark:text-rose-400",
+  easy: "border-transparent bg-success/15 text-success dark:text-success",
+  medium: "border-transparent bg-warning/15 text-warning dark:text-warning",
+  hard: "border-transparent bg-destructive/15 text-destructive dark:text-destructive",
 };
 
 export function CodingDifficultyBadge({
@@ -97,16 +97,16 @@ function ProblemStatement({ problem }: { problem: PublicCodingProblem }) {
         ))}
       </div>
 
-      <p className="mt-6 whitespace-pre-wrap text-[15px] leading-7 text-foreground/90">
+      <p className="mt-6 whitespace-pre-wrap text-[0.9375rem] leading-7 text-foreground/90">
         {problem.description}
       </p>
 
       {problem.examples.map((example, index) => (
         <section key={`${example.input}-${index}`} className="mt-7">
-          <h3 className="text-[15px] font-semibold text-foreground">
+          <h3 className="text-[0.9375rem] font-semibold text-foreground">
             Example {index + 1}:
           </h3>
-          <div className="mt-3 space-y-2.5 border-l-2 border-surface-line pl-5 text-[15px] leading-6 text-foreground/90">
+          <div className="mt-3 space-y-2.5 border-l-2 border-surface-line pl-5 text-[0.9375rem] leading-6 text-foreground/90">
             <p>Input: {example.input}</p>
             <p>Output: {example.output}</p>
             {example.explanation ? (

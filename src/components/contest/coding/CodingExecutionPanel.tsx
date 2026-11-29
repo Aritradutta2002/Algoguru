@@ -38,20 +38,20 @@ import { cn } from "@/lib/utils";
 
 const VERDICT_STYLES: Record<ExecutionVerdict, string> = {
   accepted:
-    "border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold",
+    "border-success/50 bg-success/10 text-success dark:text-success font-semibold",
   wrong_answer:
-    "border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-400 font-semibold",
+    "border-destructive/50 bg-destructive/10 text-destructive dark:text-destructive font-semibold",
   compile_error:
-    "border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-400 font-semibold",
+    "border-destructive/50 bg-destructive/10 text-destructive dark:text-destructive font-semibold",
   runtime_error:
-    "border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-400 font-semibold",
+    "border-destructive/50 bg-destructive/10 text-destructive dark:text-destructive font-semibold",
   time_limit_exceeded:
-    "border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold",
+    "border-warning/50 bg-warning/10 text-warning dark:text-warning font-semibold",
   memory_limit_exceeded:
-    "border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold",
+    "border-warning/50 bg-warning/10 text-warning dark:text-warning font-semibold",
   unavailable: "border-border bg-muted text-muted-foreground",
   rate_limited:
-    "border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold",
+    "border-warning/50 bg-warning/10 text-warning dark:text-warning font-semibold",
 };
 
 export function CodingExecutionPanel({
@@ -268,7 +268,7 @@ function SampleResults({
       {result.mode === "practice" && result.verdict !== "unavailable" ? (
         <Alert
           role="status"
-          className="rounded-lg border-amber-500/40 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-900 dark:text-amber-300 [&>svg]:left-3 [&>svg]:top-3 [&>svg]:text-amber-600 dark:[&>svg]:text-amber-400"
+          className="rounded-lg border-warning/40 bg-warning/10 p-3 text-xs leading-relaxed text-warning dark:text-warning [&>svg]:left-3 [&>svg]:top-3 [&>svg]:text-warning dark:[&>svg]:text-warning"
         >
           <AlertTriangle aria-hidden="true" className="h-4 w-4" />
           <AlertDescription className="text-xs leading-relaxed">
@@ -315,8 +315,8 @@ function SampleResults({
       ) : null}
 
       {result.compileDiagnostics.length ? (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-3.5">
-          <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-400">
+        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3.5">
+          <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-destructive dark:text-destructive">
             <XCircle aria-hidden="true" className="h-3.5 w-3.5" />
             Compilation problems
           </h4>
@@ -324,13 +324,13 @@ function SampleResults({
             {result.compileDiagnostics.map((diagnostic, index) => (
               <li
                 key={`${diagnostic.line}-${index}`}
-                className="rounded-md border border-rose-500/20 bg-background/80 p-2 font-mono text-xs"
+                className="rounded-md border border-destructive/20 bg-background/80 p-2 font-mono text-xs"
               >
                 <span className="font-semibold text-muted-foreground">
                   line {diagnostic.line}
                   {diagnostic.column ? `:${diagnostic.column}` : ""}:{" "}
                 </span>
-                <span className="font-medium text-rose-600 dark:text-rose-400">
+                <span className="font-medium text-destructive dark:text-destructive">
                   {diagnostic.message}
                 </span>
               </li>
@@ -373,7 +373,7 @@ function SampleResults({
                 className={cn(
                   "rounded-lg border px-3 py-2 text-xs",
                   outcome.passed
-                    ? "border-emerald-500/30 bg-emerald-500/5"
+                    ? "border-success/30 bg-success/5"
                     : "border-border/70 bg-muted/20",
                 )}
               >
@@ -386,7 +386,7 @@ function SampleResults({
                     className={cn(
                       "rounded-md px-1.5 py-0.5 text-xs font-medium",
                       outcome.passed
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                        ? "border-success/40 bg-success/10 text-success dark:text-success"
                         : "border-border text-muted-foreground",
                     )}
                   >
@@ -404,7 +404,7 @@ function SampleResults({
                 {!outcome.passed && outcome.actualOutput ? (
                   <p className="mt-1 whitespace-pre-wrap font-mono text-xs text-muted-foreground">
                     Your output:{" "}
-                    <span className="text-rose-600 dark:text-rose-400">
+                    <span className="text-destructive dark:text-destructive">
                       {outcome.actualOutput}
                     </span>
                   </p>

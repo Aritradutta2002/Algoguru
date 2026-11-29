@@ -595,7 +595,6 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                         ref={guruLauncherRef}
                         open={guruOpen}
                         embedded={isProblemSolverRoute}
-                        compact={isHeaderCompact}
                         onClick={toggleGuruPanel}
                         className="max-[359px]:hidden"
                       />

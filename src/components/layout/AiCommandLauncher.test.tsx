@@ -4,7 +4,7 @@ import { AiCommandLauncher } from "./AiCommandLauncher";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 describe("AiCommandLauncher", () => {
-  it("renders closed state with Ask Guru label and status dot", () => {
+  it("renders a bare, icon-only trigger in the closed state", () => {
     const onClick = vi.fn();
     render(
       <TooltipProvider>
@@ -15,7 +15,7 @@ describe("AiCommandLauncher", () => {
     const button = screen.getByRole("button", { name: /open guru ai command center/i });
     expect(button).toBeInTheDocument();
     expect(button).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByText("Ask Guru")).toBeInTheDocument();
+    expect(screen.queryByText("Ask Guru")).not.toBeInTheDocument();
     expect(screen.queryByText(/ready/i)).not.toBeInTheDocument();
 
     fireEvent.click(button);
@@ -43,10 +43,9 @@ describe("AiCommandLauncher", () => {
     const button = screen.getByRole("button", { name: /open guru ai command center/i });
     expect(button.querySelector(".lucide-sparkles")).toBeNull();
     expect(button.querySelector("svg[viewBox='0 0 64 64']")).not.toBeNull();
-    expect(button).toHaveTextContent("Ask Guru");
   });
 
-  it("uses the simplified, still mascot in the navigation", () => {
+  it("renders the mascot at header size without animation classes", () => {
     render(
       <TooltipProvider>
         <AiCommandLauncher open={false} onClick={() => undefined} />
@@ -57,7 +56,7 @@ describe("AiCommandLauncher", () => {
       .getByRole("button", { name: /open guru ai command center/i })
       .querySelector("svg[viewBox='0 0 64 64']");
     expect(Number(mark?.getAttribute("width"))).toBeGreaterThanOrEqual(24);
-    expect(mark?.querySelector("linearGradient, [class*=animate-]")).toBeNull();
+    expect(mark?.querySelector("[class*=animate-]")).toBeNull();
   });
 
   it("renders embedded mode indicator when on problem solver page", () => {

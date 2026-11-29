@@ -216,11 +216,11 @@ export function ObsidianWindow({
                       id={titleId}
                       ref={headingRef}
                       tabIndex={-1}
-                      className="truncate font-mono text-[11px] font-semibold tracking-tight text-foreground/90 focus:outline-none"
+                      className="truncate font-mono text-[0.6875rem] font-semibold tracking-tight text-foreground/90 focus:outline-none"
                     >
                       {title}
                     </h3>
-                    <p className="truncate text-[9.5px] text-muted-foreground">{subtitle}</p>
+                    <p className="truncate text-[0.5938rem] text-muted-foreground">{subtitle}</p>
                   </div>
                 </div>
 
@@ -281,7 +281,7 @@ export function ObsidianWindow({
           <p
             role="status"
             aria-live="polite"
-            className="text-[10.5px] font-medium text-muted-foreground"
+            className="text-[0.6562rem] font-medium text-muted-foreground"
           >
             {windowState === "minimized"
               ? "Workspace minimized to dock"

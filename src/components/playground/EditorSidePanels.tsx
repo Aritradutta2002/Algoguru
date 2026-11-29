@@ -15,7 +15,7 @@ export function ProblemsList({
 }) {
   if (!diagnostics.length) {
     return (
-      <p className="px-4 py-6 text-[12px]" style={{ color: "var(--lc-faint)" }}>
+      <p className="px-4 py-6 text-[0.75rem]" style={{ color: "var(--lc-faint)" }}>
         No compiler diagnostics. Console output remains the source of truth.
       </p>
     );
@@ -28,7 +28,7 @@ export function ProblemsList({
           <Button variant="bare" size="bare"
             type="button"
             onClick={() => onJump(d.line, d.column)}
-            className="flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-[12px] lc-hover"
+            className="flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-[0.75rem] lc-hover"
             style={{ color: "var(--lc-text)" }}
           >
             <AlertCircle
@@ -37,7 +37,7 @@ export function ProblemsList({
               style={{ color: d.severity === "warning" ? "var(--lc-yellow)" : "var(--lc-red)" }}
             />
             <span>
-              <span className="font-mono text-[11px]" style={{ color: "var(--lc-muted)" }}>
+              <span className="font-mono text-[0.6875rem]" style={{ color: "var(--lc-muted)" }}>
                 Ln {d.line}:{d.column}
               </span>{" "}
               {d.message}
@@ -63,21 +63,21 @@ export function DebuggerPanel({
 
   return (
     <div className="space-y-3 p-3">
-      <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--lc-muted)" }}>
+      <div className="flex items-center gap-2 text-[0.75rem]" style={{ color: "var(--lc-muted)" }}>
         <Bug size={13} />
         {breakpointCount} breakpoint{breakpointCount === 1 ? "" : "s"}
         {latest ? ` · last hit L${latest.line}` : ""}
       </div>
       {!frames.length ? (
-        <p className="text-[12px]" style={{ color: "var(--lc-faint)" }}>
+        <p className="text-[0.75rem]" style={{ color: "var(--lc-faint)" }}>
           Run Debug after setting breakpoints to inspect variables.
         </p>
       ) : vars.length === 0 ? (
-        <p className="text-[12px]" style={{ color: "var(--lc-faint)" }}>
+        <p className="text-[0.75rem]" style={{ color: "var(--lc-faint)" }}>
           Breakpoint reached; no locals were captured on the last hit.
         </p>
       ) : (
-        <table className="w-full text-left font-mono text-[12px]">
+        <table className="w-full text-left font-mono text-[0.75rem]">
           <thead>
             <tr style={{ color: "var(--lc-faint)" }}>
               <th className="pb-1 font-medium">Name</th>
@@ -100,7 +100,7 @@ export function DebuggerPanel({
       )}
       {frames.length > 1 && (
         <div className="space-y-1">
-          <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--lc-muted)" }}>
+          <p className="text-[0.625rem] font-semibold uppercase tracking-wider" style={{ color: "var(--lc-muted)" }}>
             Hits
           </p>
           {frames.map((f, i) => (
@@ -108,7 +108,7 @@ export function DebuggerPanel({
               key={`${f.line}-${i}`}
               type="button"
               onClick={() => onJump(f.line)}
-              className="block w-full rounded px-2 py-1 text-left font-mono text-[11px] lc-hover"
+              className="block w-full rounded px-2 py-1 text-left font-mono text-[0.6875rem] lc-hover"
               style={{ color: "var(--lc-muted)" }}
             >
               L{f.line}
@@ -130,7 +130,7 @@ export function DocumentOutline({
 }) {
   if (!symbols.length) {
     return (
-      <p className="px-4 py-6 text-[12px]" style={{ color: "var(--lc-faint)" }}>
+      <p className="px-4 py-6 text-[0.75rem]" style={{ color: "var(--lc-faint)" }}>
         No outline symbols yet. Conservative regex parsing only — not a language server.
       </p>
     );
@@ -143,14 +143,14 @@ export function DocumentOutline({
           <Button variant="bare" size="bare"
             type="button"
             onClick={() => onJump(s.line, s.column)}
-            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[12px] lc-hover"
+            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[0.75rem] lc-hover"
             style={{ color: "var(--lc-text)" }}
           >
-            <span className="w-16 flex-shrink-0 font-mono text-[10px] uppercase" style={{ color: "var(--lc-faint)" }}>
+            <span className="w-16 flex-shrink-0 font-mono text-[0.625rem] uppercase" style={{ color: "var(--lc-faint)" }}>
               {s.kind}
             </span>
             <span className="truncate">{s.name}</span>
-            <span className="ml-auto font-mono text-[10px]" style={{ color: "var(--lc-faint)" }}>
+            <span className="ml-auto font-mono text-[0.625rem]" style={{ color: "var(--lc-faint)" }}>
               {s.line}
             </span>
           </Button>

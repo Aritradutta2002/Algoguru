@@ -73,7 +73,7 @@ export function CodingQuestionMenu({
         align="start"
         sideOffset={10}
         aria-label="Assigned problems"
-        className="z-50 w-[min(23rem,78vw)] rounded-xl border border-surface-line bg-surface-chrome p-1.5 shadow-2xl"
+        className="z-50 w-[min(23rem,78vw)] rounded-xl border border-surface-line bg-surface-chrome p-1.5 shadow-overlay"
         onCloseAutoFocus={(event) => {
           if (!focusListOnCloseRef.current) return;
           event.preventDefault();
@@ -124,7 +124,7 @@ export function CodingQuestionMenu({
               <Badge
                 variant="outline"
                 className={cn(
-                  "shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-medium",
+                  "shrink-0 rounded-md px-1.5 py-0.5 text-[0.625rem] font-medium",
                   PROBLEM_STATE_CHIP_STYLES[entry.state],
                 )}
               >
@@ -138,7 +138,7 @@ export function CodingQuestionMenu({
         })}
 
         <div className="mt-1 flex items-center justify-between gap-2 border-t border-surface-line px-2.5 py-2">
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-[0.6875rem] text-muted-foreground">
             {submittedCount} of {entries.length} submitted
           </span>
           <DropdownMenuItem
@@ -146,7 +146,7 @@ export function CodingQuestionMenu({
               focusListOnCloseRef.current = true;
               onOpenList();
             }}
-            className="h-auto gap-1 rounded-sm p-0 text-[11px] font-medium text-primary focus:bg-transparent focus:text-primary"
+            className="h-auto gap-1 rounded-sm p-0 text-[0.6875rem] font-medium text-primary focus:bg-transparent focus:text-primary"
           >
             <Rows3 aria-hidden="true" className="h-3 w-3" />
             View all questions

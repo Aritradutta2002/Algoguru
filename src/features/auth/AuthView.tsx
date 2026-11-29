@@ -546,9 +546,9 @@ export function AuthView() {
                           <span
                             key={rule.label}
                             className={cn(
-                              "inline-flex items-center justify-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors",
+                              "inline-flex items-center justify-center gap-1 rounded-md border px-2 py-1 text-[0.6875rem] font-medium transition-colors",
                               met
-                                ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                                ? "border-success/35 bg-success/10 text-success dark:text-success"
                                 : "border-obsidian-border bg-obsidian-pane text-muted-foreground",
                             )}
                           >
@@ -623,7 +623,7 @@ export function AuthView() {
                 <Alert
                   role="status"
                   aria-live="polite"
-                  className="rounded-lg border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2.5 text-xs leading-5 text-emerald-700 dark:text-emerald-400 [&>svg]:text-emerald-600 dark:[&>svg]:text-emerald-400"
+                  className="rounded-lg border-success/35 bg-success/10 px-3.5 py-2.5 text-xs leading-5 text-success dark:text-success [&>svg]:text-success dark:[&>svg]:text-success"
                 >
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   <AlertDescription className="text-xs leading-5">

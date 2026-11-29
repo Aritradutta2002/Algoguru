@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     ],
     shortcut: "/favicon.ico",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-    other: [{ rel: "mask-icon", url: "/mask-icon.svg", color: "#6366F1" }],
+    other: [{ rel: "mask-icon", url: "/mask-icon.svg", color: "#285841" }],
   },
   manifest: "/site.webmanifest",
 };
@@ -109,13 +109,13 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#070709" },
-    { media: "(prefers-color-scheme: light)", color: "#FAFAF8" },
+    { media: "(prefers-color-scheme: dark)", color: "#16231E" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F5EF" },
   ],
 };
 
 // Apply saved theme before React hydrates so light-mode visitors never see a dark flash.
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("cp-theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var r=document.documentElement;r.classList.remove("light","dark");r.classList.add(t);r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="dark"?"#070709":"#FAFAF8");}}catch(e){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("cp-theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var r=document.documentElement;r.classList.remove("light","dark");r.classList.add(t);r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="dark"?"#16231E":"#F5F5EF");}}catch(e){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}})();`;
 
 export default function RootLayout({
   children,
@@ -135,7 +135,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       {/* Browser extensions such as Grammarly may add attributes to body before hydration. */}
-      <body suppressHydrationWarning className={cn(fontVariables, "font-sans antialiased")}>
+      <body suppressHydrationWarning className={cn(fontVariables, "ag-theme font-sans antialiased")}>
         <Providers>{children}</Providers>
       </body>
     </html>

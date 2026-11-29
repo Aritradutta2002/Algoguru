@@ -465,7 +465,7 @@ export function CodingContestInstructionsView() {
                     Not yet
                   </AlertDialogCancel>
                   <AlertDialogAction
-                    className="rounded-xl shadow-md"
+                    className="rounded-xl"
                     onClick={(event) => {
                       // Keep the dialog mounted while the session is created.
                       event.preventDefault();
@@ -482,7 +482,7 @@ export function CodingContestInstructionsView() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
                 size="lg"
-                className="w-full rounded-xl px-8 font-medium shadow-md transition-all hover:scale-[1.01] hover:shadow-primary/20 sm:w-auto"
+                className="w-full rounded-xl px-8 font-medium transition-all hover:scale-[1.01] sm:w-auto"
                 disabled={!acknowledged || creating}
                 onClick={() => setConfirmOpen(true)}
               >

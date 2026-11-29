@@ -62,7 +62,7 @@ export function UserMenu({ onOpenLibrary }: UserMenuProps = {}) {
         type="button"
         size="sm"
         onClick={() => router.push("/auth")}
-        className="h-9 rounded-lg px-3.5 text-[13px] font-medium tracking-[-0.01em] shadow-none"
+        className="h-9 rounded-lg px-3.5 text-[0.8125rem] font-medium tracking-[-0.01em] shadow-none"
       >
         <span>Sign in</span>
       </Button>
@@ -90,7 +90,7 @@ export function UserMenu({ onOpenLibrary }: UserMenuProps = {}) {
           >
             <Avatar className="h-7 w-7 ring-1 ring-obsidian-border">
               <AvatarImage src={avatar ?? undefined} alt="" referrerPolicy="no-referrer" />
-              <AvatarFallback className="bg-foreground/[0.04] text-[11px] font-semibold text-foreground/85">
+              <AvatarFallback className="bg-foreground/[0.04] text-[0.6875rem] font-semibold text-foreground/85">
                 {initial}
               </AvatarFallback>
             </Avatar>
@@ -172,7 +172,7 @@ export function UserMenu({ onOpenLibrary }: UserMenuProps = {}) {
                 <NavIcon icon={Keyboard} chip />
                 <span>Keyboard shortcuts</span>
               </span>
-              <kbd className="rounded border border-obsidian-border bg-foreground/[0.03] px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+              <kbd className="rounded border border-obsidian-border bg-foreground/[0.03] px-1.5 py-0.5 font-mono text-[0.625rem] font-medium text-muted-foreground">
                 ?
               </kbd>
             </DropdownMenuItem>
@@ -185,7 +185,7 @@ export function UserMenu({ onOpenLibrary }: UserMenuProps = {}) {
                 <NavIcon icon={isDark ? Sun : Moon} chip />
                 <span>Theme</span>
               </span>
-              <span className="rounded border border-obsidian-border bg-foreground/[0.03] px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+              <span className="rounded border border-obsidian-border bg-foreground/[0.03] px-1.5 py-0.5 text-[0.6875rem] font-medium text-muted-foreground">
                 {isDark ? "Dark" : "Light"}
               </span>
             </DropdownMenuItem>
@@ -205,7 +205,7 @@ export function UserMenu({ onOpenLibrary }: UserMenuProps = {}) {
 
           <DropdownMenuItem
             onClick={signOut}
-            className="touch-manipulation flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-red-600 dark:text-red-400 [&_svg]:text-red-500 dark:[&_svg]:text-red-400 focus:bg-red-50 dark:focus:bg-red-950/40 focus:text-red-700 dark:focus:text-red-300 cursor-pointer transition-colors"
+            className="touch-manipulation flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-destructive dark:text-destructive [&_svg]:text-destructive dark:[&_svg]:text-destructive focus:bg-destructive dark:focus:bg-destructive/40 focus:text-destructive dark:focus:text-destructive cursor-pointer transition-colors"
           >
             <NavIcon icon={LogOut} chip />
             <span>Sign out</span>

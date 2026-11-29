@@ -42,11 +42,11 @@ export const PROBLEM_STATE_CHIP_STYLES: Record<ProblemState, string> = {
   "Not visited": "border-border/70 bg-muted/40 text-muted-foreground",
   Viewed: "border-primary/40 bg-primary/10 text-primary",
   "Code edited": "border-primary/40 bg-primary/10 text-primary",
-  "Run attempted": "border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400",
+  "Run attempted": "border-info/40 bg-info/10 text-info dark:text-info",
   "Visible tests passed":
-    "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    "border-success/40 bg-success/10 text-success dark:text-success",
   Submitted:
-    "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    "border-success/40 bg-success/10 text-success dark:text-success",
 };
 
 export const PROBLEM_STATE_ICONS: Record<ProblemState, LucideIcon> = {

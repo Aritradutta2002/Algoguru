@@ -28,7 +28,7 @@ export function ContestModeNotice({
     <Alert
       role="status"
       aria-live="polite"
-      className="rounded-2xl border-amber-500/40 bg-amber-500/10 text-foreground [&>svg]:text-amber-600 dark:[&>svg]:text-amber-400"
+      className="rounded-2xl border-warning/40 bg-warning/10 text-foreground [&>svg]:text-warning dark:[&>svg]:text-warning"
     >
       <AlertTriangle aria-hidden="true" className="h-4 w-4" />
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -51,7 +51,7 @@ export function ContestModeNotice({
             size="sm"
             onClick={onRetry}
             disabled={retrying}
-            className="h-8 shrink-0 border-amber-500/50 bg-transparent text-xs font-medium text-amber-700 hover:bg-amber-500/10 dark:text-amber-400"
+            className="h-8 shrink-0 border-warning/50 bg-transparent text-xs font-medium text-warning hover:bg-warning/10 dark:text-warning"
           >
             <CloudOff aria-hidden="true" className="h-3.5 w-3.5" />
             {retrying ? "Checking…" : "Retry backend"}

@@ -268,7 +268,7 @@ export function DraggableNoteEditor({
         </div>
 
         {/* Title */}
-        <span className="text-[13px] font-semibold text-foreground flex-1 truncate leading-tight">
+        <span className="text-[0.8125rem] font-semibold text-foreground flex-1 truncate leading-tight">
           {questionTitle}
         </span>
 
@@ -337,7 +337,7 @@ export function DraggableNoteEditor({
               className="flex items-center justify-between px-4 py-3 border-t border-border/20"
               style={{ background: "hsl(var(--muted)/0.15)", flexShrink: 0 }}
             >
-              <span className="text-[11px] text-muted-foreground/60 font-medium">
+              <span className="text-[0.6875rem] text-muted-foreground/60 font-medium">
                 Drag title bar to move · Ctrl+B bold · Ctrl+I italic
               </span>
               <div className="flex items-center gap-2">
@@ -346,7 +346,7 @@ export function DraggableNoteEditor({
                   variant="ghost"
                   size="sm"
                   onClick={onClose}
-                  className="h-8 px-4 text-[13px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                  className="h-8 px-4 text-[0.8125rem] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   Cancel
                 </Button>
@@ -356,7 +356,7 @@ export function DraggableNoteEditor({
                   size="sm"
                   onClick={onSave}
                   disabled={isSaving}
-                  className="h-8 px-5 text-[13px] font-semibold shadow-soft"
+                  className="h-8 px-5 text-[0.8125rem] font-semibold shadow-soft"
                 >
                   {isSaving && <Loader2 size={13} className="animate-spin" />}
                   Save Note

@@ -39,7 +39,7 @@ export function EditorQuickOpen({
             >
               <span>{tab.title}</span>
               {tab.id === activeId ? (
-                <span className="ml-auto text-[11px] text-muted-foreground">Active</span>
+                <span className="ml-auto text-[0.6875rem] text-muted-foreground">Active</span>
               ) : null}
             </CommandItem>
           ))}

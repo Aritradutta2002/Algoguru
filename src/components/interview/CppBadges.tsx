@@ -15,7 +15,7 @@ export function CppDifficultyBadge({ difficulty, className }: { difficulty: Diff
     <span
       className={cn(
         badgeVariants({ variant: "outline" }),
-        "gap-1.5 text-[11px] capitalize",
+        "gap-1.5 text-[0.6875rem] capitalize",
         DIFFICULTY_STYLES[difficulty],
         className,
       )}
@@ -43,7 +43,7 @@ export function CppPriorityBadge({ priority, className }: { priority: InterviewP
     <span
       className={cn(
         badgeVariants({ variant: "outline" }),
-        "gap-1 text-[11px]",
+        "gap-1 text-[0.6875rem]",
         PRIORITY_STYLES[priority],
         className,
       )}
@@ -58,7 +58,7 @@ export function CppVersionBadge({ version, className }: { version: string; class
     <span
       className={cn(
         badgeVariants({ variant: "outline" }),
-        "border-info/25 bg-info/10 text-[11px] text-info",
+        "border-info/25 bg-info/10 text-[0.6875rem] text-info",
         className,
       )}
     >

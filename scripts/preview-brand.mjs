@@ -94,7 +94,7 @@ function loaderFrame({ id, stage = 116, mark = 66 }) {
       </span>
       <svg class="agl__glyph" width="${mark}" height="${mark}" viewBox="0 0 64 64" fill="none">
         <defs>
-          <radialGradient id="${uid}b"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="34%" stop-color="#22D3EE" stop-opacity="0.9"/><stop offset="72%" stop-color="#3B82F6" stop-opacity="0.32"/><stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/></radialGradient>
+          <radialGradient id="${uid}b"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="34%" stop-color="#D6F477" stop-opacity="0.9"/><stop offset="72%" stop-color="#244538" stop-opacity="0.32"/><stop offset="100%" stop-color="#244538" stop-opacity="0"/></radialGradient>
           <linearGradient id="${uid}w" x1="0" y1="0" x2="22" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
           <clipPath id="${uid}c"><path d="${A.leftStem}${A.crossbar}${A.rightStem}" clip-rule="evenodd"/></clipPath>
         </defs>
@@ -108,7 +108,7 @@ function loaderFrame({ id, stage = 116, mark = 66 }) {
           <rect class="agl__band" x="0" y="0" width="22" height="64" fill="url(#${uid}w)"/>
         </g>
         <g class="agl__spark">
-          <circle class="agl__spark-core" cx="${A.node.cx}" cy="${A.node.cy}" r="${A.node.r}" fill="#22D3EE"/>
+          <circle class="agl__spark-core" cx="${A.node.cx}" cy="${A.node.cy}" r="${A.node.r}" fill="#D6F477"/>
           <circle class="agl__spark-halo" cx="${A.node.cx}" cy="${A.node.cy}" r="${A.node.r * 0.45}" fill="#FFFFFF"/>
         </g>
       </svg>

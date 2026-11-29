@@ -41,14 +41,14 @@ export function AiEditPreview({
         className="flex flex-shrink-0 items-center justify-between gap-2 px-3 py-2"
         style={{ borderBottom: "1px solid var(--lc-border-soft)" }}
       >
-        <p className="text-[12px] font-medium" style={{ color: "var(--lc-text)" }}>
+        <p className="text-[0.75rem] font-medium" style={{ color: "var(--lc-text)" }}>
           Proposed edit — review before applying
         </p>
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" size="sm" onClick={onReject} className="lc-pill lc-pill-muted !h-auto !py-1 !text-[12px]">
+          <Button type="button" variant="ghost" size="sm" onClick={onReject} className="lc-pill lc-pill-muted !h-auto !py-1 !text-[0.75rem]">
             Reject
           </Button>
-          <Button type="button" size="sm" onClick={onAccept} className="lc-pill lc-pill-green !h-auto !py-1 !text-[12px]">
+          <Button type="button" size="sm" onClick={onAccept} className="lc-pill lc-pill-green !h-auto !py-1 !text-[0.75rem]">
             Accept
           </Button>
         </div>

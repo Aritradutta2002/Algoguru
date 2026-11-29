@@ -57,7 +57,7 @@ export default function InterviewPythonQuestionsView({
             </span>
           ))}
           {(entry.meta.priority === "high" || entry.meta.priority === "very-high") && (
-            <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold text-blue-500 bg-blue-500/10 px-2 py-0.5 rounded-full">
+            <span className="hidden sm:inline-flex items-center gap-1 text-[0.625rem] font-semibold text-info bg-info/10 px-2 py-0.5 rounded-full">
               <Flame size={10} /> Hot
             </span>
           )}

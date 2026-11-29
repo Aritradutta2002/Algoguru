@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { Check, Copy, ArrowRight } from "lucide-react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneLight, vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { useSettings } from "@/contexts/SettingsContext";
 import { cn } from "@/lib/utils";
 
@@ -25,8 +25,12 @@ const LANGUAGE_LABEL: Record<string, string> = {
 /**
  * A fenced code block in a Guru reply.
  *
- * Syntax colours and the surrounding surface follow the same app theme as
- * the rest of Guru, while keeping code visually distinct from prose.
+ * The block is an editor tile: the dark pine `--guru-code` surface in both
+ * themes, so the bright VS Code syntax colours always sit on a surface they
+ * were designed for. Day mode frames the tile with a dark hairline and a soft
+ * shadow so it reads as a figure on paper; night mode keeps its light hairline.
+ * The chrome (language chip, insert/copy) uses fixed on-dark colours for the
+ * same reason — it must never inherit light-theme tokens.
  */
 export const GuruCodeBlock = memo(function GuruCodeBlock({
   code,
@@ -68,10 +72,10 @@ export const GuruCodeBlock = memo(function GuruCodeBlock({
   return (
     <div
       data-theme={theme}
-      className="my-3 overflow-hidden rounded-xl border border-guru-line/80 bg-guru-code"
+      className="my-3 overflow-hidden rounded-xl border border-black/25 bg-guru-code shadow-[0_14px_36px_-24px_rgba(9,26,18,0.6)] dark:border-white/10 dark:shadow-none"
     >
-      <div className="flex items-center justify-between gap-2 border-b border-guru-line/70 bg-guru-raised/60 px-3 py-1.5">
-        <span className="rounded border border-guru-line/70 bg-guru-text/[0.04] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-guru-muted">
+      <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-white/[0.05] px-3 py-1.5">
+        <span className="rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-white/65">
           {label}
         </span>
         <div className="flex shrink-0 items-center gap-1">
@@ -87,8 +91,8 @@ export const GuruCodeBlock = memo(function GuruCodeBlock({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium transition-colors",
                 inserted
-                  ? "bg-guru-success/15 text-guru-success"
-                  : "text-guru-muted hover:bg-guru-text/[0.07] hover:text-guru-text",
+                  ? "bg-emerald-400/15 text-emerald-300"
+                  : "text-white/65 hover:bg-white/[0.08] hover:text-white",
               )}
               title="Insert into the editor"
             >
@@ -102,8 +106,8 @@ export const GuruCodeBlock = memo(function GuruCodeBlock({
             className={cn(
               "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium transition-colors",
               copied
-                ? "bg-guru-success/15 text-guru-success"
-                : "text-guru-muted hover:bg-guru-text/[0.07] hover:text-guru-text",
+                ? "bg-emerald-400/15 text-emerald-300"
+                : "text-white/65 hover:bg-white/[0.08] hover:text-white",
             )}
             title="Copy code"
           >
@@ -115,7 +119,7 @@ export const GuruCodeBlock = memo(function GuruCodeBlock({
       <div className="overflow-x-auto" style={{ touchAction: "pan-x" }}>
         <SyntaxHighlighter
           language={label}
-          style={theme === "dark" ? vscDarkPlus : oneLight}
+          style={vscDarkPlus}
           customStyle={{
             margin: 0,
             border: "none",

@@ -75,7 +75,7 @@ export default function InterviewComingSoonLayout({
                   )}
                 </div>
 
-                <p className="text-[15px] leading-7 text-muted-foreground max-w-2xl">
+                <p className="text-[0.9375rem] leading-7 text-muted-foreground max-w-2xl">
                   Interview preparation material for this topic is currently being developed.
                   Structured questions, curated explanations, and coding scenarios will be
                   available here soon.

@@ -107,10 +107,10 @@ function StatTile({
           {icon}
         </span>
         <div className="min-w-0">
-          <div className="text-xl font-bold leading-none text-foreground">
+          <div className="text-xl font-semibold leading-none text-foreground">
             {value}
           </div>
-          <div className="mt-1 truncate text-[13px] font-medium text-muted-foreground">
+          <div className="mt-1 truncate text-[0.8125rem] font-medium text-muted-foreground">
             {label}
           </div>
         </div>
@@ -139,7 +139,7 @@ function PillarCard({
   return (
     <Link
       href={href}
-      className="cjh-path-card group relative flex flex-col overflow-hidden rounded-2xl border border-border/50 bg-card/80 p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
+      className="cjh-path-card group relative flex flex-col overflow-hidden rounded-2xl border border-border/50 bg-card/80 p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40"
     >
       <span
         className="absolute inset-x-0 top-0 h-1"
@@ -158,10 +158,10 @@ function PillarCard({
         </span>
         <ArrowRight className="cjh-path-arrow h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
       </div>
-      <p className="mt-4 text-[13px] font-medium text-muted-foreground">
+      <p className="mt-4 text-[0.8125rem] font-medium text-muted-foreground">
         {eyebrow}
       </p>
-      <h3 className="mt-1 text-lg font-bold text-foreground">{title}</h3>
+      <h3 className="mt-1 text-lg font-semibold text-foreground">{title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
         {description}
       </p>
@@ -246,7 +246,7 @@ export default function BackendInterviewHubView({
           className="cjh-hero relative overflow-hidden rounded-[0.875rem] border border-obsidian-border bg-obsidian-pane p-6 sm:p-8"
         >
           <div className="relative">
-            <span className="cjh-hero-badge inline-flex items-center gap-1.5 rounded border border-obsidian-border bg-foreground/[0.04] px-2.5 py-1 text-[11px] font-medium text-foreground">
+            <span className="cjh-hero-badge inline-flex items-center gap-1.5 rounded border border-obsidian-border bg-foreground/[0.04] px-2.5 py-1 text-[0.6875rem] font-medium text-foreground">
               <Sparkles className="h-3 w-3" />
               Built for 3–4 years of experience
             </span>
@@ -339,7 +339,7 @@ export default function BackendInterviewHubView({
         <section className="cjh-progress-card mt-6 rounded-2xl border border-border/50 bg-card/70 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="flex items-center gap-2 text-base font-bold text-foreground">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
                 <Target className="h-4 w-4 text-primary" />
                 Your progress
               </h2>
@@ -368,7 +368,7 @@ export default function BackendInterviewHubView({
 
         <section className="mt-8">
           <div className="cjh-section-header mb-4">
-            <h2 className="cjh-section-title flex items-center gap-2 text-lg font-bold text-foreground">
+            <h2 className="cjh-section-title flex items-center gap-2 text-lg font-semibold text-foreground">
               <Layers className="h-4 w-4 text-primary" />
               Three ways to prepare
             </h2>
@@ -410,7 +410,7 @@ export default function BackendInterviewHubView({
 
         <section className="mt-8">
           <div className="cjh-section-header mb-4">
-            <h2 className="cjh-section-title flex items-center gap-2 text-lg font-bold text-foreground">
+            <h2 className="cjh-section-title flex items-center gap-2 text-lg font-semibold text-foreground">
               <Brain className="h-4 w-4 text-primary" />
               Topics
             </h2>
@@ -440,7 +440,7 @@ export default function BackendInterviewHubView({
                   <Link
                     href={`${BACKEND_QUESTIONS_PATH}?topic=${stat.topic.id}`}
                     className={cn(
-                      "cjh-topic-card group flex h-full flex-col rounded-2xl border border-border/50 bg-card/70 p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg",
+                      "cjh-topic-card group flex h-full flex-col rounded-2xl border border-border/50 bg-card/70 p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40",
                       complete && "cjh-topic-card--complete border-success/40",
                     )}
                   >
@@ -453,7 +453,7 @@ export default function BackendInterviewHubView({
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <h3 className="truncate text-base font-bold text-foreground">
+                          <h3 className="truncate text-base font-semibold text-foreground">
                             {stat.topic.shortTitle}
                           </h3>
                           {complete && (
@@ -466,13 +466,13 @@ export default function BackendInterviewHubView({
                       </div>
                       <Badge
                         variant="secondary"
-                        className="shrink-0 rounded-lg px-2 py-1 text-xs font-bold text-foreground"
+                        className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-foreground"
                       >
                         {stat.total}
                       </Badge>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px]">
+                    <div className="mt-4 flex flex-wrap items-center gap-2 text-[0.6875rem]">
                       <Badge
                         variant="outline"
                         className="border-success/25 bg-success/10 px-2 py-0.5 text-success"
@@ -501,12 +501,12 @@ export default function BackendInterviewHubView({
                       )}
                     </div>
 
-                    <p className="mt-3 rounded-lg border border-border/40 bg-muted/40 px-3 py-2 text-[11px] italic leading-relaxed text-muted-foreground">
+                    <p className="mt-3 rounded-lg border border-border/40 bg-muted/40 px-3 py-2 text-[0.6875rem] italic leading-relaxed text-muted-foreground">
                       “{stat.topic.interviewerIntent}”
                     </p>
 
                     <div className="mt-auto pt-4">
-                      <div className="mb-1.5 flex items-center justify-between text-[11px] text-muted-foreground">
+                      <div className="mb-1.5 flex items-center justify-between text-[0.6875rem] text-muted-foreground">
                         <span>
                           {studied}/{stat.total} studied
                         </span>
@@ -533,7 +533,7 @@ export default function BackendInterviewHubView({
 
         <section className="mt-8">
           <div className="cjh-section-header mb-4">
-            <h2 className="cjh-section-title flex items-center gap-2 text-lg font-bold text-foreground">
+            <h2 className="cjh-section-title flex items-center gap-2 text-lg font-semibold text-foreground">
               <Clock className="h-4 w-4 text-primary" />
               A four-week plan
             </h2>
@@ -558,14 +558,14 @@ export default function BackendInterviewHubView({
                   className="rounded-2xl border-border/50 bg-card/70 p-4 shadow-none"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <Badge className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary border-transparent">
+                    <Badge className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary border-transparent">
                       {week.label}
                     </Badge>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-[0.6875rem] text-muted-foreground">
                       {done}/{total} done
                     </span>
                   </div>
-                  <h3 className="mt-3 text-sm font-bold text-foreground">
+                  <h3 className="mt-3 text-sm font-semibold text-foreground">
                     {week.focus}
                   </h3>
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -573,7 +573,7 @@ export default function BackendInterviewHubView({
                       <Link
                         key={s.topic.id}
                         href={`${BACKEND_QUESTIONS_PATH}?topic=${s.topic.id}`}
-                        className="rounded-md border border-border/50 bg-background/60 px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                        className="rounded-md border border-border/50 bg-background/60 px-2 py-0.5 text-[0.6875rem] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                       >
                         {s.topic.icon} {s.topic.shortTitle}
                       </Link>

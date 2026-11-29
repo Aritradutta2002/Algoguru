@@ -22,11 +22,11 @@ export function GuruSelectionMenu({
     <div
       role="menu"
       aria-label="GuruBot selection actions"
-      className="lc-surface pg-guru-menu fixed z-[70] w-[168px] overflow-hidden rounded-lg py-1 shadow-xl"
+      className="lc-surface pg-guru-menu fixed z-[70] w-[168px] overflow-hidden rounded-lg py-1 shadow-overlay"
       style={{ top, left }}
     >
       <div
-        className="flex items-center gap-1.5 px-2.5 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wider"
+        className="flex items-center gap-1.5 px-2.5 pb-1 pt-1.5 text-[0.625rem] font-semibold uppercase tracking-wider"
         style={{ color: "var(--lc-muted)" }}
       >
         <GuruMark size={16} title={null} />
@@ -39,7 +39,7 @@ export function GuruSelectionMenu({
           role="menuitem"
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => onAction(action.id)}
-          className="flex w-full px-2.5 py-1.5 text-left text-[12px] font-medium lc-hover"
+          className="flex w-full px-2.5 py-1.5 text-left text-[0.75rem] font-medium lc-hover"
           style={{ color: "var(--lc-text)" }}
         >
           {action.label}
@@ -49,7 +49,7 @@ export function GuruSelectionMenu({
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={onDismiss}
-        className="flex w-full px-2.5 py-1.5 text-left text-[11px]"
+        className="flex w-full px-2.5 py-1.5 text-left text-[0.6875rem]"
         style={{ color: "var(--lc-faint)" }}
       >
         Dismiss

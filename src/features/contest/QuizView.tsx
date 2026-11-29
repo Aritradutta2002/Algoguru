@@ -375,9 +375,9 @@ export function QuizView() {
   }
 
   function getWarningColor() {
-    if (warningCount >= 3) return "text-red-500";
-    if (warningCount >= 2) return "text-orange-500";
-    return "text-amber-500";
+    if (warningCount >= 3) return "text-destructive";
+    if (warningCount >= 2) return "text-warning";
+    return "text-warning";
   }
 
   return (
@@ -410,12 +410,12 @@ export function QuizView() {
               <Badge
                 variant="outline"
                 className={cn(
-                  "gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold tabular-nums",
+                  "gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold tabular-nums",
                   warningCount >= 3
-                    ? "border-red-500/30 bg-red-500/10 text-red-500"
+                    ? "border-destructive/30 bg-destructive/10 text-destructive"
                     : warningCount >= 2
-                      ? "border-orange-500/30 bg-orange-500/10 text-orange-500"
-                      : "border-amber-500/30 bg-amber-500/10 text-amber-500",
+                      ? "border-warning/30 bg-warning/10 text-warning"
+                      : "border-warning/30 bg-warning/10 text-warning",
                 )}
               >
                 <AlertTriangle size={13} />
@@ -480,7 +480,7 @@ export function QuizView() {
                       <br />
                       Big confidence.
                     </h1>
-                    <p className="mt-4 max-w-prose text-[15px] leading-7 text-muted-foreground">
+                    <p className="mt-4 max-w-prose text-[0.9375rem] leading-7 text-muted-foreground">
                       Test what you know with random multiple-choice questions in a
                       strict, distraction-free exam environment. Practice at your
                       pace, or race the clock under real exam conditions.
@@ -510,10 +510,10 @@ export function QuizView() {
             </Card>
 
             {/* ── Exam Rules Section ── */}
-            <Card className="mb-8 rounded-[0.875rem] border-amber-500/30 bg-amber-500/5 shadow-none">
+            <Card className="mb-8 rounded-[0.875rem] border-warning/30 bg-warning/5 shadow-none">
               <CardHeader className="p-6 pb-0 sm:p-8 sm:pb-0">
                 <div className="mb-6 flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-500">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-warning/30 bg-warning/10 text-warning">
                     <Shield size={20} />
                   </span>
                   <div>
@@ -535,7 +535,7 @@ export function QuizView() {
                       className={cn(
                         "flex items-start gap-3.5 rounded-lg border p-4 transition-colors",
                         i === 2
-                          ? "border-red-500/30 bg-red-500/5"
+                          ? "border-destructive/30 bg-destructive/5"
                           : "border-obsidian-border bg-obsidian-pane",
                       )}
                     >
@@ -543,8 +543,8 @@ export function QuizView() {
                         className={cn(
                           "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border",
                           i === 2
-                            ? "border-red-500/30 bg-red-500/10 text-red-500"
-                            : "border-amber-500/30 bg-amber-500/10 text-amber-500",
+                            ? "border-destructive/30 bg-destructive/10 text-destructive"
+                            : "border-warning/30 bg-warning/10 text-warning",
                         )}
                       >
                         <rule.icon size={18} />
@@ -570,13 +570,13 @@ export function QuizView() {
                           className={cn(
                             "flex h-9 w-9 items-center justify-center rounded-lg border text-sm font-semibold",
                             step <= 3
-                              ? "border-amber-500/30 bg-amber-500/10 text-amber-500"
-                              : "border-red-500/40 bg-red-500/15 text-red-500",
+                              ? "border-warning/30 bg-warning/10 text-warning"
+                              : "border-destructive/40 bg-destructive/15 text-destructive",
                           )}
                         >
                           {step <= 3 ? step : "✕"}
                         </div>
-                        <span className="text-center text-[11px] font-medium leading-tight text-muted-foreground">
+                        <span className="text-center text-[0.6875rem] font-medium leading-tight text-muted-foreground">
                           {step <= 3 ? `Warning ${step}` : "Auto-submit"}
                         </span>
                       </div>
@@ -726,8 +726,8 @@ export function QuizView() {
                   </RadioGroup>
 
                   {/* Fullscreen notice */}
-                  <div className="mt-6 flex items-start gap-3 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4">
-                    <Maximize2 size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-amber-500" />
+                  <div className="mt-6 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/5 p-4">
+                    <Maximize2 size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-warning" />
                     <div>
                       <p className="text-sm font-medium text-foreground">
                         Mandatory fullscreen exam
@@ -823,10 +823,10 @@ export function QuizView() {
                     className={cn(
                       "flex items-center gap-2 rounded-lg border px-3 py-2",
                       warningCount >= 3
-                        ? "border-red-500/30 bg-red-500/10"
+                        ? "border-destructive/30 bg-destructive/10"
                         : warningCount >= 2
-                          ? "border-orange-500/30 bg-orange-500/10"
-                          : "border-amber-500/30 bg-amber-500/10",
+                          ? "border-warning/30 bg-warning/10"
+                          : "border-warning/30 bg-warning/10",
                     )}
                   >
                     {(() => {
@@ -834,7 +834,7 @@ export function QuizView() {
                       return <Icon size={18} className={getWarningColor()} />;
                     })()}
                     <div>
-                      <p className={cn("text-[10px] font-medium", getWarningColor())}>
+                      <p className={cn("text-[0.625rem] font-medium", getWarningColor())}>
                         Warnings
                       </p>
                       <p className={cn("font-mono text-base font-semibold tabular-nums", getWarningColor())}>
@@ -858,7 +858,7 @@ export function QuizView() {
                 >
                   <Clock3 size={18} />
                   <div>
-                    <p className="text-[10px] text-muted-foreground">
+                    <p className="text-[0.625rem] text-muted-foreground">
                       {session.deadline ? "Time remaining" : "Time elapsed"}
                     </p>
                     <p className="font-mono text-xl font-semibold tabular-nums">
@@ -1025,7 +1025,7 @@ export function QuizView() {
                         {flagged.has(item.id) && (
                           <Flag
                             size={9}
-                            className="absolute right-0.5 top-0.5 text-amber-500"
+                            className="absolute right-0.5 top-0.5 text-warning"
                           />
                         )}
                       </Button>
@@ -1043,14 +1043,14 @@ export function QuizView() {
                       className={cn(
                         "mt-5 rounded-lg border p-3",
                         warningCount >= 3
-                          ? "border-red-500/25 bg-red-500/5"
-                          : "border-amber-500/25 bg-amber-500/5",
+                          ? "border-destructive/25 bg-destructive/5"
+                          : "border-warning/25 bg-warning/5",
                       )}
                     >
-                      <p className={cn("text-xs font-semibold", warningCount >= 3 ? "text-red-500" : "text-amber-500")}>
+                      <p className={cn("text-xs font-semibold", warningCount >= 3 ? "text-destructive" : "text-warning")}>
                         ⚠ {warningCount} of {MAX_WARNINGS} warnings used
                       </p>
-                      <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+                      <p className="mt-1 text-[0.6875rem] leading-4 text-muted-foreground">
                         {warningsRemaining <= 1
                           ? "Next violation will auto-submit your exam!"
                           : `${warningsRemaining} violations remaining before auto-submit.`}
@@ -1089,7 +1089,7 @@ export function QuizView() {
                         ? "A perfect finish!"
                         : "Every attempt makes you better."}
                   </h1>
-                  <p role="status" className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                  <p role="status" className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
                     {warningTerminated
                       ? `Your exam was auto-submitted after ${MAX_WARNINGS} focus violations. Answers given before termination have been recorded.`
                       : timedOut
@@ -1104,8 +1104,8 @@ export function QuizView() {
                       className={cn(
                         "mt-4 gap-2 rounded-lg px-3 py-1.5 text-xs font-medium",
                         warningTerminated
-                          ? "border-red-500/30 bg-red-500/10 text-red-500"
-                          : "border-amber-500/30 bg-amber-500/10 text-amber-500",
+                          ? "border-destructive/30 bg-destructive/10 text-destructive"
+                          : "border-warning/30 bg-warning/10 text-warning",
                       )}
                     >
                       <AlertTriangle size={15} />
@@ -1153,8 +1153,8 @@ export function QuizView() {
               </p>
             )}
             {warningCount > 0 && (
-              <div className="mt-5 flex items-center gap-3 rounded-[0.875rem] border border-amber-500/30 bg-amber-500/5 p-4">
-                <AlertTriangle size={18} className="shrink-0 text-amber-500" />
+              <div className="mt-5 flex items-center gap-3 rounded-[0.875rem] border border-warning/30 bg-warning/5 p-4">
+                <AlertTriangle size={18} className="shrink-0 text-warning" />
                 <div>
                   <p className="text-sm font-semibold text-foreground">
                     Exam integrity: {warningCount} warning{warningCount > 1 ? "s" : ""}
@@ -1188,7 +1188,7 @@ export function QuizView() {
                           {isCorrect ? (
                             <CheckCircle2
                               size={20}
-                              className="mt-1 shrink-0 text-emerald-500"
+                              className="mt-1 shrink-0 text-success"
                             />
                           ) : (
                             <XCircle
@@ -1218,7 +1218,7 @@ export function QuizView() {
                                 : item.options[selected]}
                             </p>
                             <p className="mt-2 whitespace-pre-wrap text-sm">
-                              <span className="font-semibold text-emerald-500">
+                              <span className="font-semibold text-success">
                                 Correct answer:{" "}
                               </span>
                               {item.options[item.correctIndex]}
@@ -1241,13 +1241,13 @@ export function QuizView() {
         <AlertDialog open={phase === "running" && examWarning !== null}>
           <AlertDialogContent
             onEscapeKeyDown={(event) => event.preventDefault()}
-            className="border-red-500/30"
+            className="border-destructive/30"
           >
             <AlertDialogHeader>
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/15">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive/15">
                 {(() => {
                   const Icon = getWarningIcon();
-                  return <Icon size={32} className="text-red-500" />;
+                  return <Icon size={32} className="text-destructive" />;
                 })()}
               </div>
               <AlertDialogTitle className="text-center text-xl">
@@ -1263,9 +1263,9 @@ export function QuizView() {
             </AlertDialogHeader>
 
             {/* Warning severity meter */}
-            <div className="my-4 rounded-xl border border-red-500/20 bg-red-500/5 p-4">
+            <div className="my-4 rounded-xl border border-destructive/20 bg-destructive/5 p-4">
               <div className="mb-3 flex items-center justify-between">
-                <span className="text-sm font-bold text-red-500">
+                <span className="text-sm font-semibold text-destructive">
                   Warning {warningCount} of {MAX_WARNINGS}
                 </span>
                 <span className="text-xs font-medium text-muted-foreground">
@@ -1281,7 +1281,7 @@ export function QuizView() {
                     key={i}
                     className={cn(
                       "h-2 flex-1 rounded-full transition-colors",
-                      i < warningCount ? "bg-red-500" : "bg-red-500/20",
+                      i < warningCount ? "bg-destructive" : "bg-destructive/20",
                     )}
                   />
                 ))}
@@ -1298,7 +1298,7 @@ export function QuizView() {
             <p className="text-center text-sm font-medium">
               Warning {warningCount} ·{" "}
               {session?.deadline ? "Time remaining" : "Time elapsed"}:{" "}
-              <span className="font-mono text-red-500">
+              <span className="font-mono text-destructive">
                 {formatQuizTime(session?.deadline ? remaining : elapsed)}
               </span>
             </p>
@@ -1315,7 +1315,7 @@ export function QuizView() {
               {warningCount < MAX_WARNINGS && (
                 <Button variant="bare" size="bare"
                   onClick={() => void resumeExam()}
-                  className="bg-red-600 text-white hover:bg-red-700"
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive"
                 >
                   <Maximize2 size={16} className="mr-2" />
                   Return to fullscreen

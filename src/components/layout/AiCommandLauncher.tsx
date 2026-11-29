@@ -12,12 +12,10 @@ export interface AiCommandLauncherProps
   open?: boolean;
   /** Whether the current route embeds Guru in a page panel (e.g. problem solver). */
   embedded?: boolean;
-  /** Compact icon-only trigger when header width is constrained. */
-  compact?: boolean;
 }
 
-/** The mascot in its own quiet tile — the launcher's whole identity. */
-function GuruGlyph() {
+/** Mascot in its quiet tile with the presence dot — the embedded chip's identity. */
+function GuruTileGlyph() {
   return (
     <span
       aria-hidden="true"
@@ -30,25 +28,54 @@ function GuruGlyph() {
 }
 
 /**
+ * The bare mascot — no plate, no ring, just the vector. At rest it sits on the
+ * bar like an illustration; hover wakes it with a soft accent halo and a small
+ * lift, and an open panel keeps the halo lit with the happy face.
+ */
+function GuruGlyph({ active }: { active?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="relative inline-flex shrink-0 items-center justify-center"
+    >
+      <span
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-10 rounded-full bg-guru-accent blur-[10px] transition-opacity duration-300 ease-out",
+          active ? "opacity-40" : "opacity-0 group-hover:opacity-25",
+        )}
+      />
+      <GuruMark
+        size={28}
+        animated={false}
+        mood={active ? "happy" : "idle"}
+        title={null}
+        className="transition-transform duration-200 ease-out group-hover:scale-[1.07] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
+    </span>
+  );
+}
+
+/**
  * Secondary button for GuruBot ("Ask Guru") in the top navigation bar.
- * The Guru mascot replaces the generic sparkles glyph so the assistant has a
- * face in the header, with the shortcut hint kept in the tooltip and on wide
- * screens.
+ *
+ * The trigger is the mascot itself — bare SVG, no enclosing circle — with the
+ * name and ⌘J shortcut carried by the tooltip and `aria-label`. The hover
+ * plate matches the other bare header controls (theme toggle) so the icon
+ * still reads as a button.
  */
 export const AiCommandLauncher = forwardRef<HTMLButtonElement, AiCommandLauncherProps>(
-  function AiCommandLauncher({ open = false, embedded = false, compact = false, className, onClick, ...props }, ref) {
+  function AiCommandLauncher({ open = false, embedded = false, className, onClick, ...props }, ref) {
     if (embedded) {
       return (
         <AppTooltip content="Guru AI is embedded in the problem description panel">
           <span
             className={cn(
-              "inline-flex h-9 items-center rounded-full border border-guru-line bg-guru-surface/70 text-sm font-medium text-guru-text max-lg:min-h-[44px] max-lg:min-w-[44px]",
-              compact ? "min-h-[44px] min-w-[44px] justify-center px-0 gap-0" : "pl-1.5 pr-3 gap-2",
+              "inline-flex h-9 items-center rounded-full border border-guru-line bg-guru-surface/70 text-sm font-medium text-guru-text max-lg:min-h-[44px] gap-2 pl-1.5 pr-3",
               className,
             )}
           >
-            <GuruGlyph />
-            {!compact && <span className="hidden leading-none sm:inline">Guru Active</span>}
+            <GuruTileGlyph />
+            <span className="hidden leading-none sm:inline">Guru Active</span>
           </span>
         </AppTooltip>
       );
@@ -64,28 +91,16 @@ export const AiCommandLauncher = forwardRef<HTMLButtonElement, AiCommandLauncher
           aria-pressed={open}
           aria-keyshortcuts="Control+J Meta+J"
           className={cn(
-            "group relative inline-flex h-9 shrink-0 touch-manipulation select-none items-center rounded-full border text-sm font-medium leading-none",
+            "group relative inline-flex h-10 w-10 shrink-0 touch-manipulation select-none items-center justify-center rounded-xl",
             "max-lg:min-h-[44px] max-lg:min-w-[44px]",
-            "transition-[background-color,border-color,color,box-shadow] duration-150 ease-out",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guru-accent",
-            compact ? "min-h-[44px] min-w-[44px] justify-center px-0 gap-0" : "gap-2 pl-1.5 pr-2",
-            open
-              ? "border-guru-accent/35 bg-guru-accent/10 text-guru-text shadow-[inset_0_1px_0_hsl(var(--guru-surface)/0.65)]"
-              : "border-guru-line bg-guru-surface/65 text-guru-text hover:border-guru-accent/30 hover:bg-guru-surface",
+            "transition-[background-color,transform] duration-200 ease-out",
+            "hover:bg-foreground/[0.04] active:scale-95",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             className,
           )}
           {...props}
         >
-          <GuruGlyph />
-
-          {!compact && (
-            <>
-              <span className="leading-none">Ask Guru</span>
-              <kbd className="ml-0.5 hidden items-center rounded border border-guru-line bg-guru-bg px-1.5 py-0.5 font-sans text-[10px] font-medium text-guru-muted lg:inline-flex">
-                ⌘J
-              </kbd>
-            </>
-          )}
+          <GuruGlyph active={open} />
         </Button>
       </AppTooltip>
     );

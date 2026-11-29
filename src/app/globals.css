@@ -921,31 +921,31 @@
      ══════════════════════════════════════════════════════════ */
   .diag-frame {
     @apply relative rounded-xl overflow-hidden mb-8 transition-all duration-300;
-    background: #ffffff;
-    border: 2px solid #2d3748;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-card);
   }
   .dark .diag-frame {
-    background: #0f172a;
-    border: 2px solid #475569;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-card);
   }
 
   .diag-canvas-bg {
-    background-color: #ffffff;
+    background-color: hsl(var(--background));
   }
   .dark .diag-canvas-bg {
-    background-color: #0f172a;
+    background-color: hsl(var(--background));
   }
 
   .diag-header-bar {
     @apply flex items-center justify-between gap-3 px-4 md:px-6 py-2.5 border-b;
-    background: #f8fafc;
-    border-color: #2d3748;
+    background: hsl(var(--muted));
+    border-color: hsl(var(--border));
   }
   .dark .diag-header-bar {
-    background: #1e293b;
-    border-color: #475569;
+    background: hsl(var(--muted));
+    border-color: hsl(var(--border));
   }
 
   /* Legacy compat */
@@ -1318,11 +1318,11 @@
 .editorial-content pre {
   margin: 1.5rem 0;
   padding: 0;
-  background: #0D0D0D;
+  background: var(--ag-editor);
   border-radius: 1rem;
-  border: 1px solid hsl(var(--border) / 0.35);
+  border: 1px solid #3b5348;
   overflow-x: auto;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-card);
 }
 
 .editorial-content pre code {
@@ -1331,7 +1331,7 @@
   font-size: 0.82rem;
   line-height: 1.7;
   background: transparent;
-  color: #abb2bf;
+  color: #bbccc0;
   border: none;
   border-radius: 0;
   font-weight: 400;
@@ -1755,11 +1755,11 @@
 /* ── Editorial tab — dark tweaks only where a literal is required.
       Everything else already resolves through the theme tokens. ── */
 .dark .editorial-content pre {
-  background: #0D0D0D;
+  background: var(--ag-editor);
 }
 
 .dark .editorial-content pre code {
-  color: #abb2bf;
+  color: #bbccc0;
 }
 
 /* ═══════════════════════════════════════════════════════════

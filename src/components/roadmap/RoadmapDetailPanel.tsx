@@ -75,14 +75,14 @@ export function RoadmapDetailPanel({
         <div className="min-w-0">
           <Badge
             variant="outline"
-            className="border-transparent px-0 py-0 text-[11px] font-semibold uppercase tracking-wider"
+            className="border-transparent px-0 py-0 text-[0.6875rem] font-semibold uppercase tracking-wider"
             style={{ color: accent }}
           >
             {node.category}
           </Badge>
           <h2
             id="rm-detail-title"
-            className="text-lg font-bold tracking-tight leading-tight mt-0.5"
+            className="text-lg font-semibold tracking-tight leading-tight mt-0.5"
           >
             {node.title}
           </h2>
@@ -106,7 +106,7 @@ export function RoadmapDetailPanel({
 
       <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
         <section>
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+          <h3 className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
             About this topic
           </h3>
           <p className="text-sm leading-6 text-foreground font-medium">
@@ -128,7 +128,7 @@ export function RoadmapDetailPanel({
         </section>
 
         <section>
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 flex items-center gap-1.5">
+          <h3 className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 flex items-center gap-1.5">
             <ListChecks size={11} />
             Prerequisites
           </h3>
@@ -149,7 +149,7 @@ export function RoadmapDetailPanel({
                   >
                     <ArrowRight size={12} className="text-muted-foreground" />
                     <span className="flex-1">{titleOf(id)}</span>
-                    <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                    <span className="text-[0.625rem] uppercase tracking-widest text-muted-foreground">
                       jump
                     </span>
                   </Button>
@@ -161,7 +161,7 @@ export function RoadmapDetailPanel({
 
         {/* Status actions */}
         <section>
-          <h3 className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-2">
+          <h3 className="text-[0.625rem] font-semibold uppercase tracking-widest text-muted-foreground mb-2">
             Update status
           </h3>
           <div className="grid grid-cols-3 gap-2">
@@ -191,7 +191,7 @@ export function RoadmapDetailPanel({
       </div>
 
       {/* Footer */}
-      <div className="shrink-0 border-t border-border/40 bg-muted/20 px-6 py-3 text-[10px] uppercase tracking-widest text-muted-foreground font-semibold flex items-center justify-between">
+      <div className="shrink-0 border-t border-border/40 bg-muted/20 px-6 py-3 text-[0.625rem] uppercase tracking-widest text-muted-foreground font-semibold flex items-center justify-between">
         <span>
           Click a prerequisite to jump • Press Esc to close
         </span>
@@ -211,10 +211,10 @@ function StatTile({
 }) {
   return (
     <Card className="rounded-lg border-border bg-card p-3 shadow-none">
-      <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+      <div className="text-[0.625rem] font-semibold uppercase tracking-wider text-muted-foreground">
         {label}
       </div>
-      <div className="text-xl font-bold tracking-tight leading-none mt-1">
+      <div className="text-xl font-semibold tracking-tight leading-none mt-1">
         {value}
       </div>
       <div className="text-xs text-muted-foreground mt-1">{sub}</div>
@@ -252,7 +252,7 @@ function StatusButton({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "h-auto flex-col items-center justify-center gap-1 rounded-lg bg-card px-2 py-2.5 text-[10px] font-semibold uppercase tracking-wider transition-colors [&_svg]:size-3",
+        "h-auto flex-col items-center justify-center gap-1 rounded-lg bg-card px-2 py-2.5 text-[0.625rem] font-semibold uppercase tracking-wider transition-colors [&_svg]:size-3",
         toneCls,
         active && activeCls
       )}

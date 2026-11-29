@@ -292,7 +292,7 @@ export function CodingEditorPanel({
             <div
               role="menu"
               aria-label="Editor options"
-              className="absolute right-3 top-[calc(100%+6px)] z-50 w-52 rounded-xl border border-surface-line bg-surface-chrome p-1 shadow-2xl"
+              className="absolute right-3 top-[calc(100%+6px)] z-50 w-52 rounded-xl border border-surface-line bg-surface-chrome p-1 shadow-overlay"
             >
               <Button variant="bare" size="bare"
                 type="button"
@@ -307,12 +307,12 @@ export function CodingEditorPanel({
                 {isFormatting ? (
                   <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin text-muted-foreground" />
                 ) : isFormatted ? (
-                  <Check aria-hidden="true" className="h-3.5 w-3.5 text-emerald-500" />
+                  <Check aria-hidden="true" className="h-3.5 w-3.5 text-success" />
                 ) : (
                   <WandSparkles aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
                 )}
                 Format code
-                <span className="ml-auto font-mono text-[10px] text-muted-foreground">
+                <span className="ml-auto font-mono text-[0.625rem] text-muted-foreground">
                   ⇧⌥F
                 </span>
               </Button>
@@ -362,7 +362,7 @@ export function CodingEditorPanel({
             <Badge
               variant="outline"
               title="Scratch tabs are saved in this browser only and are never submitted."
-              className="truncate rounded-md border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400"
+              className="truncate rounded-md border-warning/30 bg-warning/15 px-2 py-0.5 text-[0.6875rem] font-medium text-warning dark:text-warning"
             >
               Scratch — not submitted
             </Badge>
@@ -391,7 +391,7 @@ export function CodingEditorPanel({
             onClick={onSubmit}
             disabled={actionsDisabled || busy}
             aria-label="Submit problem"
-            className="h-9 gap-2 rounded-lg bg-emerald-500/10 px-4 text-sm font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/30 hover:bg-emerald-500/15 dark:text-emerald-400 dark:hover:text-emerald-300"
+            className="h-9 gap-2 rounded-lg bg-success/10 px-4 text-sm font-semibold text-success ring-1 ring-inset ring-success/30 hover:bg-success/15 dark:text-success dark:hover:text-success"
           >
             {busy && busyMode === "submit" ? (
               <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -466,7 +466,7 @@ export function CodingEditorPanel({
         />
 
         {/* Floating editor control: format code. */}
-        <div className="absolute bottom-5 left-5 flex items-center overflow-hidden rounded-full bg-surface-chrome shadow-lg">
+        <div className="absolute bottom-5 left-5 flex items-center overflow-hidden rounded-full bg-surface-chrome shadow-overlay">
           <Button
             type="button"
             variant="ghost"
@@ -478,14 +478,14 @@ export function CodingEditorPanel({
             className={cn(
               "h-9 w-9 rounded-full",
               isFormatted
-                ? "text-emerald-500 hover:bg-surface-raised"
+                ? "text-success hover:bg-surface-raised"
                 : "text-muted-foreground hover:bg-surface-raised hover:text-foreground",
             )}
           >
             {isFormatting ? (
               <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin text-muted-foreground" />
             ) : isFormatted ? (
-              <Check aria-hidden="true" className="h-4 w-4 text-emerald-500" />
+              <Check aria-hidden="true" className="h-4 w-4 text-success" />
             ) : (
               <WandSparkles aria-hidden="true" className="h-4 w-4" />
             )}
@@ -498,7 +498,7 @@ export function CodingEditorPanel({
           size="sm"
           onClick={() => setGuideOpen((current) => !current)}
           aria-expanded={guideOpen}
-          className="absolute bottom-5 right-5 h-8 rounded-full bg-surface-chrome px-4 text-xs font-medium text-foreground/80 shadow-lg hover:bg-surface-raised hover:text-foreground"
+          className="absolute bottom-5 right-5 h-8 rounded-full bg-surface-chrome px-4 text-xs font-medium text-foreground/80 shadow-overlay hover:bg-surface-raised hover:text-foreground"
         >
           Guide Me
         </Button>

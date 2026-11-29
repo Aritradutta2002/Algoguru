@@ -149,10 +149,10 @@ export function RoadmapHeader({
                     value={t.id}
                     aria-controls={undefined}
                     className={cn(
-                      "rounded-full px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold transition-all duration-200 whitespace-nowrap",
+                      "rounded-full px-2.5 sm:px-3 py-1 text-[0.6875rem] sm:text-xs font-semibold transition-all duration-200 whitespace-nowrap",
                       "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                       active
-                        ? "bg-card text-foreground font-bold shadow-sm data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+                        ? "bg-card text-foreground font-semibold shadow-sm data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm"
                         : "font-semibold text-foreground/75 hover:bg-card/70 hover:text-foreground"
                     )}
                     style={
@@ -176,14 +176,14 @@ export function RoadmapHeader({
         <div className="flex items-center gap-2.5 sm:gap-3 ml-auto flex-shrink-0">
           {/* Progress meter */}
           <div className="hidden md:flex flex-col items-end gap-1 min-w-[150px]">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
+            <div className="flex items-center gap-1.5 text-[0.6875rem] font-semibold text-muted-foreground">
               <span>Progress:</span>
-              <span className="text-foreground font-bold font-mono">
+              <span className="text-foreground font-semibold font-mono">
                 {stats.completed}/{stats.total}
               </span>
               <Badge
                 variant="secondary"
-                className="border-transparent text-[10px] px-1.5 py-0.2 rounded font-bold"
+                className="border-transparent text-[0.625rem] px-1.5 py-0.2 rounded font-semibold"
                 style={{
                   background: `${roadmap.accent}20`,
                   color: roadmap.accent,
@@ -304,14 +304,14 @@ export function RoadmapHeader({
               <X size={13} />
             </Button>
           ) : (
-            <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-border/60 bg-muted px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground">
+            <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-border/60 bg-muted px-1.5 py-0.5 font-mono text-[0.5625rem] text-muted-foreground">
               /
             </kbd>
           )}
 
           {searchQuery && (
-            <div className="absolute left-0 top-full mt-1 z-30 inline-flex items-center gap-1 rounded-md bg-card border border-border px-2 py-0.5 text-[10px] font-semibold text-muted-foreground shadow-md">
-              <span className="text-primary font-bold">{matchedCount}</span>
+            <div className="absolute left-0 top-full mt-1 z-30 inline-flex items-center gap-1 rounded-md bg-card border border-border px-2 py-0.5 text-[0.625rem] font-semibold text-muted-foreground shadow-overlay">
+              <span className="text-primary font-semibold">{matchedCount}</span>
               <span>{matchedCount === 1 ? "match found" : "matches found"}</span>
             </div>
           )}
@@ -320,7 +320,7 @@ export function RoadmapHeader({
         {/* Status Filter Chips */}
         {onStatusFilterChange && (
           <div className="flex items-center gap-1">
-            <span className="hidden lg:inline text-[11px] font-semibold text-muted-foreground mr-1">
+            <span className="hidden lg:inline text-[0.6875rem] font-semibold text-muted-foreground mr-1">
               Filter:
             </span>
             {(
@@ -340,9 +340,9 @@ export function RoadmapHeader({
                   onClick={() => onStatusFilterChange(f.id)}
                   aria-pressed={active}
                   className={cn(
-                    "h-auto rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition-all duration-150 border",
+                    "h-auto rounded-full px-2.5 py-1 text-[0.6562rem] font-semibold transition-all duration-150 border",
                     active
-                      ? "bg-card text-primary font-bold border-primary/40 shadow-sm"
+                      ? "bg-card text-primary font-semibold border-primary/40 shadow-sm"
                       : "font-semibold text-foreground/75 bg-card/60 hover:bg-card hover:text-foreground border-border/60"
                   )}
                 >

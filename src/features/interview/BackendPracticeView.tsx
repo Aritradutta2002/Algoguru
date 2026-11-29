@@ -53,7 +53,7 @@ function ProblemCard({
   return (
     <Card
       className={cn(
-        "group relative flex flex-col rounded-2xl p-4 transition-all hover:-translate-y-0.5 hover:shadow-lg shadow-none",
+        "group relative flex flex-col rounded-2xl p-4 transition-all hover:-translate-y-0.5 shadow-none",
         solved
           ? "border-success/30 bg-success/5"
           : "border-border/50 bg-card/70 hover:border-primary/40",
@@ -74,14 +74,14 @@ function ProblemCard({
           <CheckCircle2 className="h-3 w-3" />
         </Button>
         <div className="min-w-0 flex-1">
-          <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px]">
+          <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[0.6875rem]">
             <span className="font-mono font-semibold text-primary">
               {problem.id}
             </span>
             <Badge
               variant="outline"
               className={cn(
-                "rounded-md px-1.5 py-0.5 text-[11px] capitalize",
+                "rounded-md px-1.5 py-0.5 text-[0.6875rem] capitalize",
                 DIFFICULTY_STYLES[problem.difficulty],
               )}
             >
@@ -209,7 +209,7 @@ export default function BackendPracticeView({
 
         <Card className="mb-5 rounded-[0.875rem] border-obsidian-border bg-obsidian-pane p-4 shadow-none">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
               <Target className="h-4 w-4 text-primary" />
               {progress.practiceSolvedCount} of {PRACTICE_PROBLEM_COUNT} solved
             </h2>
@@ -303,7 +303,7 @@ export default function BackendPracticeView({
           {grouped.map(({ topic, problems }) => (
             <section key={topic.id}>
               <div className="cjh-section-header mb-3">
-                <h2 className="cjh-section-title flex items-center gap-2 text-base font-bold text-foreground">
+                <h2 className="cjh-section-title flex items-center gap-2 text-base font-semibold text-foreground">
                   <span aria-hidden="true">{topic.icon}</span>
                   {topic.shortTitle}
                   <span className="text-xs font-normal text-muted-foreground">

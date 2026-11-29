@@ -74,7 +74,7 @@ export function SearchTrigger({
 
         <kbd
           className={cn(
-            "shrink-0 items-center gap-0.5 rounded border border-obsidian-border bg-foreground/[0.05] px-1.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground",
+            "shrink-0 items-center gap-0.5 rounded border border-obsidian-border bg-foreground/[0.05] px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium text-muted-foreground",
             isCompact ? "hidden" : isExplicitWide ? "inline-flex" : "hidden xl:inline-flex",
           )}
         >

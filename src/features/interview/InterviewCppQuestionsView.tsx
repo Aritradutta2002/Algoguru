@@ -51,7 +51,7 @@ export default function InterviewCppQuestionsView({
             <CppVersionBadge key={v} version={v} />
           ))}
           {hasCppVisualization(entry.question.id) && (
-            <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold text-info bg-info/10 px-2 py-0.5 rounded-full">
+            <span className="hidden sm:inline-flex items-center gap-1 text-[0.625rem] font-semibold text-info bg-info/10 px-2 py-0.5 rounded-full">
               <Network size={10} /> Visual
             </span>
           )}

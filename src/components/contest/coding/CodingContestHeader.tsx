@@ -73,7 +73,7 @@ export function CodingContestHeader({
         {localMode ? (
           <Badge
             variant="outline"
-            className="hidden h-9 items-center rounded-lg border-amber-500/40 px-3 text-xs font-medium text-amber-700 md:inline-flex dark:text-amber-400"
+            className="hidden h-9 items-center rounded-lg border-warning/40 px-3 text-xs font-medium text-warning md:inline-flex dark:text-warning"
           >
             Dev Mode
           </Badge>

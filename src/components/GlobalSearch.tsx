@@ -215,13 +215,13 @@ const Highlight = ({ text, query }: { text: string; query: string }) => {
 };
 
 const ShortcutKey = ({ children }: { children: ReactNode }) => (
-  <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center gap-px rounded-[5px] border border-border/80 bg-background/70 px-1 font-mono text-[10px] font-medium leading-none text-muted-foreground shadow-[0_1px_0_hsl(var(--border))]">
+  <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center gap-px rounded-[5px] border border-border/80 bg-background/70 px-1 font-mono text-[0.625rem] font-medium leading-none text-muted-foreground shadow-[0_1px_0_hsl(var(--border))]">
     {children}
   </span>
 );
 
 const SectionLabel = ({ children }: { children: ReactNode }) => (
-  <div className="px-2 pb-2 pt-4 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/60">
+  <div className="px-2 pb-2 pt-4 text-[0.6562rem] font-semibold uppercase tracking-[0.08em] text-muted-foreground/60">
     {children}
   </div>
 );
@@ -251,10 +251,10 @@ const ResultRow = ({ doc, query, onSelect }: { doc: ScoredDoc; query: string; on
     </span>
 
     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-      <span className="truncate text-[13.5px] font-medium leading-tight text-foreground">
+      <span className="truncate text-[0.8438rem] font-medium leading-tight text-foreground">
         <Highlight text={doc.title} query={query} />
       </span>
-      <span className="truncate text-[11.5px] leading-tight text-muted-foreground">
+      <span className="truncate text-[0.7188rem] leading-tight text-muted-foreground">
         <Highlight text={doc.subtitle} query={query} />
       </span>
     </span>
@@ -264,13 +264,13 @@ const ResultRow = ({ doc, query, onSelect }: { doc: ScoredDoc; query: string; on
         {doc.companies.slice(0, 2).map((comp) => (
           <span
             key={comp}
-            className="rounded border border-border/70 bg-muted/50 px-1.5 py-px text-[9.5px] font-medium text-muted-foreground/80 capitalize"
+            className="rounded border border-border/70 bg-muted/50 px-1.5 py-px text-[0.5938rem] font-medium text-muted-foreground/80 capitalize"
           >
             {comp}
           </span>
         ))}
         {doc.companies.length > 2 && (
-          <span className="text-[9.5px] text-muted-foreground/60">
+          <span className="text-[0.5938rem] text-muted-foreground/60">
             +{doc.companies.length - 2}
           </span>
         )}
@@ -280,7 +280,7 @@ const ResultRow = ({ doc, query, onSelect }: { doc: ScoredDoc; query: string; on
     {doc.difficulty && (
       <span
         className={cn(
-          "shrink-0 rounded-md border px-1.5 py-px text-[10px] font-semibold leading-tight capitalize",
+          "shrink-0 rounded-md border px-1.5 py-px text-[0.625rem] font-semibold leading-tight capitalize",
           DIFFICULTY_STYLES[doc.difficulty] ??
             DIFFICULTY_STYLES[doc.difficulty.charAt(0).toUpperCase() + doc.difficulty.slice(1).toLowerCase()] ??
             "border-border bg-muted text-muted-foreground",
@@ -309,10 +309,10 @@ const QuickAccessChip = ({ doc, onSelect }: { doc: SearchDoc; onSelect: () => vo
     onSelect={onSelect}
     className="group h-auto cursor-pointer gap-2 rounded-full border border-border/80 bg-muted/40 py-[3px] pl-[3px] pr-3.5 shadow-[inset_0_1px_0_hsl(var(--foreground)/0.04)] transition-colors hover:border-primary/30 hover:bg-muted/70 data-[selected='true']:border-primary/50 data-[selected='true']:bg-primary/10 data-[selected='true']:shadow-[inset_0_1px_0_hsl(var(--foreground)/0.04),0_0_0_3px_hsl(var(--primary)/0.10)]"
   >
-    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-[13px] ring-1 ring-inset ring-primary/15">
+    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-[0.8125rem] ring-1 ring-inset ring-primary/15">
       {doc.icon}
     </span>
-    <span className="text-[13px] font-medium text-muted-foreground transition-colors group-hover:text-foreground group-data-[selected='true']:text-primary">
+    <span className="text-[0.8125rem] font-medium text-muted-foreground transition-colors group-hover:text-foreground group-data-[selected='true']:text-primary">
       {doc.title}
     </span>
   </CommandItem>
@@ -454,10 +454,10 @@ export function GlobalSearch({
               size={20}
               className="!size-[20px] transition-transform duration-300 group-hover:scale-110"
             />
-            <span className="hidden min-w-0 flex-1 truncate text-[13px] text-muted-foreground/65 transition-colors group-hover:text-muted-foreground sm:inline">
+            <span className="hidden min-w-0 flex-1 truncate text-[0.8125rem] text-muted-foreground/65 transition-colors group-hover:text-muted-foreground sm:inline">
               Search topics, problems…
             </span>
-            <kbd className="hidden shrink-0 items-center gap-0.5 rounded border border-border/60 bg-background/70 px-1.5 py-px font-mono text-[10px] font-semibold leading-none text-muted-foreground/55 transition-colors group-hover:border-primary/25 group-hover:text-primary md:inline-flex">
+            <kbd className="hidden shrink-0 items-center gap-0.5 rounded border border-border/60 bg-background/70 px-1.5 py-px font-mono text-[0.625rem] font-semibold leading-none text-muted-foreground/55 transition-colors group-hover:border-primary/25 group-hover:text-primary md:inline-flex">
               <span>⌘</span>K
             </kbd>
             </Button>
@@ -505,7 +505,7 @@ export function GlobalSearch({
                     onValueChange={setQuery}
                     placeholder="Search anything on AlgoGuru..."
                     wrapperClassName="min-w-0 flex-1 border-b-0 p-0"
-                    className="h-auto bg-transparent py-0 text-[16px] font-normal tracking-[-0.01em] placeholder:font-normal placeholder:tracking-normal placeholder:text-muted-foreground/55"
+                    className="h-auto bg-transparent py-0 text-[1rem] font-normal tracking-[-0.01em] placeholder:font-normal placeholder:tracking-normal placeholder:text-muted-foreground/55"
                   />
 
                   {trimmed && (
@@ -526,7 +526,7 @@ export function GlobalSearch({
                     <motion.span
                       initial={{ opacity: 0, scale: 0.85 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-primary border border-primary/20"
+                      className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 font-mono text-[0.6562rem] font-semibold tabular-nums text-primary border border-primary/20"
                     >
                       {results.length}
                     </motion.span>
@@ -553,7 +553,7 @@ export function GlobalSearch({
                           onClick={() => setTab(entry.id)}
                           aria-pressed={active}
                           className={cn(
-                            "relative shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+                            "relative shrink-0 rounded-full px-3.5 py-1.5 text-[0.8125rem] font-medium transition-colors",
                             active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                           )}
                         >
@@ -588,7 +588,7 @@ export function GlobalSearch({
                               writeRecents([]);
                               setRecents([]);
                             }}
-                            className="text-[11px] font-medium text-muted-foreground/60 hover:text-primary transition-colors cursor-pointer mr-1"
+                            className="text-[0.6875rem] font-medium text-muted-foreground/60 hover:text-primary transition-colors cursor-pointer mr-1"
                           >
                             Clear recent
                           </Button>
@@ -603,10 +603,10 @@ export function GlobalSearch({
                       <div className="flex flex-col items-center justify-center gap-3 px-6 pb-14 pt-10 text-center">
                         <SearchMark size={30} className="opacity-90" />
                         <div>
-                          <div className="text-[15px] font-medium text-foreground">
+                          <div className="text-[0.9375rem] font-medium text-foreground">
                             Search anything
                           </div>
-                          <div className="mt-0.5 text-[13px] text-muted-foreground">
+                          <div className="mt-0.5 text-[0.8125rem] text-muted-foreground">
                             Type at least {MIN_QUERY_LENGTH} characters to begin search
                           </div>
                         </div>
@@ -618,10 +618,10 @@ export function GlobalSearch({
                       <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
                         <SearchMark size={28} className="opacity-70" />
                         <div>
-                          <div className="text-[15px] font-medium text-foreground">
+                          <div className="text-[0.9375rem] font-medium text-foreground">
                             No results for “{trimmed}”
                           </div>
-                          <div className="mt-1 text-[13px] text-muted-foreground">
+                          <div className="mt-1 text-[0.8125rem] text-muted-foreground">
                             Try “two sum”, “backtracking” or “@Transactional”
                           </div>
                         </div>
@@ -632,7 +632,7 @@ export function GlobalSearch({
                       <CommandGroup
                         key={group.category}
                         heading={CATEGORY_LABELS[group.category]}
-                        className="p-0 pb-1 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3.5 [&_[cmdk-group-heading]]:text-[10.5px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-muted-foreground/60"
+                        className="p-0 pb-1 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3.5 [&_[cmdk-group-heading]]:text-[0.6562rem] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-muted-foreground/60"
                       >
                         {group.docs.map((doc) => (
                           <ResultRow key={doc.id} doc={doc} query={trimmed} onSelect={() => go(doc)} />
@@ -644,7 +644,7 @@ export function GlobalSearch({
               </CommandList>
 
               {/* Footer ----------------------------------------------------- */}
-              <div className="flex shrink-0 items-center gap-4 border-t border-border/60 bg-muted/25 px-4 py-2 text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground/70">
+              <div className="flex shrink-0 items-center gap-4 border-t border-border/60 bg-muted/25 px-4 py-2 text-[0.6562rem] font-medium uppercase tracking-wide text-muted-foreground/70">
                 <span className="inline-flex items-center gap-1.5">
                   <ShortcutKey>
                     <ArrowUp size={10} />

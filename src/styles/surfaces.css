@@ -1,22 +1,92 @@
-/* Public surfaces and workspace chrome share the same color roles. */
+/* Public surfaces and workspace chrome share the same color roles.
+   `ag-theme` sits on <body> (plus the landing / auth / footer wrappers), so this
+   block is the single source of truth for the app palette; `:root` / `.dark` in
+   globals.css keep the legacy values only as a fallback. Unlayered on purpose:
+   it wins over Tailwind's `base` and `utilities` layers. */
 .ag-theme {
   --background: 58 24% 95%;
   --foreground: 157 31% 10%;
   --muted: 64 20% 89%;
   --muted-foreground: 151 13% 33%;
   --card: 57 33% 98%;
+  --card-foreground: 157 31% 10%;
+  --popover: 60 40% 99%;
+  --popover-foreground: 157 31% 10%;
   --primary: 152 38% 25%;
   --primary-foreground: 60 40% 97%;
+  --secondary: 77 33% 89%;
+  --secondary-foreground: 157 31% 10%;
+  --accent: 74 26% 82%;
+  --accent-foreground: 157 31% 10%;
+  --destructive: 4 62% 44%;
+  --destructive-foreground: 60 40% 98%;
+  --border: 72 16% 82%;
+  --input: 70 12% 66%;
   --ring: 145 44% 32%;
+  --success: 152 55% 29%;
+  --success-foreground: 60 40% 98%;
+  --warning: 26 90% 35%;
+  --warning-foreground: 60 40% 98%;
+  --info: 200 57% 30%;
+  --info-foreground: 60 40% 98%;
+
+  /* 2.2 Sidebar: aliases consumed by sidebar.tsx (bg-sidebar*, ring-sidebar-ring) */
+  --sidebar-background: var(--card);
+  --sidebar-accent: var(--secondary);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-ring: var(--ring);
+  --sidebar-border: var(--border);
+
+  /* 2.3 Surface ladder and code blocks: page < panel < chrome < raised */
+  --surface-page: 58 24% 95%;
+  --surface-panel: 57 33% 98%;
+  --surface-chrome: 57 33% 98%;
+  --surface-raised: 68 24% 92%;
+  --surface-line: 72 16% 82%;
+  --code-bg: 62 22% 91%;
+  --code-border: 70 14% 78%;
+  --code-header: 60 20% 88%;
+
+  /* 2.4 Reading surfaces (.cr-*, .problem-description, theory cards) */
+  --reading-surface: 57 33% 98%;
+  --reading-foreground: 157 31% 10%;
+  --reading-heading: 157 35% 8%;
+  --reading-body: 155 14% 24%;
+  --reading-highlight: 152 38% 25%;
+  --reading-muted: 151 12% 36%;
+  --reading-border: 72 16% 82%;
+  --code-inline-bg: 77 33% 89%;
+  --code-inline-text: 152 38% 25%;
+  --code-inline-border: 72 16% 80%;
+
+  /* 2.5 Reader (long-form Q&A). --reader-font / --reader-code-font inherit from :root. */
+  --reader-page: 58 24% 95%;
+  --reader-surface: 57 33% 98%;
+  --reader-surface-alt: 70 28% 93%;
+  --reader-body: 155 14% 22%;
+  --reader-heading: 157 35% 8%;
+  --reader-quote: 64 22% 91%;
+  --reader-note: 151 12% 36%;
+  --reader-accent: 152 38% 25%;
+  --reader-link: 152 42% 28%;
+  --reader-rule: 72 14% 74%;
+  --reader-border: 72 16% 82%;
+
+  /* 2.6 Obsidian and ag-* aliases */
   --obsidian-void: var(--background);
   --obsidian-pane: var(--card);
   --obsidian-elevated: 68 24% 92%;
-  --obsidian-border: 72 16% 82%;
+  --obsidian-border: var(--border);
   --obsidian-specular: 60 40% 99%;
+  --obsidian-accent: var(--primary);
+  --obsidian-success: var(--success);
   --ag-paper: hsl(var(--background));
   --ag-ink: hsl(var(--foreground));
   --ag-text-quiet: hsl(var(--muted-foreground));
-  --ag-line: hsl(var(--obsidian-border));
+  --ag-line: hsl(var(--border));
   --ag-panel: hsl(var(--card));
   --ag-tint: #e8eddb;
   --ag-green: hsl(var(--primary));
@@ -26,9 +96,20 @@
   --ag-mark-fill: #244538;
   --ag-mark-cutout: #e8f6af;
   --ag-max: 80rem;
+  /* The --lp-* aliases in ui.css are declared on :root (html), where they still
+     point at the cobalt palette. Re-declared here so lp-* classes resolve the
+     themed values on app pages (.landing-page re-aliases the same names). */
+  --lp-bg: var(--background);
+  --lp-surface: var(--card);
+  --lp-raised: var(--obsidian-elevated);
+  --lp-line: var(--border);
+  --lp-accent: var(--primary);
+  --lp-success: var(--success);
 }
 
-.dark .ag-theme {
+/* `.dark.ag-theme` is insurance for the day the class moves from <html> to <body>. */
+.dark .ag-theme,
+.dark.ag-theme {
   --background: 157 23% 11%;
   --foreground: 60 31% 94%;
   --muted: 153 16% 17%;
@@ -36,7 +117,63 @@
   --card: 153 21% 15%;
   --primary: 76 68% 69%;
   --primary-foreground: 157 32% 11%;
+  --card-foreground: 60 31% 94%;
+  --popover: 152 22% 18%;
+  --popover-foreground: 60 31% 94%;
+  --secondary: 147 24% 18%;
+  --secondary-foreground: 60 31% 94%;
+  --accent: 150 18% 22%;
+  --accent-foreground: 60 31% 94%;
+  --destructive: 0 78% 70%;
+  --destructive-foreground: 157 32% 11%;
+  --border: 151 13% 25%;
+  --input: 150 12% 32%;
   --ring: 76 68% 69%;
+  --success: 156 62% 52%;
+  --success-foreground: 157 32% 11%;
+  --warning: 40 92% 62%;
+  --warning-foreground: 30 60% 12%;
+  --info: 199 64% 68%;
+  --info-foreground: 200 60% 12%;
+
+  /* 2.2 Sidebar aliases follow the core values above; nothing to add. */
+
+  /* 2.3 Surface ladder and code blocks */
+  --surface-page: 157 23% 11%;
+  --surface-panel: 152 20% 13%;
+  --surface-chrome: 153 21% 15%;
+  --surface-raised: 152 19% 19%;
+  --surface-line: 151 13% 25%;
+  --code-bg: 154 22% 13%;
+  --code-border: 151 13% 25%;
+  --code-header: 152 20% 16%;
+
+  /* 2.4 Reading surfaces */
+  --reading-surface: 153 21% 15%;
+  --reading-foreground: 60 31% 94%;
+  --reading-heading: 70 30% 97%;
+  --reading-body: 145 14% 86%;
+  --reading-highlight: 76 68% 69%;
+  --reading-muted: 81 13% 71%;
+  --reading-border: 151 13% 25%;
+  --code-inline-bg: 152 18% 21%;
+  --code-inline-text: 76 60% 78%;
+  --code-inline-border: 151 13% 30%;
+
+  /* 2.5 Reader */
+  --reader-page: 157 23% 11%;
+  --reader-surface: 153 21% 15%;
+  --reader-surface-alt: 152 19% 19%;
+  --reader-body: 145 14% 87%;
+  --reader-heading: 70 30% 97%;
+  --reader-quote: 152 19% 19%;
+  --reader-note: 81 13% 71%;
+  --reader-accent: 76 68% 69%;
+  --reader-link: 76 68% 72%;
+  --reader-rule: 151 13% 30%;
+  --reader-border: 151 13% 25%;
+
+  /* 2.6 Obsidian and ag-* aliases (the var() aliases follow the core values) */
   --obsidian-elevated: 152 19% 19%;
   --obsidian-border: 151 13% 25%;
   --obsidian-specular: 148 13% 25%;
@@ -91,9 +228,14 @@
 .ag-button--secondary { color: var(--ag-ink); border-color: var(--ag-line); }
 .ag-button--secondary:hover { background: var(--ag-panel); border-color: var(--ag-text-quiet); }
 
-.ag-theme :is(a, button, select, input):focus-visible {
+.ag-theme :is(a, button, select, input, textarea):focus-visible {
+  /* The outline is the single focus indicator (design-dna §10). This rule is
+     unlayered, so it also beats the ring utilities on the same element; zeroing
+     the ring shadows removes the double indicator (outline + Tailwind ring). */
   outline: 2px solid hsl(var(--ring));
   outline-offset: 3px;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
 }
 
 /* Workspace header keeps its adaptive controls and existing menu behavior. */

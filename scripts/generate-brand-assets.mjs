@@ -50,7 +50,7 @@ function loadGeometry() {
   return new Function(
     `${js}
      return { BRAND_TILE_PATH, BRAND_A, BRAND_RAMP, BRAND_GLYPH_STOPS,
-              BRAND_BADGE_STOPS_COMPACT, BRAND_INK, BRAND_BLUE, BRAND_ACCENT };`,
+              BRAND_BADGE_STOPS_COMPACT, BRAND_INK, BRAND_BLUE, BRAND_ACCENT, BRAND_ACCENT_DEEP };`,
   )();
 }
 
@@ -76,6 +76,7 @@ const GLYPH_STOPS = BRAND_GEO.BRAND_GLYPH_STOPS.map((s) => [s.offset, s.color]);
 const BLUE = BRAND_GEO.BRAND_BLUE;
 const INK = BRAND_GEO.BRAND_INK;
 const ACCENT = BRAND_GEO.BRAND_ACCENT;
+const ACCENT_DEEP = BRAND_GEO.BRAND_ACCENT_DEEP;
 const WORDMARK_FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
 
 /* ── SVG builders ────────────────────────────────────────────────── */
@@ -111,8 +112,8 @@ function tileDefs({ detail = true, mono = false, compact = false } = {}) {
     }
     <radialGradient id="node" cx="0.34" cy="0.3" r="0.78">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="48%" stop-color="#22D3EE"/>
-      <stop offset="100%" stop-color="#3B82F6"/>
+      <stop offset="48%" stop-color="${ACCENT}"/>
+      <stop offset="100%" stop-color="${ACCENT_DEEP}"/>
     </radialGradient>
   </defs>`;
 }
@@ -204,8 +205,8 @@ function lockupSvg(orientation = "horizontal") {
     ? markMarkup
     : `<svg x="52" y="14" width="96" height="96" viewBox="0 0 64 64">${markMarkup}</svg>`;
   const text = horizontal
-    ? `<text x="80" y="43" font-family="${WORDMARK_FONT}" font-size="32" font-weight="600" letter-spacing="-0.03em"><tspan fill="#0B1220">Algo</tspan><tspan fill="${BLUE}" dx="0.5">Guru</tspan></text>`
-    : `<text x="100" y="156" text-anchor="middle" font-family="${WORDMARK_FONT}" font-size="36" font-weight="600" letter-spacing="-0.03em"><tspan fill="#0B1220">Algo</tspan><tspan fill="${BLUE}" dx="0.5">Guru</tspan></text>`;
+    ? `<text x="80" y="43" font-family="${WORDMARK_FONT}" font-size="32" font-weight="600" letter-spacing="-0.03em"><tspan fill="${INK}">Algo</tspan><tspan fill="${BLUE}" dx="0.5">Guru</tspan></text>`
+    : `<text x="100" y="156" text-anchor="middle" font-family="${WORDMARK_FONT}" font-size="36" font-weight="600" letter-spacing="-0.03em"><tspan fill="${INK}">Algo</tspan><tspan fill="${BLUE}" dx="0.5">Guru</tspan></text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="t">
   <title id="t">AlgoGuru</title>
@@ -338,11 +339,11 @@ function ogImageHtml() {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
     *{margin:0;padding:0;box-sizing:border-box}
-    body{width:1200px;height:630px;background:#060A12;overflow:hidden;position:relative;
+    body{width:1200px;height:630px;background:#0E1B15;overflow:hidden;position:relative;
       font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F8FAFC}
     .glow{position:absolute;border-radius:9999px;filter:blur(90px)}
-    .glow.a{width:620px;height:620px;left:-160px;top:-220px;background:rgba(47,107,232,.40)}
-    .glow.b{width:540px;height:540px;right:-140px;bottom:-220px;background:rgba(56,189,248,.20)}
+    .glow.a{width:620px;height:620px;left:-160px;top:-220px;background:rgba(40,88,65,.45)}
+    .glow.b{width:540px;height:540px;right:-140px;bottom:-220px;background:rgba(214,244,119,.14)}
     .grid{position:absolute;inset:0;
       background-image:linear-gradient(to right,rgba(148,163,184,.10) 1px,transparent 1px),
         linear-gradient(to bottom,rgba(148,163,184,.10) 1px,transparent 1px);
@@ -354,10 +355,10 @@ function ogImageHtml() {
     .brand svg{filter:drop-shadow(0 14px 30px rgba(10,25,70,.55))}
     .wordmark{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:38px;
       letter-spacing:-.02em;line-height:1}
-    .wordmark .g{color:#4C8DFF}
+    .wordmark .g{color:#D6F477}
     h1{margin-top:48px;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;
       font-size:68px;line-height:1.05;letter-spacing:-.035em}
-    h1 .accent{background:linear-gradient(100deg,#7FB2FF,#4C8DFF 45%,#38BDF8);
+    h1 .accent{background:linear-gradient(100deg,#E8F6AF,#D6F477 45%,#9FC46A);
       -webkit-background-clip:text;background-clip:text;color:transparent}
     p.sub{margin-top:20px;font-size:21px;line-height:1.45;color:#A7B4C6;max-width:1000px}
     .chips{margin-top:30px;display:flex;gap:12px}
@@ -365,7 +366,7 @@ function ogImageHtml() {
       background:rgba(148,163,184,.08);font-size:17px;font-weight:500;color:#D7E1EE}
     .foot{position:absolute;left:96px;bottom:52px;display:flex;align-items:center;gap:14px;
       font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7C8CA3}
-    .foot .dot{width:5px;height:5px;border-radius:9999px;background:#2F6BE8}
+    .foot .dot{width:5px;height:5px;border-radius:9999px;background:#D6F477}
   </style></head><body>
     <div class="glow a"></div>
     <div class="glow b"></div>
@@ -416,8 +417,8 @@ writeFileSync(
       start_url: "/",
       scope: "/",
       display: "standalone",
-      background_color: "#070709",
-      theme_color: "#070709",
+      background_color: "#16231E",
+      theme_color: "#F5F5EF",
       icons: [
         { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
         { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

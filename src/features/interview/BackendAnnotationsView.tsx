@@ -54,14 +54,14 @@ function AnnotationRow({ entry }: { entry: AnnotationEntry }) {
         className="cjq-panel-toggle flex w-full items-start gap-3 px-4 py-3 text-left"
         aria-expanded={open}
       >
-        <code className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 font-mono text-[13px] font-semibold text-primary">
+        <code className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 font-mono text-[0.8125rem] font-semibold text-primary">
           {entry.name}
         </code>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm text-foreground">
             {entry.purpose}
           </span>
-          <span className="mt-0.5 block text-[11px] text-muted-foreground">
+          <span className="mt-0.5 block text-[0.6875rem] text-muted-foreground">
             Target: {entry.target}
             {entry.since ? ` · ${entry.since}` : ""}
           </span>
@@ -85,7 +85,7 @@ function AnnotationRow({ entry }: { entry: AnnotationEntry }) {
           >
             <div className="space-y-3 border-t border-border/40 px-4 py-4">
               <div>
-                <p className="flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
+                <p className="flex items-center gap-1.5 text-[0.8125rem] font-medium text-muted-foreground">
                   <Cog className="h-3 w-3" />
                   How it works internally
                 </p>
@@ -101,7 +101,7 @@ function AnnotationRow({ entry }: { entry: AnnotationEntry }) {
               {entry.gotcha && (
                 <Alert className="rounded-lg border-warning/25 bg-warning/5 p-3">
                   <AlertTriangle className="h-3.5 w-3.5 text-warning" />
-                  <AlertTitle className="text-[13px] font-medium text-warning">
+                  <AlertTitle className="text-[0.8125rem] font-medium text-warning">
                     Gotcha
                   </AlertTitle>
                   <AlertDescription className="mt-1 text-sm leading-relaxed text-foreground">
@@ -116,7 +116,7 @@ function AnnotationRow({ entry }: { entry: AnnotationEntry }) {
                     <Link
                       key={item.question.id}
                       href={`${BACKEND_QUESTIONS_PATH}/${item.slug}`}
-                      className="inline-flex items-center gap-1 rounded-md border border-border/50 px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                      className="inline-flex items-center gap-1 rounded-md border border-border/50 px-2 py-0.5 text-[0.6875rem] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                     >
                       Q{item.number}: {item.question.question.slice(0, 54)}
                       {item.question.question.length > 54 ? "…" : ""}
@@ -280,7 +280,7 @@ export default function BackendAnnotationsView({
               className="scroll-mt-24"
             >
               <div className="cjh-section-header mb-2.5">
-                <h2 className="cjh-section-title flex items-center gap-2 text-base font-bold text-foreground">
+                <h2 className="cjh-section-title flex items-center gap-2 text-base font-semibold text-foreground">
                   <span aria-hidden="true">{category.icon}</span>
                   {category.title}
                   <span className="text-xs font-normal text-muted-foreground">

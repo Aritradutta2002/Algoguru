@@ -19,7 +19,7 @@ export function ProductFrame({
   return (
     <div
       className={cn(
-        "lp-frame shadow-[inset_0_1px_0_hsl(var(--obsidian-specular))]",
+        "lp-frame",
         className,
       )}
       {...props}
@@ -32,12 +32,12 @@ export function ProductFrame({
             <span className="lp-dot" />
           </div>
           {title != null && (
-            <div className="ml-2 min-w-0 truncate text-[12px] font-medium tracking-[-0.01em] text-muted-foreground">
+            <div className="ml-2 min-w-0 truncate text-[0.75rem] font-medium tracking-[-0.01em] text-muted-foreground">
               {title}
             </div>
           )}
           {badge != null && (
-            <span className="lp-chip ml-auto hidden shrink-0 bg-obsidian-void/60 font-mono text-[11px] tabular-nums sm:inline-flex">
+            <span className="lp-chip ml-auto hidden shrink-0 bg-obsidian-void/60 font-mono text-[0.6875rem] tabular-nums sm:inline-flex">
               {badge}
             </span>
           )}

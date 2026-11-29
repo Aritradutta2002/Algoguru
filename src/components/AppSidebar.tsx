@@ -67,14 +67,14 @@ const modeMeta = {
 
 const DifficultyPill = ({ difficulty }: { difficulty: string }) => {
   const colors: Record<string, string> = {
-    Easy:   "border-emerald-500/30 bg-emerald-500/10 text-emerald-500",
-    Medium: "border-amber-500/30 bg-amber-500/10 text-amber-500",
-    Hard:   "border-red-500/30 bg-red-500/10 text-red-500",
+    Easy:   "border-success/30 bg-success/10 text-success",
+    Medium: "border-warning/30 bg-warning/10 text-warning",
+    Hard:   "border-destructive/30 bg-destructive/10 text-destructive",
   };
   return (
     <Badge
       variant="outline"
-      className={cn("px-1.5 py-px text-[10px] font-medium", colors[difficulty] ?? colors.Hard)}
+      className={cn("px-1.5 py-px text-[0.625rem] font-medium", colors[difficulty] ?? colors.Hard)}
     >
       {difficulty}
     </Badge>
@@ -180,13 +180,13 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
             <AlgoGuruMark size={30} title={null} className="relative" />
           </span>
           <div className="flex flex-col min-w-0">
-            <span className="text-[14px] font-semibold tracking-tight leading-tight truncate">
+            <span className="text-[0.875rem] font-semibold tracking-tight leading-tight truncate">
               <span className="text-foreground">AlgoGuru</span>
             </span>
             <Badge
               variant="outline"
               className={cn(
-                "mt-1 w-fit gap-1 px-1.5 py-0.5 text-[10px] font-medium",
+                "mt-1 w-fit gap-1 px-1.5 py-0.5 text-[0.625rem] font-medium",
                 meta.badge
               )}
             >
@@ -195,7 +195,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
             </Badge>
           </div>
         </Link>
-        <AppTooltip content={<span>Collapse sidebar <kbd className="ml-2 rounded border border-obsidian-border px-1 py-0.5 text-[10px]">Alt + B</kbd></span>} side="right">
+        <AppTooltip content={<span>Collapse sidebar <kbd className="ml-2 rounded border border-obsidian-border px-1 py-0.5 text-[0.625rem]">Alt + B</kbd></span>} side="right">
           <Button variant="bare" size="bare"
             type="button"
             onClick={onCollapse}
@@ -227,7 +227,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                 onBlur={() => setSearchFocused(false)}
                 placeholder="Search topics, problems…"
                 aria-label="Search topics and problems"
-                className="flex-1 h-auto w-auto border-0 bg-transparent p-0 text-[12.5px] text-foreground shadow-none outline-none placeholder:text-muted-foreground/60 focus-visible:bg-transparent focus-visible:ring-0 min-w-0 md:text-[12.5px]"
+                className="flex-1 h-auto w-auto border-0 bg-transparent p-0 text-[0.7812rem] text-foreground shadow-none outline-none placeholder:text-muted-foreground/60 focus-visible:bg-transparent focus-visible:ring-0 min-w-0 md:text-[0.7812rem]"
               />
               <AnimatePresence>
                 {searchQuery ? (
@@ -240,7 +240,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                     <X size={12} />
                   </Button>
                 ) : (
-                  <kbd className="hidden sm:flex flex-shrink-0 items-center text-[10px] font-mono text-muted-foreground border border-obsidian-border rounded px-1.5 py-0.5 select-none">
+                  <kbd className="hidden sm:flex flex-shrink-0 items-center text-[0.625rem] font-mono text-muted-foreground border border-obsidian-border rounded px-1.5 py-0.5 select-none">
                     ⌘K
                   </kbd>
                 )}
@@ -256,7 +256,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                     {searchResults.length === 0 ? (
                       <div className="flex flex-col items-center gap-2 py-5 text-center">
                         <Search size={16} className="text-muted-foreground/40" />
-                        <p className="text-[12px] text-muted-foreground">No results for "{searchQuery}"</p>
+                        <p className="text-[0.75rem] text-muted-foreground">No results for "{searchQuery}"</p>
                       </div>
                     ) : (
                       searchResults.slice(0, 18).map((item) => (
@@ -267,17 +267,17 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                           className="touch-manipulation w-full flex items-center gap-2.5 px-3 py-2 min-h-[38px] text-left transition-colors hover:bg-foreground/[0.05] border-b border-obsidian-border last:border-0 group"
                         >
                           <div
-                            className="w-6 h-6 rounded-md flex items-center justify-center text-[12px] flex-shrink-0 border border-obsidian-border bg-obsidian-pane text-foreground"
+                            className="w-6 h-6 rounded-md flex items-center justify-center text-[0.75rem] flex-shrink-0 border border-obsidian-border bg-obsidian-pane text-foreground"
                           >
                             {item.icon}
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex min-w-0 items-center gap-1.5">
-                              <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-foreground group-hover:text-primary transition-colors" title={item.title}>{item.title}</span>
+                              <span className="min-w-0 flex-1 truncate text-[0.75rem] font-medium text-foreground group-hover:text-primary transition-colors" title={item.title}>{item.title}</span>
                               {item.difficulty && <DifficultyPill difficulty={item.difficulty} />}
                             </div>
                             {item.parent && (
-                              <div className="text-[11px] text-muted-foreground mt-0.5 truncate" title={item.parent}>{item.parent}</div>
+                              <div className="text-[0.6875rem] text-muted-foreground mt-0.5 truncate" title={item.parent}>{item.parent}</div>
                             )}
                           </div>
                           <ChevronRight size={11} className="text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors" />
@@ -301,7 +301,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                 type="button"
                 onClick={() => router.push(path)}
                 className={cn(
-                  "touch-manipulation flex items-center gap-2.5 w-full min-w-0 px-2.5 py-2 rounded-lg text-[13px] font-medium transition-colors duration-150 group",
+                  "touch-manipulation flex items-center gap-2.5 w-full min-w-0 px-2.5 py-2 rounded-lg text-[0.8125rem] font-medium transition-colors duration-150 group",
                   isActive
                     ? "bg-foreground/[0.06] text-foreground"
                     : "text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground"
@@ -322,7 +322,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
         {/* ── Section divider ─────────────────────────────── */}
         <div className="mx-3 mt-3 mb-1.5 flex items-center gap-2">
           <div className="flex-1 h-px bg-obsidian-border" />
-          <span className="text-[11px] font-medium text-muted-foreground select-none">
+          <span className="text-[0.6875rem] font-medium text-muted-foreground select-none">
             {currentMode.id === "ds" ? "Topics" : currentMode.id === "lang" ? "Modules" : "Practice"}
           </span>
           <div className="flex-1 h-px bg-obsidian-border" />
@@ -342,7 +342,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                       type="button"
                       onClick={() => { toggleTopic(topic.id); router.push(`/${topic.id}`); }}
                       className={cn(
-                        "touch-manipulation flex items-center justify-between w-full min-w-0 gap-2 overflow-hidden px-2.5 py-2 rounded-lg text-[13px] font-medium transition-colors duration-150 group",
+                        "touch-manipulation flex items-center justify-between w-full min-w-0 gap-2 overflow-hidden px-2.5 py-2 rounded-lg text-[0.8125rem] font-medium transition-colors duration-150 group",
                         isActive
                           ? "bg-foreground/[0.06] text-foreground"
                           : "text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground"
@@ -350,7 +350,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                     >
                       <div className="flex flex-1 items-center gap-2.5 min-w-0">
                         <div
-                          className="flex items-center justify-center w-7 h-7 rounded-md text-[13px] flex-shrink-0 border border-obsidian-border bg-obsidian-elevated text-foreground/80 transition-colors"
+                          className="flex items-center justify-center w-7 h-7 rounded-md text-[0.8125rem] flex-shrink-0 border border-obsidian-border bg-obsidian-elevated text-foreground/80 transition-colors"
                         >
                           {topic.icon}
                         </div>
@@ -359,7 +359,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5 flex-shrink-0">
-                        <span className="text-[11px] text-muted-foreground tabular-nums">{topic.subtopics.length}</span>
+                        <span className="text-[0.6875rem] text-muted-foreground tabular-nums">{topic.subtopics.length}</span>
                         <ChevronDown
                           size={13}
                           className={cn("transition-transform duration-150 text-muted-foreground", isOpen && "rotate-180")}
@@ -391,7 +391,7 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                                       type="button"
                                       onClick={() => router.push(`/${topic.id}#${sub.id}`)}
                                       className={cn(
-                                        "touch-manipulation flex items-center gap-2.5 w-full px-2.5 py-1.5 min-h-[32px] rounded-md text-[12px] font-medium transition-colors text-left group",
+                                        "touch-manipulation flex items-center gap-2.5 w-full px-2.5 py-1.5 min-h-[32px] rounded-md text-[0.75rem] font-medium transition-colors text-left group",
                                         active
                                           ? "text-foreground bg-foreground/[0.06]"
                                           : "text-muted-foreground hover:text-foreground hover:bg-foreground/[0.04]"
@@ -434,16 +434,16 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
                 </AvatarFallback>
               </Avatar>
               <span
-                className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 border border-obsidian-elevated"
+                className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-success border border-obsidian-elevated"
               />
             </div>
 
             <div className="flex-1 min-w-0">
               <AppTooltip content={userName} side="top" align="start">
-                <div className="text-[13px] font-medium truncate text-foreground leading-tight">{userName}</div>
+                <div className="text-[0.8125rem] font-medium truncate text-foreground leading-tight">{userName}</div>
               </AppTooltip>
               <AppTooltip content={user?.email ?? ""} side="top" align="start">
-                <div className="text-[11px] text-muted-foreground truncate mt-0.5 leading-tight">
+                <div className="text-[0.6875rem] text-muted-foreground truncate mt-0.5 leading-tight">
                   {user?.email?.split("@")[0]}
                 </div>
               </AppTooltip>

@@ -50,7 +50,7 @@ export function CodingIntegrityLock({
           returnFocusRef.current?.focus();
           returnFocusRef.current = null;
         }}
-        className="grid max-w-lg grid-cols-1 gap-0 rounded-[0.875rem] border-obsidian-border bg-obsidian-pane p-0 shadow-xl"
+        className="grid max-w-lg grid-cols-1 gap-0 rounded-[0.875rem] border-obsidian-border bg-obsidian-pane p-0 shadow-overlay"
       >
         <div className="p-6 pb-4 sm:p-7 sm:pb-4">
           <div className="flex items-center gap-3">

@@ -262,7 +262,7 @@ export default function InterviewCoreJavaQuestionDetailView({
 
             <div className="flex-1" />
 
-            <span className="hidden md:inline font-mono text-[11px] tabular-nums text-[hsl(var(--reader-note))]">
+            <span className="hidden md:inline font-mono text-[0.6875rem] tabular-nums text-[hsl(var(--reader-note))]">
               {progressPct}%
             </span>
             <CoreJavaBookmarkButton
@@ -483,7 +483,7 @@ export default function InterviewCoreJavaQuestionDetailView({
                           Q{String(related.index + 1).padStart(2, "0")}
                         </span>
                         <span className="cjq-related-q">{related.question.question}</span>
-                        <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[hsl(var(--reader-link))]">
+                        <span className="mt-1.5 inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-[hsl(var(--reader-link))]">
                           Read <ArrowRight size={12} />
                         </span>
                       </Link>
@@ -594,7 +594,7 @@ export default function InterviewCoreJavaQuestionDetailView({
         >
           <div className="flex shrink-0 items-center justify-between px-5 py-4 border-b border-[hsl(var(--reader-border))]">
             <div>
-              <SheetTitle className="flex items-center gap-2 text-sm font-bold text-[hsl(var(--reader-heading))]">
+              <SheetTitle className="flex items-center gap-2 text-sm font-semibold text-[hsl(var(--reader-heading))]">
                 <BookOpen
                   size={15}
                   className="text-[hsl(var(--reader-accent))]"

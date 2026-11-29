@@ -725,7 +725,7 @@ export function NotesDashboardView() {
               My notes
             </h1>
 
-            <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-2xl text-[0.9375rem] leading-7 text-muted-foreground">
               Manage your personal study material. {notesCount} note{notesCount !== 1 ? "s" : ""} saved
               across your journey. Persists across all your devices.
             </p>
@@ -885,17 +885,17 @@ export function NotesDashboardView() {
                             />
                             <Badge
                               variant="outline"
-                              className="text-[11px] font-medium px-2 py-0.5 border-obsidian-border bg-foreground/[0.04] text-foreground"
+                              className="text-[0.6875rem] font-medium px-2 py-0.5 border-obsidian-border bg-foreground/[0.04] text-foreground"
                             >
                               {noteMeta.topicTag}
                             </Badge>
                             <Badge
                               variant="outline"
-                              className="text-[11px] font-medium px-2 py-0.5 border-obsidian-border bg-foreground/[0.02] text-muted-foreground"
+                              className="text-[0.6875rem] font-medium px-2 py-0.5 border-obsidian-border bg-foreground/[0.02] text-muted-foreground"
                             >
                               {noteMeta.sourceLabel}
                             </Badge>
-                            <span className="text-[11px] font-medium text-muted-foreground/60">
+                            <span className="text-[0.6875rem] font-medium text-muted-foreground/60">
                               {new Date(entry.updatedAt).toLocaleDateString()}
                             </span>
                           </div>
@@ -992,7 +992,7 @@ export function NotesDashboardView() {
 
         {notesCount > 0 && (
           <div className="flex items-center justify-center gap-2 pt-10 border-t border-obsidian-border">
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <div className="w-1.5 h-1.5 rounded-full bg-success" />
             <p className="text-xs text-muted-foreground/60">Cloud Synced • Persists across devices</p>
           </div>
         )}
@@ -1011,7 +1011,7 @@ export function NotesDashboardView() {
               {activeMeta && (
                 <Badge
                   variant="outline"
-                  className="text-[11px] font-medium px-2 py-0.5 border-obsidian-border bg-foreground/[0.04] text-foreground"
+                  className="text-[0.6875rem] font-medium px-2 py-0.5 border-obsidian-border bg-foreground/[0.04] text-foreground"
                 >
                   {activeMeta.topicTag}
                 </Badge>
@@ -1019,12 +1019,12 @@ export function NotesDashboardView() {
               {activeMeta && (
                 <Badge
                   variant="outline"
-                  className="text-[11px] font-medium px-2 py-0.5 border-obsidian-border bg-foreground/[0.02] text-muted-foreground"
+                  className="text-[0.6875rem] font-medium px-2 py-0.5 border-obsidian-border bg-foreground/[0.02] text-muted-foreground"
                 >
                   {activeMeta.sourceLabel}
                 </Badge>
               )}
-              <span className="text-[11px] font-medium text-muted-foreground/60">
+              <span className="text-[0.6875rem] font-medium text-muted-foreground/60">
                 {isEditingNote ? "Editing Note" : "Viewing Note"}
               </span>
             </div>

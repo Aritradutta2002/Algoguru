@@ -74,7 +74,7 @@ body{--agl-cycle:2.4s;--agl-hairline:1px}
     <span class="agl__plate"><span class="agl__tile">${markSvg("tile", 66)}</span><span class="agl__sweep"></span></span>
     <svg class="agl__glyph" width="66" height="66" viewBox="0 0 64 64" fill="none">
       <defs>
-        <radialGradient id="b"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="34%" stop-color="#22D3EE" stop-opacity="0.9"/><stop offset="72%" stop-color="#3B82F6" stop-opacity="0.32"/><stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/></radialGradient>
+        <radialGradient id="b"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="34%" stop-color="#D6F477" stop-opacity="0.9"/><stop offset="72%" stop-color="#244538" stop-opacity="0.32"/><stop offset="100%" stop-color="#244538" stop-opacity="0"/></radialGradient>
         <linearGradient id="w" x1="0" y1="0" x2="22" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
         <clipPath id="cl"><path d="${A.leftStem}${A.rightStem}${A.crossbar}" clip-rule="evenodd"/></clipPath>
       </defs>
@@ -82,7 +82,7 @@ body{--agl-cycle:2.4s;--agl-hairline:1px}
       <g class="agl__drawgroup"><path class="agl__draw agl__draw--stem" d="${A.traces.rightStem}"/><path class="agl__draw agl__draw--bar" d="${A.traces.bar}"/></g>
       <g clip-path="url(#cl)"><path class="agl__fill" d="${A.leftStem}${A.rightStem}${A.crossbar}" fill="#FFFFFF" fill-rule="evenodd"/>
       <rect class="agl__band" x="0" y="0" width="22" height="64" fill="url(#w)"/></g>
-      <g class="agl__spark"><circle cx="${A.node.cx}" cy="${A.node.cy}" r="${A.node.r}" fill="#22D3EE"/><circle cx="${A.node.cx}" cy="${A.node.cy}" r="${A.node.r * 0.45}" fill="#FFFFFF"/></g>
+      <g class="agl__spark"><circle cx="${A.node.cx}" cy="${A.node.cy}" r="${A.node.r}" fill="#D6F477"/><circle cx="${A.node.cx}" cy="${A.node.cy}" r="${A.node.r * 0.45}" fill="#FFFFFF"/></g>
     </svg>
   </span>
   <span class="agl__label">Preparing your workspace</span>

@@ -77,12 +77,12 @@ export function BuyMeACoffeeView() {
               <h1 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-4xl md:text-5xl text-foreground">
                 Buy me a coffee
               </h1>
-              <p className="mt-4 text-[15px] leading-7 text-muted-foreground max-w-2xl">
+              <p className="mt-4 text-[0.9375rem] leading-7 text-muted-foreground max-w-2xl">
                 AlgoGuru is free and indie-built. Your coffee keeps servers on, ships features faster, and funds high-quality interview content for everyone.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Badge variant="outline" className="gap-1.5 rounded-md border-obsidian-border bg-obsidian-pane px-2.5 py-1 text-xs font-medium text-foreground">
-                  <Shield size={12} className="text-emerald-400" /> 100% for maintenance
+                  <Shield size={12} className="text-success" /> 100% for maintenance
                 </Badge>
                 <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                   <Gift size={12} /> Free for learners
@@ -103,7 +103,7 @@ export function BuyMeACoffeeView() {
                     </div>
                   </div>
                   {hasAnyMethod && (
-                    <Badge variant="outline" className="ml-auto px-2 py-0.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-medium">
+                    <Badge variant="outline" className="ml-auto px-2 py-0.5 border-success/30 bg-success/10 text-success text-xs font-medium">
                       Live
                     </Badge>
                   )}
@@ -123,7 +123,7 @@ export function BuyMeACoffeeView() {
                         className="relative h-9 rounded-lg text-xs font-medium"
                       >
                         {t.popular && (
-                          <span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] font-medium px-1.5 py-0.5 rounded bg-foreground text-background">
+                          <span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[0.5625rem] font-medium px-1.5 py-0.5 rounded bg-foreground text-background">
                             Popular
                           </span>
                         )}
@@ -165,7 +165,7 @@ export function BuyMeACoffeeView() {
                   </p>
                 )}
                 {hasAnyMethod && (
-                  <p className="mt-2 text-center text-[11px] text-muted-foreground/70">
+                  <p className="mt-2 text-center text-[0.6875rem] text-muted-foreground/70">
                     Secure · One-time support
                   </p>
                 )}
@@ -181,7 +181,7 @@ export function BuyMeACoffeeView() {
             <Card id="upi-support" className="rounded-[0.875rem] bg-obsidian-pane border-obsidian-border overflow-hidden shadow-none">
               <CardContent className="p-6 md:p-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-obsidian-elevated border border-obsidian-border text-emerald-400 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-lg bg-obsidian-elevated border border-obsidian-border text-success flex items-center justify-center">
                     <QrCode size={16} />
                   </div>
                   <div>
@@ -210,7 +210,7 @@ export function BuyMeACoffeeView() {
                   <div className="flex-1 min-w-0 space-y-4 w-full">
                     <div className="rounded-lg bg-obsidian-elevated border border-obsidian-border p-3 flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="text-[10px] font-medium text-muted-foreground">UPI ID</div>
+                        <div className="text-[0.625rem] font-medium text-muted-foreground">UPI ID</div>
                         <div className="text-xs font-medium text-foreground truncate">{upiId}</div>
                       </div>
                       <Button
@@ -220,7 +220,7 @@ export function BuyMeACoffeeView() {
                         onClick={() => copy(upiId, "upi")}
                         className={`shrink-0 h-7 gap-1.5 px-3 rounded-md text-xs ${
                           copied === "upi"
-                            ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/15"
+                            ? "bg-success/10 border-success/30 text-success hover:bg-success/15"
                             : ""
                         }`}
                       >
@@ -238,7 +238,7 @@ export function BuyMeACoffeeView() {
                           key={s.k}
                           className="rounded-lg bg-obsidian-elevated border border-obsidian-border p-2"
                         >
-                          <div className="text-[10px] font-medium text-muted-foreground">{s.k}</div>
+                          <div className="text-[0.625rem] font-medium text-muted-foreground">{s.k}</div>
                           <div className="text-xs font-semibold text-foreground mt-0.5">{s.v}</div>
                         </div>
                       ))}
@@ -249,7 +249,7 @@ export function BuyMeACoffeeView() {
                   </div>
                 </div>
               </CardContent>
-              <div className="px-6 md:px-8 py-3 bg-obsidian-elevated/40 border-t border-obsidian-border flex items-center justify-center gap-2 text-[11px] text-muted-foreground">
+              <div className="px-6 md:px-8 py-3 bg-obsidian-elevated/40 border-t border-obsidian-border flex items-center justify-center gap-2 text-[0.6875rem] text-muted-foreground">
                 <Sparkles size={12} className="text-muted-foreground" /> Thank you for keeping AlgoGuru free
               </div>
             </Card>
@@ -275,7 +275,7 @@ export function BuyMeACoffeeView() {
                         </div>
                         <div className="flex-1">
                           <div className="text-xs font-medium text-foreground">Buy Me a Coffee</div>
-                          <div className="text-[11px] text-muted-foreground">Card · Apple Pay · Global</div>
+                          <div className="text-[0.6875rem] text-muted-foreground">Card · Apple Pay · Global</div>
                         </div>
                         <ExternalLink size={13} className="text-muted-foreground group-hover:text-foreground" />
                       </a>
@@ -292,7 +292,7 @@ export function BuyMeACoffeeView() {
                         </div>
                         <div className="flex-1">
                           <div className="text-xs font-medium text-foreground">Razorpay</div>
-                          <div className="text-[11px] text-muted-foreground">UPI · Cards · Netbanking</div>
+                          <div className="text-[0.6875rem] text-muted-foreground">UPI · Cards · Netbanking</div>
                         </div>
                         <ExternalLink size={13} className="text-muted-foreground group-hover:text-foreground" />
                       </a>
@@ -309,14 +309,14 @@ export function BuyMeACoffeeView() {
                         </div>
                         <div className="flex-1">
                           <div className="text-xs font-medium text-foreground">PayPal</div>
-                          <div className="text-[11px] text-muted-foreground">Any currency · Global</div>
+                          <div className="text-[0.6875rem] text-muted-foreground">Any currency · Global</div>
                         </div>
                         <ExternalLink size={13} className="text-muted-foreground group-hover:text-foreground" />
                       </a>
                     )}
                     {cryptoAddress && (
                       <div className="p-3 rounded-lg border border-obsidian-border bg-obsidian-elevated">
-                        <div className="text-[10px] font-medium text-muted-foreground">Crypto</div>
+                        <div className="text-[0.625rem] font-medium text-muted-foreground">Crypto</div>
                         <div className="mt-1 text-xs font-mono break-all text-foreground">
                           {cryptoAddress}
                         </div>
@@ -327,7 +327,7 @@ export function BuyMeACoffeeView() {
                           onClick={() => copy(cryptoAddress, "crypto")}
                           className={`mt-2 h-7 gap-1.5 px-3 rounded-md text-xs ${
                             copied === "crypto"
-                              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/15"
+                              ? "bg-success/10 border-success/30 text-success hover:bg-success/15"
                               : ""
                           }`}
                         >

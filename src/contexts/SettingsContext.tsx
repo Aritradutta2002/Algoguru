@@ -93,7 +93,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       'meta[name="theme-color"]',
     );
     if (themeColor) {
-      themeColor.content = theme === "dark" ? "#070709" : "#FAFAF8";
+      themeColor.content = theme === "dark" ? "#16231E" : "#F5F5EF";
     }
   }, [theme, hydrated]);
 

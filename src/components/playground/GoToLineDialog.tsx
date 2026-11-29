@@ -36,7 +36,7 @@ export function GoToLineDialog({
       <DialogContent className="lc-surface max-w-sm rounded-xl" style={{ color: "var(--lc-text)" }}>
         <DialogHeader>
           <DialogTitle className="text-sm">Go to line</DialogTitle>
-          <DialogDescription className="text-[12px]" style={{ color: "var(--lc-muted)" }}>
+          <DialogDescription className="text-[0.75rem]" style={{ color: "var(--lc-muted)" }}>
             Enter a line between 1 and {Math.max(1, maxLine)}.
           </DialogDescription>
         </DialogHeader>

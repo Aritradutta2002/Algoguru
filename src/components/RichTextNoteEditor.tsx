@@ -168,7 +168,7 @@ export default function RichTextNoteEditor({
           </Button>
         </AppTooltip>
         <div className="flex-1" />
-        <span className="text-[9px] font-mono" style={{ color: "hsl(var(--muted-foreground))" }}>
+        <span className="text-[0.5625rem] font-mono" style={{ color: "hsl(var(--muted-foreground))" }}>
           **bold** *italic* __underline__ `code`
         </span>
       </div>

@@ -72,7 +72,7 @@ function renderTheoryContent(text: string) {
         while ((m = regex.exec(line)) !== null) {
           if (m.index > last) parts.push(line.slice(last, m.index));
           parts.push(
-            <strong key={k++} className="font-bold text-foreground">
+            <strong key={k++} className="font-semibold text-foreground">
               {m[2]}
             </strong>,
           );
@@ -86,13 +86,13 @@ function renderTheoryContent(text: string) {
           line.indexOf("**", 2) === line.length - 2
         ) {
           return (
-            <p key={i} className="text-[17px] font-bold text-primary mt-5 mb-2">
+            <p key={i} className="text-[1.0625rem] font-semibold text-primary mt-5 mb-2">
               {line.replace(/\*\*/g, "")}
             </p>
           );
         }
         return (
-          <p key={i} className="text-[16px] leading-[1.9] text-foreground/90">
+          <p key={i} className="text-[1rem] leading-[1.9] text-foreground/90">
             {content}
           </p>
         );
@@ -132,7 +132,7 @@ const _QuestionCard = ({
             title={isDone ? "Mark undone" : "Mark as done"}
             className={`mt-1 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
               isDone
-                ? "bg-success border-success text-white shadow-sm"
+                ? "bg-success border-success text-success-foreground"
                 : "border-border/50 hover:border-success/60 bg-card hover:bg-success/10"
             }`}
           >
@@ -140,27 +140,27 @@ const _QuestionCard = ({
           </Button>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="text-[11px] font-mono font-medium text-muted-foreground bg-muted/30 px-2 py-0.5 rounded-md">
+              <span className="text-[0.6875rem] font-mono font-medium text-muted-foreground bg-muted/30 px-2 py-0.5 rounded-md">
                 Q{String(idx + 1).padStart(2, "0")}
               </span>
               {isDone && (
-                <Badge className="text-[10px] font-bold text-success bg-success/10 rounded-full border-transparent">
+                <Badge className="text-[0.625rem] font-semibold text-success bg-success/10 rounded-full border-transparent">
                   Done
                 </Badge>
               )}
               {hasNote && (
-                <Badge className="text-[10px] font-bold text-warning bg-warning/10 rounded-full border-transparent">
+                <Badge className="text-[0.625rem] font-semibold text-warning bg-warning/10 rounded-full border-transparent">
                   Note Added
                 </Badge>
               )}
               {question.diagram && (
-                <Badge className="text-[10px] font-bold text-info bg-info/10 rounded-full border-transparent">
+                <Badge className="text-[0.625rem] font-semibold text-info bg-info/10 rounded-full border-transparent">
                   Visual
                 </Badge>
               )}
             </div>
             <h3
-              className={`text-[20px] font-[700] leading-[1.55] mb-3 ${
+              className={`text-[1.25rem] font-[700] leading-[1.55] mb-3 ${
                 isDone ? "opacity-40 line-through text-foreground" : "text-foreground"
               }`}
             >
@@ -168,7 +168,7 @@ const _QuestionCard = ({
             </h3>
             {question.explanation && (
               <p
-                className={`text-[16px] leading-[1.8] mb-5 ${
+                className={`text-[1rem] leading-[1.8] mb-5 ${
                   isDone ? "opacity-40" : "text-muted-foreground"
                 }`}
               >
@@ -181,9 +181,9 @@ const _QuestionCard = ({
                 variant={activeView === "theory" ? "accent" : "ghost"}
                 onClick={() => onToggleView(question.id, "theory")}
                 aria-expanded={activeView === "theory"}
-                className={`h-auto px-5 py-2 rounded-full text-[13.5px] font-semibold ${
+                className={`h-auto px-5 py-2 rounded-full text-[0.8438rem] font-semibold ${
                   activeView === "theory"
-                    ? "shadow-md shadow-primary/20"
+                    ? ""
                     : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
@@ -195,9 +195,9 @@ const _QuestionCard = ({
                   variant="ghost"
                   onClick={() => onToggleView(question.id, "visual")}
                   aria-expanded={activeView === "visual"}
-                  className={`h-auto px-5 py-2 rounded-full text-[13.5px] font-semibold ${
+                  className={`h-auto px-5 py-2 rounded-full text-[0.8438rem] font-semibold ${
                     activeView === "visual"
-                      ? "bg-info text-white shadow-md shadow-info/20 hover:bg-info/90 hover:text-white"
+                      ? "bg-info text-info-foreground hover:bg-info/90"
                       : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
@@ -210,9 +210,9 @@ const _QuestionCard = ({
                   variant="ghost"
                   onClick={() => onToggleView(question.id, "code")}
                   aria-expanded={activeView === "code"}
-                  className={`h-auto px-5 py-2 rounded-full text-[13.5px] font-semibold ${
+                  className={`h-auto px-5 py-2 rounded-full text-[0.8438rem] font-semibold ${
                     activeView === "code"
-                      ? "bg-accent text-accent-foreground shadow-md shadow-accent/20"
+                      ? "bg-accent text-accent-foreground"
                       : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
@@ -224,7 +224,7 @@ const _QuestionCard = ({
                 variant="ghost"
                 onClick={() => onOpenNote(question.id)}
                 aria-label={hasNote ? "Edit note" : "Add note"}
-                className={`h-auto px-5 py-2 rounded-full text-[13.5px] font-semibold ${
+                className={`h-auto px-5 py-2 rounded-full text-[0.8438rem] font-semibold ${
                   hasNote
                     ? "bg-warning/15 text-warning hover:bg-warning/25 hover:text-warning"
                     : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -258,7 +258,7 @@ const _QuestionCard = ({
                 </div>
               )}
               {activeView === "code" && question.code && (
-                <div className="rounded-xl overflow-hidden shadow-lg border border-border/30">
+                <div className="rounded-xl overflow-hidden border border-border/30">
                   <CodeBlock
                     language={question.codeLanguage || "java"}
                     code={question.code}
@@ -579,7 +579,7 @@ export default function InterviewSystemDesignView({
               <div className="p-1.5 rounded-lg bg-primary/10 border border-primary/20 shrink-0 hidden sm:block">
                 <Layers size={16} className="text-primary" />
               </div>
-              <h1 className="text-lg md:text-xl font-bold tracking-tight truncate">
+              <h1 className="text-lg md:text-xl font-semibold tracking-tight truncate">
                 System <span className="text-primary">Design</span>
               </h1>
             </div>
@@ -624,7 +624,7 @@ export default function InterviewSystemDesignView({
               <StickyNote size={14} />
               <span className="hidden sm:inline">Notes</span>
               {Object.keys(notesMap).length > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-warning/20 text-warning text-[11px] font-bold">
+                <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-warning/20 text-warning text-[0.6875rem] font-semibold">
                   {Object.keys(notesMap).length}
                 </span>
               )}
@@ -702,10 +702,10 @@ export default function InterviewSystemDesignView({
                         >
                           <div className="flex items-center gap-3 mb-2">
                             <span className="text-lg shrink-0">{topic.icon}</span>
-                            <span className="text-[13px] font-semibold truncate flex-1">
+                            <span className="text-[0.8125rem] font-semibold truncate flex-1">
                               {topic.title}
                             </span>
-                            <span className="text-[11px] font-mono text-muted-foreground/60 shrink-0">
+                            <span className="text-[0.6875rem] font-mono text-muted-foreground/60 shrink-0">
                               {topicDone}/{topic.questions.length}
                             </span>
                           </div>
@@ -758,7 +758,7 @@ export default function InterviewSystemDesignView({
             variant={showOnlyUndone ? "accent" : "outline"}
             size="sm"
             onClick={() => setShowOnlyUndone((v) => !v)}
-            className="rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0"
+            className="rounded-full text-[0.8125rem] font-semibold whitespace-nowrap shrink-0"
           >
             {showOnlyUndone ? "Show All" : "Undone Only"}
           </Button>
@@ -771,7 +771,7 @@ export default function InterviewSystemDesignView({
             <div className="p-5 pb-3">
               <h2 className="text-xs font-semibold text-muted-foreground mb-4 flex items-center justify-between">
                 <span>Topics</span>
-                <span className="text-[10px] bg-muted/50 px-2 py-0.5 rounded-full text-foreground/80 lowercase tracking-normal">
+                <span className="text-[0.625rem] bg-muted/50 px-2 py-0.5 rounded-full text-foreground/80 lowercase tracking-normal">
                   {doneCount}/{totalQuestions} done
                 </span>
               </h2>
@@ -812,10 +812,10 @@ export default function InterviewSystemDesignView({
                     >
                       <div className="flex items-center gap-3 mb-2.5">
                         <span className="text-lg shrink-0">{topic.icon}</span>
-                        <span className="text-[13px] font-semibold truncate flex-1 leading-tight">
+                        <span className="text-[0.8125rem] font-semibold truncate flex-1 leading-tight">
                           {topic.title}
                         </span>
-                        <span className="text-[11px] font-mono text-muted-foreground/60 shrink-0">
+                        <span className="text-[0.6875rem] font-mono text-muted-foreground/60 shrink-0">
                           {topicDone}/{topic.questions.length}
                         </span>
                       </div>
@@ -843,17 +843,17 @@ export default function InterviewSystemDesignView({
               {!user && !authLoading && (
                 <Alert className="p-5 rounded-2xl border-warning/30 bg-warning/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <AlertTitle className="text-sm font-bold text-warning mb-1">
+                    <AlertTitle className="text-sm font-semibold text-warning mb-1">
                       Your progress isn&apos;t being saved
                     </AlertTitle>
-                    <AlertDescription className="text-[13px] text-muted-foreground leading-relaxed">
+                    <AlertDescription className="text-[0.8125rem] text-muted-foreground leading-relaxed">
                       Sign in to permanently save your progress and notes across devices.
                     </AlertDescription>
                   </div>
                   <Button
                     type="button"
                     onClick={() => router.push("/auth")}
-                    className="px-6 py-2.5 rounded-full bg-warning text-warning-foreground font-bold text-sm shrink-0 hover:bg-warning/90 h-auto"
+                    className="px-6 py-2.5 rounded-full bg-warning text-warning-foreground font-semibold text-sm shrink-0 hover:bg-warning/90 h-auto"
                   >
                     Sign In
                   </Button>
@@ -865,10 +865,10 @@ export default function InterviewSystemDesignView({
                   <div className="w-16 h-16 rounded-full bg-muted/30 flex items-center justify-center mb-6">
                     <Search size={28} className="text-muted-foreground/50" />
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-2">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">
                     No questions found
                   </h3>
-                  <p className="text-[15px] text-muted-foreground">
+                  <p className="text-[0.9375rem] text-muted-foreground">
                     Try adjusting your search or removing filters.
                   </p>
                   {(searchQuery || showOnlyUndone) && (
@@ -902,10 +902,10 @@ export default function InterviewSystemDesignView({
                         {topic.icon}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h2 className="text-[22px] font-semibold tracking-tight">
+                        <h2 className="text-[1.375rem] font-semibold tracking-tight">
                           {topic.title}
                         </h2>
-                        <p className="text-[14px] text-muted-foreground font-medium">
+                        <p className="text-[0.875rem] text-muted-foreground font-medium">
                           {topicDone}/{topic.questions.length} completed
                         </p>
                       </div>

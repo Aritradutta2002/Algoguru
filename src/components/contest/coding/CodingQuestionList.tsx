@@ -50,7 +50,7 @@ export function CodingQuestionList({
             size="icon"
             onClick={onClose}
             aria-label="Close question list"
-            className="h-11 w-11 rounded-full bg-surface-raised text-foreground shadow-lg ring-1 ring-surface-line hover:bg-surface-raised/80"
+            className="h-11 w-11 rounded-full bg-surface-raised text-foreground shadow-overlay ring-1 ring-surface-line hover:bg-surface-raised/80"
           >
             <svg
               aria-hidden="true"
@@ -94,7 +94,7 @@ export function CodingQuestionList({
                       <div className="flex items-center gap-5">
                         <span
                           title={`${points} points`}
-                          className="font-mono text-base font-semibold tabular-nums text-amber-500"
+                          className="font-mono text-base font-semibold tabular-nums text-warning"
                         >
                           {points}
                           <span className="sr-only"> points</span>
