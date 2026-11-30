@@ -92,6 +92,16 @@
   --ag-green: hsl(var(--primary));
   --ag-pine: #152d25;
   --ag-editor: #10211b;
+  /* Always-dark surfaces (code blocks, footer, landing preview, auth art).
+     Day mode keeps the pine palette; `.dark .ag-theme` below swaps these for
+     the charcoal night palette. */
+  --ag-line-strong: #3b5348;
+  --ag-chip: #1c342a;
+  --ag-code-muted: #bbccc0;
+  --ag-footer-line: #4c6b5b;
+  --ag-footer-border: #395447;
+  --ag-footer-text: #c4d2c6;
+  --ag-dot: #587462;
   --ag-lime: #d6f477;
   --ag-mark-fill: #244538;
   --ag-mark-cutout: #e8f6af;
@@ -110,27 +120,30 @@
 /* `.dark.ag-theme` is insurance for the day the class moves from <html> to <body>. */
 .dark .ag-theme,
 .dark.ag-theme {
-  --background: 157 23% 11%;
-  --foreground: 60 31% 94%;
-  --muted: 153 16% 17%;
-  --muted-foreground: 81 13% 71%;
-  --card: 153 21% 15%;
+  /* Charcoal night palette. Surfaces are neutral greys (no hue, no saturation);
+     the lime brand accent and the semantic success/warning/info/destructive
+     colours are the only chroma in the system. */
+  --background: 0 0% 8%;
+  --foreground: 60 8% 94%;
+  --muted: 0 0% 16%;
+  --muted-foreground: 0 0% 68%;
+  --card: 0 0% 12%;
   --primary: 76 68% 69%;
-  --primary-foreground: 157 32% 11%;
-  --card-foreground: 60 31% 94%;
-  --popover: 152 22% 18%;
-  --popover-foreground: 60 31% 94%;
-  --secondary: 147 24% 18%;
-  --secondary-foreground: 60 31% 94%;
-  --accent: 150 18% 22%;
-  --accent-foreground: 60 31% 94%;
+  --primary-foreground: 0 0% 8%;
+  --card-foreground: 60 8% 94%;
+  --popover: 0 0% 14%;
+  --popover-foreground: 60 8% 94%;
+  --secondary: 0 0% 16%;
+  --secondary-foreground: 60 8% 94%;
+  --accent: 0 0% 20%;
+  --accent-foreground: 60 8% 94%;
   --destructive: 0 78% 70%;
-  --destructive-foreground: 157 32% 11%;
-  --border: 151 13% 25%;
-  --input: 150 12% 32%;
+  --destructive-foreground: 0 0% 8%;
+  --border: 0 0% 22%;
+  --input: 0 0% 28%;
   --ring: 76 68% 69%;
   --success: 156 62% 52%;
-  --success-foreground: 157 32% 11%;
+  --success-foreground: 0 0% 8%;
   --warning: 40 92% 62%;
   --warning-foreground: 30 60% 12%;
   --info: 199 64% 68%;
@@ -139,49 +152,59 @@
   /* 2.2 Sidebar aliases follow the core values above; nothing to add. */
 
   /* 2.3 Surface ladder and code blocks */
-  --surface-page: 157 23% 11%;
-  --surface-panel: 152 20% 13%;
-  --surface-chrome: 153 21% 15%;
-  --surface-raised: 152 19% 19%;
-  --surface-line: 151 13% 25%;
-  --code-bg: 154 22% 13%;
-  --code-border: 151 13% 25%;
-  --code-header: 152 20% 16%;
+  --surface-page: 0 0% 8%;
+  --surface-panel: 0 0% 10%;
+  --surface-chrome: 0 0% 12%;
+  --surface-raised: 0 0% 17.5%;
+  --surface-line: 0 0% 22%;
+  --code-bg: 0 0% 9.5%;
+  --code-border: 0 0% 22%;
+  --code-header: 0 0% 12.5%;
 
   /* 2.4 Reading surfaces */
-  --reading-surface: 153 21% 15%;
-  --reading-foreground: 60 31% 94%;
-  --reading-heading: 70 30% 97%;
-  --reading-body: 145 14% 86%;
+  --reading-surface: 0 0% 12%;
+  --reading-foreground: 60 8% 94%;
+  --reading-heading: 60 10% 97%;
+  --reading-body: 0 0% 85%;
   --reading-highlight: 76 68% 69%;
-  --reading-muted: 81 13% 71%;
-  --reading-border: 151 13% 25%;
-  --code-inline-bg: 152 18% 21%;
+  --reading-muted: 0 0% 68%;
+  --reading-border: 0 0% 22%;
+  --code-inline-bg: 0 0% 18%;
   --code-inline-text: 76 60% 78%;
-  --code-inline-border: 151 13% 30%;
+  --code-inline-border: 0 0% 26%;
 
   /* 2.5 Reader */
-  --reader-page: 157 23% 11%;
-  --reader-surface: 153 21% 15%;
-  --reader-surface-alt: 152 19% 19%;
-  --reader-body: 145 14% 87%;
-  --reader-heading: 70 30% 97%;
-  --reader-quote: 152 19% 19%;
-  --reader-note: 81 13% 71%;
+  --reader-page: 0 0% 8%;
+  --reader-surface: 0 0% 12%;
+  --reader-surface-alt: 0 0% 17.5%;
+  --reader-body: 0 0% 86%;
+  --reader-heading: 60 10% 97%;
+  --reader-quote: 0 0% 17.5%;
+  --reader-note: 0 0% 68%;
   --reader-accent: 76 68% 69%;
   --reader-link: 76 68% 72%;
-  --reader-rule: 151 13% 30%;
-  --reader-border: 151 13% 25%;
+  --reader-rule: 0 0% 26%;
+  --reader-border: 0 0% 22%;
 
   /* 2.6 Obsidian and ag-* aliases (the var() aliases follow the core values) */
-  --obsidian-elevated: 152 19% 19%;
-  --obsidian-border: 151 13% 25%;
-  --obsidian-specular: 148 13% 25%;
-  --ag-tint: #22382c;
+  --obsidian-elevated: 0 0% 17.5%;
+  --obsidian-border: 0 0% 22%;
+  --obsidian-specular: 0 0% 28%;
+  --ag-tint: #2a2a2a;
   --ag-mark-fill: #d6f477;
-  --ag-mark-cutout: #1a3229;
-}
+  --ag-mark-cutout: #141414;
 
+  /* 2.7 Always-dark surfaces, charcoal in night mode */
+  --ag-pine: #181818;
+  --ag-editor: #0f0f0f;
+  --ag-line-strong: #333333;
+  --ag-chip: #262626;
+  --ag-code-muted: #b4b4b4;
+  --ag-footer-line: #3a3a3a;
+  --ag-footer-border: #2c2c2c;
+  --ag-footer-text: #b9b9b9;
+  --ag-dot: #3a3a3a;
+}
 .ag-theme ::selection {
   color: #14251a;
   background: #dbed9b;
@@ -236,6 +259,18 @@
   outline-offset: 3px;
   --tw-ring-shadow: 0 0 #0000;
   --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+/* Move the single focus indicator onto the outer shadcn InputGroup wrapper and
+   keep command palette inputs borderless inside their dialog header. */
+.ag-theme [data-slot="input-group"]:has([data-slot="input-group-control"]:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.ag-theme [data-slot="input-group-control"]:focus-visible,
+.ag-theme [data-slot="command-input"]:focus-visible {
+  outline: none;
 }
 
 /* Workspace header keeps its adaptive controls and existing menu behavior. */
@@ -311,8 +346,10 @@
   --ag-mark-cutout: #1a3229;
   color: #f3f5eb;
   background: var(--ag-pine);
-  border-top: 1px solid #395447;
+  border-top: 1px solid var(--ag-footer-border);
 }
+
+.dark .ag-footer { --ag-mark-cutout: #181818; }
 
 .ag-footer__inner {
   width: 100%;
@@ -322,16 +359,16 @@
 }
 
 .ag-footer__body { display: grid; gap: 2.75rem; }
-.ag-footer__summary { max-width: 34ch; margin-top: 1.15rem; line-height: 1.65; color: #c4d2c6; }
+.ag-footer__summary { max-width: 34ch; margin-top: 1.15rem; line-height: 1.65; color: var(--ag-footer-text); }
 .ag-footer__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
 .ag-footer__groups h3 { font-size: 0.875rem; font-weight: 700; }
 .ag-footer__groups ul { margin-top: 0.875rem; display: grid; gap: 0.65rem; }
-.ag-footer__link { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 0.25rem; color: #c4d2c6; font-size: 0.85rem; }
+.ag-footer__link { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 0.25rem; color: var(--ag-footer-text); font-size: 0.85rem; }
 .ag-footer__link:hover { color: var(--ag-lime); }
 .ag-footer__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.3rem; }
-.ag-footer__actions button { border: 1px solid #4c6b5b; padding: 0.45rem 0.65rem; min-height: 2.5rem; }
-.ag-footer__actions kbd { border: 1px solid #4c6b5b; border-radius: 0.25rem; padding-inline: 0.25rem; }
-.ag-footer__meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2.75rem; border-top: 1px solid #4c6b5b; padding-top: 1.25rem; color: #c4d2c6; font-size: 0.795rem; }
+.ag-footer__actions button { border: 1px solid var(--ag-footer-line); padding: 0.45rem 0.65rem; min-height: 2.5rem; }
+.ag-footer__actions kbd { border: 1px solid var(--ag-footer-line); border-radius: 0.25rem; padding-inline: 0.25rem; }
+.ag-footer__meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2.75rem; border-top: 1px solid var(--ag-footer-line); padding-top: 1.25rem; color: var(--ag-footer-text); font-size: 0.795rem; }
 
 @media (min-width: 680px) {
   .ag-footer__groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }

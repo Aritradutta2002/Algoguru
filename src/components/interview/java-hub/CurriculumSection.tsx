@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Flame, Search, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
+import { SearchInput } from "@/components/ui/search-input";
 import { DifficultyBadge } from "@/components/interview/CoreJavaBadges";
 import {
   topicActionLabel,
@@ -113,29 +113,22 @@ export function CurriculumSection({ topics, hotQuestions }: CurriculumSectionPro
 
   return (
     <>
-      <div className="cjh-curriculum-search">
-        <Search size={15} className="cjh-curriculum-search-icon" aria-hidden="true" />
-        <Input
-          type="search"
+      <div className="mb-4">
+        <SearchInput
+          size="lg"
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onValueChange={setSearchQuery}
           placeholder="Search topics (e.g. Collections, Threads, OOP)…"
-          className="cjh-curriculum-input"
           aria-label="Search topics"
+          clearLabel="Clear topic search"
+          clearText="Clear"
+          resultLabel={
+            query
+              ? `${filteredTopics.length} ${filteredTopics.length === 1 ? "topic" : "topics"}`
+              : undefined
+          }
+          containerClassName="h-[2.625rem] rounded-xl bg-card"
         />
-        {searchQuery && (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setSearchQuery("")}
-            className="cjh-curriculum-clear"
-            aria-label="Clear topic search"
-          >
-            <X size={13} aria-hidden="true" />
-            Clear
-          </Button>
-        )}
       </div>
 
       {filteredTopics.length > 0 ? (

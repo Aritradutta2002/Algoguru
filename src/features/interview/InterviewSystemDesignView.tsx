@@ -21,8 +21,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { SearchInput } from "@/components/ui/search-input";
 import {
   Sheet,
   SheetClose,
@@ -586,17 +586,16 @@ export default function InterviewSystemDesignView({
           </div>
 
           <div className="flex items-center gap-2 md:gap-3 flex-wrap justify-end shrink-0">
-            <div className="relative hidden md:block">
-              <Search
-                size={14}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 z-10"
-              />
-              <Input
+            <div className="hidden md:block">
+              <SearchInput
                 type="text"
+                size="default"
+                shape="pill"
                 placeholder="Search questions…"
+                aria-label="Search system design questions"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 pr-3 py-1.5 h-9 text-sm border-border/40 bg-muted/20 rounded-full w-48 lg:w-64"
+                onValueChange={setSearchQuery}
+                containerClassName="w-48 lg:w-64"
               />
             </div>
 
@@ -739,19 +738,15 @@ export default function InterviewSystemDesignView({
       </header>
 
       <div className="md:hidden px-4 py-3 bg-card border-b border-border/20 shrink-0">
-        <div className="relative">
-          <Search
-            size={14}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 z-10"
-          />
-          <Input
-            type="text"
-            placeholder="Search questions…"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 pr-3 py-2 text-sm border-border/40 bg-muted/20 rounded-full w-full"
-          />
-        </div>
+        <SearchInput
+          type="text"
+          size="default"
+          shape="pill"
+          placeholder="Search questions…"
+          aria-label="Search system design questions"
+          value={searchQuery}
+          onValueChange={setSearchQuery}
+        />
         <div className="flex gap-2 mt-3 overflow-x-auto pb-1 scrollbar-hide">
           <Button
             type="button"

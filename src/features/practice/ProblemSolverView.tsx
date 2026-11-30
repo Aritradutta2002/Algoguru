@@ -461,7 +461,7 @@ function CodeBlockActions({
         <Button variant="bare" size="bare"
           onClick={() => onInsert(codeText)}
           title="Insert this solution into the code editor"
-          className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md transition-colors text-[#bbccc0] hover:text-[#f2f5e9] hover:bg-foreground/[0.08]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md transition-colors text-[var(--ag-code-muted)] hover:text-[#f2f5e9] hover:bg-foreground/[0.08]"
         >
           <CornerDownLeft size={13} />
           Insert into editor
@@ -474,7 +474,7 @@ function CodeBlockActions({
           setTimeout(() => setCopied(false), 2000);
         }}
         className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md transition-colors ${
-          copied ? "bg-[#1c342a] text-[var(--ag-lime)]" : "text-[#bbccc0] hover:text-[#f2f5e9] hover:bg-foreground/[0.08]"
+          copied ? "bg-[var(--ag-chip)] text-[var(--ag-lime)]" : "text-[var(--ag-code-muted)] hover:text-[#f2f5e9] hover:bg-foreground/[0.08]"
         }`}
       >
         {copied ? <Check size={13} className="text-[var(--ag-lime)]" /> : <Copy size={13} />}
@@ -497,8 +497,8 @@ function CodeBlockShell({
   codeText: string;
 }) {
   return (
-    <div className="my-5 rounded-xl overflow-hidden border border-[#3b5348] bg-[var(--ag-editor)]">
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[var(--ag-pine)] border-b border-[#3b5348]">
+    <div className="my-5 rounded-xl overflow-hidden border border-[var(--ag-line-strong)] bg-[var(--ag-editor)]">
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[var(--ag-pine)] border-b border-[var(--ag-line-strong)]">
         {toolbarLeft}
         {actions}
       </div>
@@ -535,7 +535,7 @@ function EditorialCodeBlock({
       lang={lang}
       codeText={codeText}
       toolbarLeft={
-        <span className="inline-flex items-center px-2 py-0.5 rounded text-[0.6875rem] font-medium font-mono tracking-wide uppercase bg-[var(--ag-pine)] text-[#bbccc0] border border-[#3b5348]">
+        <span className="inline-flex items-center px-2 py-0.5 rounded text-[0.6875rem] font-medium font-mono tracking-wide uppercase bg-[var(--ag-pine)] text-[var(--ag-code-muted)] border border-[var(--ag-line-strong)]">
           {lang}
         </span>
       }
@@ -598,11 +598,11 @@ function EditorialSolutionBlock({
             <SelectTrigger
               id={languageId}
               aria-label="Solution language"
-              className="h-auto w-auto appearance-none rounded-md border border-[#3b5348] bg-[var(--ag-pine)] py-1 pl-2.5 pr-7 text-[0.6875rem] font-medium tracking-wide text-[#e3ecdc] outline-none transition-colors hover:bg-[#1c342a] focus:border-primary/60 focus:ring-0 cursor-pointer"
+              className="h-auto w-auto appearance-none rounded-md border border-[var(--ag-line-strong)] bg-[var(--ag-pine)] py-1 pl-2.5 pr-7 text-[0.6875rem] font-medium tracking-wide text-[#e3ecdc] outline-none transition-colors hover:bg-[var(--ag-chip)] focus:border-primary/60 focus:ring-0 cursor-pointer"
             >
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="border-[#3b5348] bg-[var(--ag-pine)] text-[#f2f5e9]">
+            <SelectContent className="border-[var(--ag-line-strong)] bg-[var(--ag-pine)] text-[#f2f5e9]">
               {languages.map((l) => (
                 <SelectItem
                   key={l.langSlug}

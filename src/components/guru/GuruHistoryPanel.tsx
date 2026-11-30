@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/search-input";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -10,7 +11,6 @@ import {
   MessageSquare,
   Pencil,
   Pin,
-  Search,
   Trash2,
   X,
 } from "lucide-react";
@@ -101,19 +101,17 @@ export function GuruHistoryPanel({
       </div>
 
       <div className="px-2.5 py-2.5">
-        <div className="relative">
-          <Search
-            size={13}
-            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-guru-muted/70"
-          />
-          <Input
-            value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
-            placeholder="Search chats"
-            aria-label="Search chats"
-            className="h-9 w-full rounded-xl border border-guru-line/80 bg-guru-surface/60 pl-8 pr-2.5 py-0 text-[12px] text-guru-text shadow-none outline-none transition-colors placeholder:text-guru-muted focus:border-guru-accent/50 focus-visible:border-guru-accent/50 focus-visible:bg-guru-surface/60 focus-visible:ring-2 focus-visible:ring-guru-accent/40 hover:border-guru-line/80 md:text-[12px]"
-          />
-        </div>
+        <SearchInput
+          size="default"
+          value={query}
+          onValueChange={onQueryChange}
+          placeholder="Search chats"
+          aria-label="Search chats"
+          clearLabel="Clear chat search"
+          containerClassName="h-9 rounded-xl border-guru-line/80 bg-guru-surface/70 shadow-none hover:border-guru-line hover:bg-guru-surface has-[[data-slot=input-group-control]:focus-visible]:border-guru-accent/60 has-[[data-slot=input-group-control]:focus-visible]:ring-guru-accent/25"
+          inputClassName="text-[12px] text-guru-text placeholder:text-guru-muted md:text-[12px]"
+          iconClassName="size-3.5 text-guru-muted/75"
+        />
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">

@@ -72,7 +72,7 @@ export const GuruCodeBlock = memo(function GuruCodeBlock({
   return (
     <div
       data-theme={theme}
-      className="my-3 overflow-hidden rounded-xl border border-black/25 bg-guru-code shadow-[0_14px_36px_-24px_rgba(9,26,18,0.6)] dark:border-white/10 dark:shadow-none"
+      className="my-3 overflow-hidden rounded-xl border border-black/25 bg-guru-code shadow-[0_14px_36px_-24px_rgba(0,0,0,0.6)] dark:border-white/10 dark:shadow-none"
     >
       <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-white/[0.05] px-3 py-1.5">
         <span className="rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-white/65">

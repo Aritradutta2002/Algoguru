@@ -65,9 +65,9 @@
 }
 
 .dark .ag-hero__stage {
-  border-color: #527052;
-  background-color: #314b34;
-  background-image: radial-gradient(#708e61 1px, transparent 1px);
+  border-color: #3a3a3a;
+  background-color: #1f1f1f;
+  background-image: radial-gradient(#3d3d3d 1px, transparent 1px);
 }
 
 .ag-preview {
@@ -195,4 +195,29 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Night mode: the landing preview card and CTA panel are always-dark surfaces
+   (pine in day mode); in night mode they follow the charcoal palette. */
+.dark .ag-preview {
+  --preview-line: #333333;
+  --preview-muted: #b4b4b4;
+  border-color: #3a3a3a;
+  box-shadow: 0 20px 45px -22px #000000bd;
+}
+.dark .ag-preview__bar { background: #1c1c1c; }
+.dark .ag-preview__icon { background: #2b2b2b; }
+.dark .ag-preview__label { border-color: #4a4a4a; }
+.dark .ag-preview__code { scrollbar-color: #4a4a4a transparent; }
+.dark .ag-preview__runner { background: #181818; }
+.dark .ag-preview .ag-preview__select { border-color: #4a4a4a; }
+.dark .ag-preview-options { border-color: #4a4a4a; background: #181818; }
+.dark .ag-preview-options [role="option"]:focus { background: #2b2b2b; }
+
+.dark .lp-cta-panel {
+  --muted-foreground: 0 0% 78%;
+  --primary-foreground: 0 0% 8%;
+  --lp-line: 0 0% 28%;
+  --lp-surface: 0 0% 14%;
+  --lp-raised: 0 0% 19%;
 }

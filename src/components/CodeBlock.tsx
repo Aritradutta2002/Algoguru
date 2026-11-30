@@ -70,14 +70,14 @@ export const CodeBlock = memo(function CodeBlock({
   /* ── Editor surface: fixed dark, independent of the app theme ────── */
   if (!reader) {
     return (
-      <div className={`${hideHeader ? "" : "my-6"} rounded-xl overflow-hidden border border-[#3b5348] bg-[var(--ag-editor)]`}>
+      <div className={`${hideHeader ? "" : "my-6"} rounded-xl overflow-hidden border border-[var(--ag-line-strong)] bg-[var(--ag-editor)]`}>
         {!hideHeader && (
-          <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--ag-pine)] border-b border-[#3b5348]">
+          <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--ag-pine)] border-b border-[var(--ag-line-strong)]">
             <div className="flex items-center gap-2 min-w-0">
-              {title ? <span className="text-[0.8125rem] font-semibold text-[#bbccc0] tracking-tight truncate">{title}</span> : null}
+              {title ? <span className="text-[0.8125rem] font-semibold text-[var(--ag-code-muted)] tracking-tight truncate">{title}</span> : null}
               <Badge
                 variant="outline"
-                className="px-2 py-0.5 text-[0.6875rem] font-medium font-mono tracking-wide uppercase bg-[var(--ag-pine)] text-[#bbccc0] border-[#3b5348]"
+                className="px-2 py-0.5 text-[0.6875rem] font-medium font-mono tracking-wide uppercase bg-[var(--ag-pine)] text-[var(--ag-code-muted)] border-[var(--ag-line-strong)]"
               >
                 {displayLang}
               </Badge>
@@ -91,8 +91,8 @@ export const CodeBlock = memo(function CodeBlock({
               aria-label={copied ? "Copied" : "Copy code"}
               className={`h-7 px-2.5 gap-1.5 text-xs font-medium shrink-0 ${
                 copied
-                  ? "bg-[#1c342a] text-[var(--ag-lime)] hover:bg-[#1c342a] hover:text-[var(--ag-lime)]"
-                  : "text-[#bbccc0] hover:text-[#f2f5e9] hover:bg-foreground/[0.08]"
+                  ? "bg-[var(--ag-chip)] text-[var(--ag-lime)] hover:bg-[var(--ag-chip)] hover:text-[var(--ag-lime)]"
+                  : "text-[var(--ag-code-muted)] hover:text-[#f2f5e9] hover:bg-foreground/[0.08]"
               }`}
             >
               {copied ? <Check size={13} className="text-[var(--ag-lime)]" /> : <Copy size={13} />}

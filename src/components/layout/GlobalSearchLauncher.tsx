@@ -1,9 +1,10 @@
 "use client";
-import { Button } from "@/components/ui/button";
 
 import { useCallback, useEffect, useRef, useState, type Ref } from "react";
 import dynamic from "next/dynamic";
 import { Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import { AppTooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { NavIcon } from "./NavIcon";
@@ -43,7 +44,9 @@ export function SearchTrigger({
 
   return (
     <AppTooltip content="Search (⌘K)">
-      <Button variant="bare" size="bare"
+      <Button
+        variant="bare"
+        size="bare"
         ref={ref}
         type="button"
         onClick={onClick}
@@ -52,34 +55,35 @@ export function SearchTrigger({
         aria-haspopup="dialog"
         data-search-trigger="true"
         className={cn(
-          "group relative inline-flex shrink-0 items-center rounded-lg border border-obsidian-border bg-foreground/[0.03] text-left text-muted-foreground [&_svg]:text-muted-foreground transition-colors duration-150 ease-out hover:bg-foreground/[0.05] hover:text-foreground hover:[&_svg]:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 touch-manipulation select-none",
+          "group relative inline-flex shrink-0 touch-manipulation select-none items-center rounded-lg border border-border/85 bg-card/85 text-left text-muted-foreground shadow-soft transition-[border-color,background-color,color,box-shadow] duration-150 ease-out hover:border-foreground/20 hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 [&_svg]:text-muted-foreground hover:[&_svg]:text-primary",
           isCompact
-            ? "h-9 w-9 justify-center px-0 gap-0"
+            ? "h-9 w-9 justify-center gap-0 px-0"
             : isExplicitWide
-              ? "h-9 w-56 justify-start px-3 gap-2"
-              : "h-11 w-11 lg:h-9 lg:w-9 xl:w-56 justify-center xl:justify-start px-0 xl:px-3 gap-2",
+              ? "h-9 w-56 justify-start gap-2 pl-3 pr-2"
+              : "h-11 w-11 justify-center gap-2 px-0 lg:h-9 lg:w-9 xl:w-56 xl:justify-start xl:pl-3 xl:pr-2",
           className,
         )}
       >
-        <NavIcon icon={Search} className="!size-[18px]" />
+        <NavIcon icon={Search} className="!size-[18px] transition-colors" />
 
         <span
           className={cn(
-            "min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground transition-colors duration-150 group-hover:text-foreground/80",
+            "min-w-0 flex-1 truncate text-[0.8125rem] font-normal text-muted-foreground/85 transition-colors duration-150 group-hover:text-foreground",
             isCompact ? "hidden" : isExplicitWide ? "inline" : "hidden xl:inline",
           )}
         >
           {placeholder}
         </span>
 
-        <kbd
+        <KbdGroup
           className={cn(
-            "shrink-0 items-center gap-0.5 rounded border border-obsidian-border bg-foreground/[0.05] px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium text-muted-foreground",
+            "shrink-0 gap-0.5",
             isCompact ? "hidden" : isExplicitWide ? "inline-flex" : "hidden xl:inline-flex",
           )}
         >
-          <span>⌘</span>K
-        </kbd>
+          <Kbd className="h-5 min-w-5 px-1 text-[0.625rem]">⌘</Kbd>
+          <Kbd className="h-5 min-w-5 px-1 text-[0.625rem]">K</Kbd>
+        </KbdGroup>
       </Button>
     </AppTooltip>
   );

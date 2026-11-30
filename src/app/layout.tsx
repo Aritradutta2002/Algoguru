@@ -109,13 +109,13 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#16231E" },
+    { media: "(prefers-color-scheme: dark)", color: "#141414" },
     { media: "(prefers-color-scheme: light)", color: "#F5F5EF" },
   ],
 };
 
 // Apply saved theme before React hydrates so light-mode visitors never see a dark flash.
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("cp-theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var r=document.documentElement;r.classList.remove("light","dark");r.classList.add(t);r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="dark"?"#16231E":"#F5F5EF");}}catch(e){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("cp-theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var r=document.documentElement;r.classList.remove("light","dark");r.classList.add(t);r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="dark"?"#141414":"#F5F5EF");}}catch(e){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}})();`;
 
 export default function RootLayout({
   children,

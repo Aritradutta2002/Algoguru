@@ -4,8 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
-  Search,
-  X,
   Maximize2,
   Minimize2,
   ChevronsUpDown,
@@ -15,8 +13,8 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
+import { SearchInput } from "@/components/ui/search-input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AppTooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -281,37 +279,22 @@ export function RoadmapHeader({
       <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
         {/* Search input */}
         <div className="relative flex-1 min-w-[200px] max-w-md">
-          <Search
-            size={13}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none z-10"
-          />
-          <Input
+          <SearchInput
             type="text"
+            size="sm"
+            shape="pill"
             value={searchQuery}
-            onChange={(e) => onSearchChange?.(e.target.value)}
+            onValueChange={(value) => onSearchChange?.(value)}
             placeholder="Search topics, algorithms, or concepts... (Ctrl+F)"
-            className="h-8 w-full rounded-full border-border/70 bg-card py-0 pl-8 pr-16 text-xs font-medium text-foreground placeholder:text-muted-foreground/80 shadow-sm focus-visible:border-primary/60 focus-visible:ring-1 focus-visible:ring-primary/40 md:text-xs"
+            aria-label="Search topics, algorithms, or concepts"
+            shortcut="/"
+            containerClassName="border-border/75 bg-card shadow-sm"
+            inputClassName="py-0 text-xs font-medium text-foreground placeholder:text-muted-foreground/80 md:text-xs"
           />
-          {searchQuery ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => onSearchChange?.("")}
-              className="absolute right-0 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full text-muted-foreground hover:text-foreground [&_svg]:size-[13px]"
-              aria-label="Clear search"
-            >
-              <X size={13} />
-            </Button>
-          ) : (
-            <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-border/60 bg-muted px-1.5 py-0.5 font-mono text-[0.5625rem] text-muted-foreground">
-              /
-            </kbd>
-          )}
 
           {searchQuery && (
             <div className="absolute left-0 top-full mt-1 z-30 inline-flex items-center gap-1 rounded-md bg-card border border-border px-2 py-0.5 text-[0.625rem] font-semibold text-muted-foreground shadow-overlay">
-              <span className="text-primary font-semibold">{matchedCount}</span>
+              <span className="text-primary font-semibold tabular-nums">{matchedCount}</span>
               <span>{matchedCount === 1 ? "match found" : "matches found"}</span>
             </div>
           )}

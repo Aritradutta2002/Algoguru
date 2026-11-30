@@ -219,18 +219,18 @@
     --ring: 217 91% 60%;
 
     /* ── Guru AI, night mode ────────────────────────────────────────── */
-    --guru-bg: 157 23% 11%;
-    --guru-surface: 153 21% 15%;
-    --guru-raised: 152 19% 19%;
-    --guru-line: 151 13% 25%;
-    --guru-text: 60 31% 94%;
-    --guru-muted: 81 13% 71%;
+    --guru-bg: 0 0% 8%;
+    --guru-surface: 0 0% 12%;
+    --guru-raised: 0 0% 17.5%;
+    --guru-line: 0 0% 22%;
+    --guru-text: 60 8% 94%;
+    --guru-muted: 0 0% 68%;
     --guru-accent: 76 68% 69%;
     --guru-accent-2: 145 45% 58%;
     --guru-success: 145 55% 62%;
     --guru-danger: 0 72% 68%;
-    --guru-code: 157 24% 8%;
-    --guru-on-accent: 157 32% 11%;
+    --guru-code: 0 0% 6%;
+    --guru-on-accent: 0 0% 8%;
 
     --sidebar-background: 222 25% 7%;
     --sidebar-foreground: 210 20% 96%;
@@ -1320,7 +1320,7 @@
   padding: 0;
   background: var(--ag-editor);
   border-radius: 1rem;
-  border: 1px solid #3b5348;
+  border: 1px solid var(--ag-line-strong);
   overflow-x: auto;
   box-shadow: var(--shadow-card);
 }
@@ -2416,22 +2416,22 @@
   /* Locked dark palette — the roadmap canvas ignores the app theme */
   --background: 120 5% 7.843%;
   --foreground: 210 20% 98%;
-  --card: 150 8% 7%;
+  --card: 0 0% 7%;
   --card-foreground: 210 20% 98%;
-  --popover: 150 8% 7%;
+  --popover: 0 0% 7%;
   --popover-foreground: 210 20% 98%;
   --primary: 24 92% 70%;
   --primary-foreground: 25 40% 8%;
   --secondary: 217 91% 70%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 150 6% 13%;
+  --muted: 0 0% 13%;
   --muted-foreground: 215 15% 75%;
   --accent: 43 95% 65%;
   --accent-foreground: 0 0% 7%;
   --destructive: 0 72% 55%;
   --destructive-foreground: 0 0% 100%;
-  --border: 150 8% 18%;
-  --input: 150 6% 13%;
+  --border: 0 0% 18%;
+  --input: 0 0% 13%;
   --ring: 24 92% 70%;
   --success: 145 55% 55%;
   --success-foreground: 0 0% 100%;
@@ -2440,13 +2440,13 @@
   --info: 195 85% 65%;
 
   /* The reference canvas */
-  --coggle-paper: #131513;
-  --coggle-dot: #171d1a;
+  --coggle-paper: #121212;
+  --coggle-dot: #1a1a1a;
   --coggle-raised: rgb(0 0 0 / 0.45);
   --coggle-root: #f4f6f2;
 
   color-scheme: dark;
-  background-color: #131513;
+  background-color: #121212;
 }
 /* Legacy light-paper tokens removed — roadmap stays dark in both app themes */
 .dark .coggle-roadmap-shell {
@@ -2484,12 +2484,12 @@
 }
 /* Tooltips portal outside the shell — always match the dark roadmap */
 .coggle-tip {
-  background: #171d1a !important;
+  background: #1a1a1a !important;
   color: hsl(210 20% 96%) !important;
-  border-color: hsl(150 8% 20%) !important;
+  border-color: hsl(0 0% 20%) !important;
 }
 .coggle-tip > svg {
-  fill: #171d1a !important;
+  fill: #1a1a1a !important;
 }
 
 /* ── Coding-contest editor surface ─────────────────────────────────────

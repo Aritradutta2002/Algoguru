@@ -16,14 +16,12 @@ import {
   FileText,
   Filter,
   Flame,
-  Search,
   Tag,
-  X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/search-input";
 import { CodeBlock } from "@/components/CodeBlock";
 import { BackendAnswer } from "@/components/interview/BackendAnswer";
 import {
@@ -410,26 +408,14 @@ export default function BackendQuestionsView({
 
         <div className="sticky top-0 z-20 -mx-4 mb-5 border-b border-border/40 bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
           <div className="flex items-center gap-2">
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground z-10" />
-              <Input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search questions, tags, ids…"
-                className="w-full rounded-xl border-border/60 bg-card/70 py-2 pl-9 pr-9 text-sm"
-              />
-              {query && (
-                <Button variant="bare" size="bare"
-                  type="button"
-                  onClick={() => setQuery("")}
-                  aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </Button>
-              )}
-            </div>
+            <SearchInput
+              size="lg"
+              value={query}
+              onValueChange={setQuery}
+              placeholder="Search questions, tags, ids…"
+              aria-label="Search backend interview questions"
+              containerClassName="flex-1 rounded-xl border-border/70 bg-card/85"
+            />
             <Button
               type="button"
               variant="outline"

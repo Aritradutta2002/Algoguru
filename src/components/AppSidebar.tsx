@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/search-input";
 
 import { useEffect, useState, useMemo, useRef } from "react";
 import Link from "next/link";
@@ -18,7 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { topics } from "@/data/topics";
 import { javaTopics } from "@/data/javaTopics";
 import { practiceTopics } from "@/data/practiceTopics";
-import { ChevronDown, Home, Layers, Coffee, Search, X, Code2, LogOut, Trophy, ChevronRight, PanelLeft } from "lucide-react";
+import { ChevronDown, Home, Layers, Coffee, Search, Code2, LogOut, Trophy, ChevronRight, PanelLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlgoGuruMark } from "@/components/brand/AlgoGuruMark";
@@ -108,7 +108,6 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
   });
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchFocused, setSearchFocused] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const allSearchItems = useMemo(() => {
@@ -211,76 +210,54 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
       <div className="flex flex-col gap-0 px-0 py-0 overflow-y-auto overflow-x-hidden flex-1 min-h-0">
         {/* ── Search ─────────────────────────────────────── */}
         <div className="px-3 pt-3 pb-1">
-          <div className={cn(
-            "relative rounded-lg border transition-all duration-150",
-            searchFocused || searchQuery
-              ? "border-primary bg-obsidian-void"
-              : "border-obsidian-border bg-obsidian-elevated hover:border-obsidian-border"
-          )}>
-            <div className="flex items-center gap-2 px-3 py-2">
-              <Search size={13} className={cn("flex-shrink-0 transition-colors", searchFocused ? "text-primary" : "text-muted-foreground")} />
-              <Input
-                ref={searchInputRef}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => setSearchFocused(true)}
-                onBlur={() => setSearchFocused(false)}
-                placeholder="Search topics, problems…"
-                aria-label="Search topics and problems"
-                className="flex-1 h-auto w-auto border-0 bg-transparent p-0 text-[0.7812rem] text-foreground shadow-none outline-none placeholder:text-muted-foreground/60 focus-visible:bg-transparent focus-visible:ring-0 min-w-0 md:text-[0.7812rem]"
-              />
-              <AnimatePresence>
-                {searchQuery ? (
-                  <Button variant="bare" size="bare"
-                    key="clear"
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="touch-manipulation flex-shrink-0 p-1 rounded hover:bg-foreground/[0.05] text-muted-foreground hover:text-foreground"
-                  >
-                    <X size={12} />
-                  </Button>
-                ) : (
-                  <kbd className="hidden sm:flex flex-shrink-0 items-center text-[0.625rem] font-mono text-muted-foreground border border-obsidian-border rounded px-1.5 py-0.5 select-none">
-                    ⌘K
-                  </kbd>
-                )}
-              </AnimatePresence>
-            </div>
+          <div className="relative">
+            <SearchInput
+              ref={searchInputRef}
+              size="sm"
+              value={searchQuery}
+              onValueChange={setSearchQuery}
+              placeholder="Search topics, problems…"
+              aria-label="Search topics and problems"
+              shortcut={["⌘", "K"]}
+              containerClassName={cn(
+                "h-9 rounded-lg border-obsidian-border bg-obsidian-elevated",
+                searchQuery.trim() && "rounded-b-none border-b-0",
+              )}
+              inputClassName="text-[0.7812rem] md:text-[0.7812rem]"
+            />
 
             <AnimatePresence>
               {searchQuery.trim() && (
-                <div
-                  className="border-t border-obsidian-border overflow-hidden rounded-b-lg bg-obsidian-elevated"
-                >
-                  <div className="max-h-60 overflow-y-auto">
+                <div className="overflow-hidden rounded-b-lg border border-obsidian-border bg-popover shadow-card">
+                  <div className="max-h-60 overflow-y-auto p-1">
                     {searchResults.length === 0 ? (
                       <div className="flex flex-col items-center gap-2 py-5 text-center">
-                        <Search size={16} className="text-muted-foreground/40" />
-                        <p className="text-[0.75rem] text-muted-foreground">No results for "{searchQuery}"</p>
+                        <Search size={16} className="text-muted-foreground/40" aria-hidden="true" />
+                        <p className="text-[0.75rem] text-muted-foreground">No results for &ldquo;{searchQuery}&rdquo;</p>
                       </div>
                     ) : (
                       searchResults.slice(0, 18).map((item) => (
-                        <Button variant="bare" size="bare"
+                        <Button
+                          variant="bare"
+                          size="bare"
                           key={item.path}
                           type="button"
                           onClick={() => { router.push(item.path); setSearchQuery(""); }}
-                          className="touch-manipulation w-full flex items-center gap-2.5 px-3 py-2 min-h-[38px] text-left transition-colors hover:bg-foreground/[0.05] border-b border-obsidian-border last:border-0 group"
+                          className="group flex min-h-[38px] w-full touch-manipulation items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-muted"
                         >
-                          <div
-                            className="w-6 h-6 rounded-md flex items-center justify-center text-[0.75rem] flex-shrink-0 border border-obsidian-border bg-obsidian-pane text-foreground"
-                          >
+                          <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border border-border/80 bg-card text-[0.75rem] text-foreground">
                             {item.icon}
                           </div>
-                          <div className="flex-1 min-w-0">
+                          <div className="min-w-0 flex-1">
                             <div className="flex min-w-0 items-center gap-1.5">
-                              <span className="min-w-0 flex-1 truncate text-[0.75rem] font-medium text-foreground group-hover:text-primary transition-colors" title={item.title}>{item.title}</span>
+                              <span className="min-w-0 flex-1 truncate text-[0.75rem] font-medium text-foreground transition-colors group-hover:text-primary" title={item.title}>{item.title}</span>
                               {item.difficulty && <DifficultyPill difficulty={item.difficulty} />}
                             </div>
                             {item.parent && (
-                              <div className="text-[0.6875rem] text-muted-foreground mt-0.5 truncate" title={item.parent}>{item.parent}</div>
+                              <div className="mt-0.5 truncate text-[0.6875rem] text-muted-foreground" title={item.parent}>{item.parent}</div>
                             )}
                           </div>
-                          <ChevronRight size={11} className="text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors" />
+                          <ChevronRight size={11} className="flex-shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden="true" />
                         </Button>
                       ))
                     )}

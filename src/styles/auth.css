@@ -62,7 +62,7 @@
   padding: clamp(2rem, 5vw, 5rem);
   color: #f5f7e8;
   background-color: var(--ag-pine);
-  background-image: radial-gradient(#587462 1px, transparent 1px);
+  background-image: radial-gradient(var(--ag-dot) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -87,3 +87,12 @@
   .ag-auth__header .ag-lockup svg { width: 1.65rem; height: 1.65rem; }
   .ag-auth__tools { gap: 0.4rem; }
 }
+
+/* Night mode: the illustration panel follows the charcoal palette. */
+.dark .ag-auth__figure { background: #1c1c1c; border-color: #4a4a4a; }
+.dark .ag-auth__figure figcaption { border-top-color: #4a4a4a; }
+.dark .ag-auth__fig-grid { stroke: #6b6b6b; }
+.dark .ag-auth__fig-line { stroke: #8a8a8a; }
+.dark .ag-auth__fig-node { fill: #1c1c1c; stroke: #8a8a8a; }
+.dark .ag-auth__fig-plus { stroke: #a8a8a8; }
+.dark .ag-auth__figure-labels { fill: #141414; }

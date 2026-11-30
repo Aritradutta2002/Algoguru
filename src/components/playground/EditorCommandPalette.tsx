@@ -9,6 +9,7 @@ import {
   CommandList,
   CommandShortcut,
 } from "@/components/ui/command";
+import { Kbd } from "@/components/ui/kbd";
 
 export interface EditorCommand {
   id: string;
@@ -27,7 +28,12 @@ export function EditorCommandPalette({
   commands: EditorCommand[];
 }) {
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
+    <CommandDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Editor Command Palette"
+      description="Search and run playground editor commands."
+    >
       <CommandInput placeholder="Type a command…" />
       <CommandList>
         <CommandEmpty>No matching commands.</CommandEmpty>
@@ -41,8 +47,12 @@ export function EditorCommandPalette({
                 cmd.run();
               }}
             >
-              {cmd.label}
-              {cmd.shortcut ? <CommandShortcut>{cmd.shortcut}</CommandShortcut> : null}
+              <span>{cmd.label}</span>
+              {cmd.shortcut ? (
+                <CommandShortcut>
+                  <Kbd>{cmd.shortcut}</Kbd>
+                </CommandShortcut>
+              ) : null}
             </CommandItem>
           ))}
         </CommandGroup>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
 import {
   CommandDialog,
   CommandEmpty,
@@ -23,7 +24,12 @@ export function EditorQuickOpen({
   onSelect: (id: string) => void;
 }) {
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
+    <CommandDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Quick Open Tab"
+      description="Switch to an open playground file tab."
+    >
       <CommandInput placeholder="Go to tab…" />
       <CommandList>
         <CommandEmpty>No tabs found.</CommandEmpty>
@@ -37,9 +43,14 @@ export function EditorQuickOpen({
                 onSelect(tab.id);
               }}
             >
-              <span>{tab.title}</span>
+              <span className="truncate">{tab.title}</span>
               {tab.id === activeId ? (
-                <span className="ml-auto text-[0.6875rem] text-muted-foreground">Active</span>
+                <Badge
+                  variant="secondary"
+                  className="ml-auto rounded-md px-1.5 py-0 text-[0.6875rem] font-medium"
+                >
+                  Active
+                </Badge>
               ) : null}
             </CommandItem>
           ))}

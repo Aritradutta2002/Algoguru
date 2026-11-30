@@ -14,7 +14,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/search-input";
 import {
   Table,
   TableBody,
@@ -34,7 +34,6 @@ import {
   Sparkles,
   ArrowRight,
   Search,
-  X,
   RotateCcw,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -498,33 +497,15 @@ export default function PracticeView() {
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 md:py-10">
         <div className="sticky top-0 z-20 -mx-5 mb-8 border-b border-obsidian-border bg-obsidian-void/90 px-5 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-            <div className="relative min-w-0 flex-1">
-              <Search
-                size={15}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/60 z-10"
-                aria-hidden="true"
-              />
-              <Input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search problems or companies…"
-                aria-label="Search problems or companies"
-                className="h-10 w-full rounded-lg border-obsidian-border bg-obsidian-pane pl-9 pr-9 text-[0.8125rem] text-foreground shadow-none placeholder:text-muted-foreground/60 hover:border-obsidian-border focus-visible:border-foreground/30 focus-visible:bg-obsidian-elevated focus-visible:ring-0 md:text-[0.8125rem]"
-              />
-              {query.length > 0 && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setQuery("")}
-                  aria-label="Clear search"
-                  className="absolute right-1.5 top-1/2 h-7 w-7 -translate-y-1/2 rounded-md text-muted-foreground/60 hover:bg-obsidian-elevated hover:text-foreground"
-                >
-                  <X size={13} />
-                </Button>
-              )}
-            </div>
+            <SearchInput
+              size="lg"
+              value={query}
+              onValueChange={setQuery}
+              placeholder="Search problems or companies…"
+              aria-label="Search problems or companies"
+              containerClassName="min-w-0 flex-1 border-obsidian-border bg-obsidian-pane shadow-none hover:bg-obsidian-pane"
+              inputClassName="text-[0.8125rem] md:text-[0.8125rem]"
+            />
 
             <div className="flex flex-wrap items-center gap-1.5">
               {(["all", "Easy", "Medium", "Hard"] as const).map((level) => (

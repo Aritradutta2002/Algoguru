@@ -22,8 +22,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { SearchInput } from "@/components/ui/search-input";
 import {
   Sheet,
   SheetClose,
@@ -711,21 +711,18 @@ export function LanguageQuestionsView({
           </div>
 
           <div className="flex items-center gap-2 md:gap-3 flex-wrap justify-end shrink-0">
-            <div className="relative hidden md:block">
-              <Search
-                size={14}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 z-10"
-                aria-hidden="true"
-              />
-              <Input
+            <div className="hidden md:block">
+              <SearchInput
                 ref={searchInputRef}
-                type="search"
+                size="default"
+                shape="pill"
                 role="searchbox"
-                placeholder="Search questions… ( / )"
+                placeholder="Search questions…"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onValueChange={setSearchQuery}
                 aria-label={`Search ${languageLabel} interview questions`}
-                className="pl-9 pr-3 py-1.5 h-9 text-sm border-border/40 bg-muted/20 rounded-full w-48 lg:w-64"
+                shortcut="/"
+                containerClassName="w-48 lg:w-64"
               />
             </div>
 
@@ -786,20 +783,15 @@ export function LanguageQuestionsView({
       </header>
 
       <div className="shrink-0 px-4 md:px-6 py-3 bg-card border-b border-border/20">
-        <div className="relative md:hidden mb-3">
-          <Search
-            size={14}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 z-10"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
+        <div className="md:hidden mb-3">
+          <SearchInput
+            size="default"
+            shape="pill"
             role="searchbox"
             placeholder="Search questions…"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onValueChange={setSearchQuery}
             aria-label={`Search ${languageLabel} interview questions`}
-            className="pl-9 pr-3 py-2 text-sm border-border/40 bg-muted/20 rounded-full w-full"
           />
         </div>
 

@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, Loader2, ExternalLink, Code2, ChevronDown, Layers } from "lucide-react";
+import { Loader2, ExternalLink, Code2, ChevronDown, Layers } from "lucide-react";
 import { practiceData, type Problem } from "@/data/practiceData";
 import type { LeetCodeProblem } from "@/lib/leetcodeProblem";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/search-input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -83,15 +83,15 @@ export function PlaygroundProblemsLibrary({ onSelectProblem, onFetchProblem, der
     <div className="flex flex-col min-h-0">
       {/* Search + filter */}
       <div className="sticky top-0 z-10 p-3 space-y-2" style={{ background: "var(--lc-panel)", borderBottom: "1px solid var(--lc-border-soft)" }}>
-        <div className="relative">
-          <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10" style={{ color: "var(--lc-faint)" }} />
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search practice problems…"
-            className="lc-field w-full pl-8 pr-3 h-8 text-[0.75rem]"
-          />
-        </div>
+        <SearchInput
+          size="sm"
+          value={query}
+          onValueChange={setQuery}
+          placeholder="Search practice problems…"
+          aria-label="Search practice problems"
+          containerClassName="lc-field h-8 rounded-lg shadow-none"
+          inputClassName="text-[0.75rem] md:text-[0.75rem]"
+        />
         <div className="flex items-center gap-1.5">
           {["All", "Easy", "Medium", "Hard"].map((d) => (
             <Button

@@ -16,7 +16,6 @@ import {
   Trash2,
   StickyNote,
   BookOpen,
-  Search,
   ChevronDown,
   ChevronUp,
   ArrowLeft,
@@ -42,7 +41,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/search-input";
 import {
   Select,
   SelectContent,
@@ -788,16 +787,15 @@ export function NotesDashboardView() {
 
       <section className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-14 lg:px-16 space-y-6">
         <Card className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 p-3 rounded-2xl border-border bg-card shadow-none">
-          <div className="relative flex-1">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder="Search through your notes…"
-              value={searchNotes}
-              onChange={(e) => setSearchNotes(e.target.value)}
-              className="h-9 pl-10 bg-muted/40 border-transparent focus-visible:border-primary"
-            />
-          </div>
+          <SearchInput
+            type="text"
+            size="default"
+            value={searchNotes}
+            onValueChange={setSearchNotes}
+            placeholder="Search through your notes…"
+            aria-label="Search through your notes"
+            containerClassName="flex-1 bg-muted/40 border-border/60 shadow-none"
+          />
           <div className="flex flex-wrap items-center gap-2">
             <Select value={filterTopic} onValueChange={setFilterTopic}>
               <SelectTrigger className="h-9 w-auto min-w-[180px] bg-muted/40 border-border text-sm">

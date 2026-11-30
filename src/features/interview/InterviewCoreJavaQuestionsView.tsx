@@ -21,8 +21,8 @@ import {
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { SearchInput } from "@/components/ui/search-input";
 import {
   Sheet,
   SheetContent,
@@ -652,21 +652,18 @@ export default function InterviewCoreJavaQuestionsView({
             </div>
 
             <div className="flex items-center gap-2 md:gap-3 flex-wrap justify-end shrink-0">
-              <div className="relative hidden md:block">
-                <Search
-                  size={14}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 z-10"
-                  aria-hidden="true"
-                />
-                <Input
+              <div className="hidden md:block">
+                <SearchInput
                   ref={searchInputRef}
-                  type="search"
+                  size="default"
+                  shape="pill"
                   role="searchbox"
-                  placeholder="Search questions… ( / )"
+                  placeholder="Search questions…"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onValueChange={setSearchQuery}
                   aria-label="Search Java interview questions"
-                  className="cjq-input pl-9 pr-3 py-1.5 h-9 text-sm border rounded-full w-48 lg:w-64"
+                  shortcut="/"
+                  containerClassName="w-48 lg:w-64"
                 />
               </div>
 
@@ -735,20 +732,15 @@ export default function InterviewCoreJavaQuestionsView({
       </header>
 
       <div className="cjq-toolbar-divider shrink-0 px-4 md:px-6 border-b">
-        <div className="relative md:hidden py-3">
-          <Search
-            size={14}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 z-10"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
+        <div className="md:hidden py-3">
+          <SearchInput
+            size="default"
+            shape="pill"
             role="searchbox"
             placeholder="Search questions…"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onValueChange={setSearchQuery}
             aria-label="Search Java interview questions"
-            className="cjq-input pl-9 pr-3 py-2 text-sm border rounded-full w-full"
           />
         </div>
 
