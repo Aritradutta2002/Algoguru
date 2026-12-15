@@ -7,17 +7,35 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  Blocks,
   BookOpen,
   Check,
   ChevronRight,
   ChevronUp,
   Code2,
+  Coffee,
+  Cog,
+  Dna,
   FileText,
+  Hash,
+  KeyRound,
+  LayoutGrid,
+  LibraryBig,
   Network,
+  Package,
   PanelLeftOpen,
+  Repeat,
   Search,
+  Shapes,
+  Sparkles,
   StickyNote,
+  TriangleAlert,
+  Type,
+  Waves,
+  Workflow,
+  Wrench,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -300,6 +318,126 @@ function areQuestionCardsEqual(
 }
 
 const QuestionCard = memo(_QuestionCard, areQuestionCardsEqual);
+
+/* Lucide glyphs for the Topics index, keyed by topic id. The sidebar renders
+   these instead of each topic's emoji marker so the list matches the rest of
+   the reader chrome; the emoji in the data stays for question rows. */
+const TOPIC_NAV_ICONS: Record<string, LucideIcon> = {
+  "java-platform": Coffee,
+  "wrapper-classes": Package,
+  strings: Type,
+  "oop-basics": Blocks,
+  "advanced-oop": Shapes,
+  modifiers: KeyRound,
+  "conditions-loops": Repeat,
+  "exception-handling": TriangleAlert,
+  miscellaneous: Wrench,
+  collections: LibraryBig,
+  "advanced-collections": Cog,
+  generics: Dna,
+  multithreading: Workflow,
+  "functional-streams": Waves,
+  "new-features": Sparkles,
+};
+
+/**
+ * The Topics index used by both the desktop sidebar and the mobile sheet.
+ * Counts and progress tracks appear only once a topic has been started, and
+ * a completed topic swaps its glyph for a check — an untouched list stays a
+ * calm index of links. Clicking the active topic clears the filter.
+ */
+function TopicNavList({
+  selectedTopic,
+  doneMap,
+  onSelect,
+}: {
+  selectedTopic: string | null;
+  doneMap: Record<string, boolean>;
+  onSelect: (topicId: string | null) => void;
+}) {
+  const navRef = useRef<HTMLElement>(null);
+
+  // On desktop the sidebar is fixed while the questions scroll (and scrolls
+  // internally on short viewports) — keep the active topic in view when the
+  // page loads deep-linked to a topic further down the list.
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      !window.matchMedia?.("(min-width: 1024px)").matches
+    ) {
+      return;
+    }
+    navRef.current
+      ?.querySelector<HTMLElement>('[aria-pressed="true"]')
+      ?.scrollIntoView?.({ block: "nearest" });
+  }, [selectedTopic]);
+
+  return (
+    <nav ref={navRef} className="cjq-side-list" aria-label="Core Java topics">
+      <Button
+        variant="bare"
+        size="bare"
+        type="button"
+        onClick={() => onSelect(null)}
+        aria-pressed={!selectedTopic}
+        className="cjq-side-link"
+      >
+        <span className="cjq-side-link-row">
+          <span className="cjq-side-link-chip" aria-hidden="true">
+            <LayoutGrid size={15} strokeWidth={1.8} />
+          </span>
+          <span className="cjq-side-link-title">All Topics</span>
+        </span>
+      </Button>
+      {coreJavaInterviewTopics.map((topic) => {
+        const topicDone = topic.questions.filter((q) => doneMap[q.id]).length;
+        const topicTotal = topic.questions.length;
+        const pct =
+          topicTotal > 0 ? Math.round((topicDone / topicTotal) * 100) : 0;
+        const isActive = selectedTopic === topic.id;
+        const isComplete = topicTotal > 0 && topicDone === topicTotal;
+        const Icon = TOPIC_NAV_ICONS[topic.id] ?? Hash;
+        return (
+          <Button
+            variant="bare"
+            size="bare"
+            key={topic.id}
+            type="button"
+            onClick={() => onSelect(isActive ? null : topic.id)}
+            aria-pressed={isActive}
+            className={`cjq-side-link${isComplete ? " cjq-side-link--complete" : ""}`}
+          >
+            <span className="cjq-side-link-row">
+              <span className="cjq-side-link-chip" aria-hidden="true">
+                {isComplete ? (
+                  <Check size={14} strokeWidth={2.4} />
+                ) : (
+                  <Icon size={15} strokeWidth={1.8} />
+                )}
+              </span>
+              <span className="cjq-side-link-title" title={topic.title}>
+                {topic.title}
+              </span>
+              {topicDone > 0 && (
+                <span className="cjq-side-link-num">
+                  {topicDone}/{topicTotal}
+                </span>
+              )}
+            </span>
+            {pct > 0 && !isComplete && (
+              <span className="cjq-side-progress">
+                <span
+                  className="cjq-side-progress-fill"
+                  style={{ width: `${pct}%` }}
+                />
+              </span>
+            )}
+          </Button>
+        );
+      })}
+    </nav>
+  );
+}
 
 export default function InterviewCoreJavaQuestionsView({
   language: languageProp,
@@ -776,67 +914,20 @@ export default function InterviewCoreJavaQuestionsView({
       </div>
 
       <div className="flex-1 flex relative" style={{ minHeight: 0 }}>
-        <aside className="cjq-side cjq-toolbar-divider hidden lg:block w-[240px] xl:w-[268px] shrink-0">
-          <ScrollArea className="sticky top-0 h-[calc(100vh-64px)]">
-            <div className="p-4 xl:px-5">
-              <div className="cjq-side-head">
-                <span>Topics</span>
-                <span className="cjq-side-count">
-                  {doneCount}/{totalQuestions}
-                </span>
-              </div>
-
-              <Button variant="bare" size="bare"
-                type="button"
-                onClick={() => handleTopicClick(null)}
-                aria-pressed={!selectedTopic}
-                className="cjq-side-link"
-              >
-                <div className="cjq-side-link-row">
-                  <span aria-hidden="true">📚</span>
-                  <span className="cjq-side-link-title">All Topics</span>
-                </div>
-              </Button>
-
-              <div>
-                {coreJavaInterviewTopics.map((topic) => {
-                  const topicDone = topic.questions.filter((q) => doneMap[q.id]).length;
-                  const topicTotal = topic.questions.length;
-                  const pct =
-                    topicTotal > 0 ? Math.round((topicDone / topicTotal) * 100) : 0;
-                  const isActive = selectedTopic === topic.id;
-
-                  return (
-                    <Button variant="bare" size="bare"
-                      key={topic.id}
-                      type="button"
-                      onClick={() => handleTopicClick(isActive ? null : topic.id)}
-                      aria-pressed={isActive}
-                      className="cjq-side-link"
-                    >
-                      <div className="cjq-side-link-row">
-                        <span className="shrink-0" aria-hidden="true">
-                          {topic.icon}
-                        </span>
-                        <span className="cjq-side-link-title">{topic.title}</span>
-                        <span className="cjq-side-link-num">
-                          {topicDone}/{topicTotal}
-                        </span>
-                      </div>
-                      <div className="cjq-side-progress">
-                        <div
-                          className={`cjq-side-progress-fill ${
-                            pct === 100 ? "cjq-side-progress-fill--complete" : ""
-                          }`}
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                    </Button>
-                  );
-                })}
-              </div>
-            </div>
-          </ScrollArea>
+        <aside className="cjq-side cjq-toolbar-divider hidden lg:flex w-[240px] xl:w-[268px] shrink-0 flex-col">
+          <div className="cjq-side-head px-4 xl:px-5 pt-4">
+            <span>Topics</span>
+            <span className="cjq-side-count">
+              {doneCount}/{totalQuestions}
+            </span>
+          </div>
+          <div className="cjq-side-scroll px-4 xl:px-5 pb-4">
+            <TopicNavList
+              selectedTopic={selectedTopic}
+              doneMap={doneMap}
+              onSelect={handleTopicClick}
+            />
+          </div>
         </aside>
 
         <main className="flex-1 min-w-0">
@@ -952,58 +1043,14 @@ export default function InterviewCoreJavaQuestionsView({
 
           <ScrollArea className="min-h-0 flex-1">
             <div className="p-4">
-              <Button variant="bare" size="bare"
-                type="button"
-                onClick={() => {
-                  handleTopicClick(null);
+              <TopicNavList
+                selectedTopic={selectedTopic}
+                doneMap={doneMap}
+                onSelect={(topicId) => {
+                  handleTopicClick(topicId);
                   setTopicSidebarOpen(false);
                 }}
-                aria-pressed={!selectedTopic}
-                className="cjq-side-link"
-              >
-                <div className="cjq-side-link-row">
-                  <span aria-hidden="true">📚</span>
-                  <span className="cjq-side-link-title">All Topics</span>
-                </div>
-              </Button>
-
-              {coreJavaInterviewTopics.map((topic) => {
-                const topicDone = topic.questions.filter((q) => doneMap[q.id]).length;
-                const topicTotal = topic.questions.length;
-                const pct =
-                  topicTotal > 0 ? Math.round((topicDone / topicTotal) * 100) : 0;
-                const isActive = selectedTopic === topic.id;
-                return (
-                  <Button variant="bare" size="bare"
-                    key={topic.id}
-                    type="button"
-                    onClick={() => {
-                      handleTopicClick(topic.id);
-                      setTopicSidebarOpen(false);
-                    }}
-                    aria-pressed={isActive}
-                    className="cjq-side-link"
-                  >
-                    <div className="cjq-side-link-row">
-                      <span className="shrink-0" aria-hidden="true">
-                        {topic.icon}
-                      </span>
-                      <span className="cjq-side-link-title">{topic.title}</span>
-                      <span className="cjq-side-link-num">
-                        {topicDone}/{topicTotal}
-                      </span>
-                    </div>
-                    <div className="cjq-side-progress">
-                      <div
-                        className={`cjq-side-progress-fill ${
-                          pct === 100 ? "cjq-side-progress-fill--complete" : ""
-                        }`}
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                  </Button>
-                );
-              })}
+              />
             </div>
           </ScrollArea>
         </SheetContent>

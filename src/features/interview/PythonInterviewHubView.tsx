@@ -19,6 +19,7 @@ const LEARNING_PATHS: LanguageLearningPath[] = [
     title: "Python Q&A",
     subtitle: "Theory, code & interview-ready answers",
     icon: BrainCircuit,
+    accent: "#4f8ff7",
     route: "/interview/python/language-questions",
   },
   {
@@ -26,6 +27,8 @@ const LEARNING_PATHS: LanguageLearningPath[] = [
     title: "Data Structure",
     subtitle: "DSA patterns used in Python rounds",
     icon: Target,
+    accent: "#a78bfa",
+    meta: "DSA pattern drills",
     route: "/interview/python/data-structure",
   },
   {
@@ -33,6 +36,8 @@ const LEARNING_PATHS: LanguageLearningPath[] = [
     title: "System Design",
     subtitle: "Scalable system thinking",
     icon: Layers,
+    accent: "#22d3ee",
+    meta: "Architecture thinking",
     route: "/interview/python/system-design",
   },
   {
@@ -40,6 +45,8 @@ const LEARNING_PATHS: LanguageLearningPath[] = [
     title: "SQL Questions",
     subtitle: "Interview SQL concepts & patterns",
     icon: Flame,
+    accent: "#fbbf24",
+    meta: "Query patterns",
     route: "/interview/python/sql-structure",
   },
 ];

@@ -18,6 +18,7 @@ const LEARNING_PATHS: LanguageLearningPath[] = [
     title: "C++ Q&A",
     subtitle: "Theory, code & interview-ready answers",
     icon: Code2,
+    accent: "#4f8ff7",
     route: "/interview/cpp/language-questions",
   },
   {
@@ -25,6 +26,8 @@ const LEARNING_PATHS: LanguageLearningPath[] = [
     title: "Data Structure",
     subtitle: "DSA patterns used in C++ rounds",
     icon: Target,
+    accent: "#34d399",
+    meta: "DSA pattern drills",
     route: "/interview/cpp/data-structure",
   },
   {
@@ -32,6 +35,8 @@ const LEARNING_PATHS: LanguageLearningPath[] = [
     title: "System Design",
     subtitle: "Scalable system thinking",
     icon: Layers,
+    accent: "#22d3ee",
+    meta: "Architecture thinking",
     route: "/interview/cpp/system-design",
   },
   {
@@ -39,6 +44,8 @@ const LEARNING_PATHS: LanguageLearningPath[] = [
     title: "SQL Questions",
     subtitle: "Interview SQL concepts & patterns",
     icon: Flame,
+    accent: "#fbbf24",
+    meta: "Query patterns",
     route: "/interview/cpp/sql-structure",
   },
 ];

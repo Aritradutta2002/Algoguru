@@ -2588,6 +2588,10 @@
 /* ── Page shell ────────────────────────────────────────────────────── */
 .cjq-w3.cjq-list-root {
   background: hsl(var(--reader-page));
+  /* Height of the sticky reader bar (py-3 + 36px row + 2px progress +
+     1px border). The Topics sidebar sticks at this offset so it stays
+     fixed below the bar while the questions scroll. */
+  --cjq-sticky-offset: 63px;
 }
 
 .cjq-w3 .cjq-reader-bar {
@@ -2701,14 +2705,44 @@
 }
 
 /* ── Sidebar: a plain index of links ───────────────────────────────── */
+/* Fixed while the questions scroll: sticks below the reader bar within the
+   shell's scroll viewport (100dvh minus the 4rem app header and the reader
+   bar), and scrolls internally when the viewport is too short for the list. */
 .cjq-w3 .cjq-side {
   background: hsl(var(--reader-page));
   border-right: 1px solid hsl(var(--reader-border));
+  position: sticky;
+  top: var(--cjq-sticky-offset, 63px);
+  height: calc(100vh - 4rem - var(--cjq-sticky-offset, 63px));
+  height: calc(100dvh - 4rem - var(--cjq-sticky-offset, 63px));
+  align-self: flex-start;
+}
+
+.cjq-w3 .cjq-side-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--reader-border)) transparent;
+}
+
+.cjq-w3 .cjq-side-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cjq-w3 .cjq-side-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--reader-border));
+  border-radius: 999px;
+}
+
+.cjq-w3 .cjq-side-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .cjq-w3 .cjq-side-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   font-family: var(--reader-code-font);
@@ -2717,17 +2751,33 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: hsl(var(--reader-note));
-  padding-bottom: 0.6rem;
+  padding-bottom: 0.75rem;
   border-bottom: 1px solid hsl(var(--reader-border));
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .cjq-w3 .cjq-side-count {
   font-family: var(--reader-code-font);
   font-size: 0.6875rem;
-  color: hsl(var(--reader-note) / 0.8);
+  font-weight: 500;
+  color: hsl(var(--reader-note));
   letter-spacing: 0;
   text-transform: none;
+  font-variant-numeric: tabular-nums;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: hsl(var(--reader-border) / 0.45);
+}
+
+.cjq-w3 .cjq-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* "All Topics" sits apart from the topic index below it. */
+.cjq-w3 .cjq-side-link:first-child {
+  margin-bottom: 0.375rem;
 }
 
 .cjq-w3 .cjq-side-link {
@@ -2738,30 +2788,71 @@
   font-size: 0.875rem;
   line-height: 1.45;
   color: hsl(var(--reader-note));
-  padding: 0.45rem 0.5rem 0.45rem 0.65rem;
-  border-left: 2px solid transparent;
-  border-radius: 0 0.3125rem 0.3125rem 0;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.625rem;
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
   text-wrap: pretty;
 }
 
 .cjq-w3 .cjq-side-link:hover {
   color: hsl(var(--reader-heading));
-  background: hsl(var(--reader-accent) / 0.07);
-  border-left-color: hsl(var(--reader-accent) / 0.4);
+  background: hsl(var(--reader-accent) / 0.06);
+}
+
+.cjq-w3 .cjq-side-link:focus-visible {
+  outline: 2px solid hsl(var(--reader-accent) / 0.7);
+  outline-offset: 1px;
 }
 
 .cjq-w3 .cjq-side-link[aria-pressed="true"] {
-  color: hsl(var(--reader-accent));
+  color: hsl(var(--reader-heading));
   font-weight: 600;
   background: hsl(var(--reader-accent) / 0.1);
-  border-left-color: hsl(var(--reader-accent));
+  box-shadow: inset 0 0 0 1px hsl(var(--reader-accent) / 0.28);
 }
 
 .cjq-w3 .cjq-side-link-row {
   display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+/* Icon chip: a fixed tile so every glyph — and the title column after it —
+   lines up regardless of the icon's intrinsic width. */
+.cjq-w3 .cjq-side-link-chip {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: hsl(var(--reader-border) / 0.4);
+  color: hsl(var(--reader-note));
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cjq-w3 .cjq-side-link-chip svg {
+  display: block;
+}
+
+.cjq-w3 .cjq-side-link:hover .cjq-side-link-chip {
+  background: hsl(var(--reader-accent) / 0.14);
+  color: hsl(var(--reader-accent));
+}
+
+.cjq-w3 .cjq-side-link[aria-pressed="true"] .cjq-side-link-chip {
+  background: hsl(var(--reader-accent) / 0.18);
+  color: hsl(var(--reader-accent));
+}
+
+/* Completed topics: the chip turns into a success check. */
+.cjq-w3 .cjq-side-link--complete .cjq-side-link-chip {
+  background: hsl(var(--success) / 0.15);
+  color: hsl(var(--success));
+}
+
+.cjq-w3 .cjq-side-link--complete .cjq-side-link-title {
+  color: hsl(var(--reader-heading) / 0.85);
 }
 
 .cjq-w3 .cjq-side-link-title {
@@ -2775,7 +2866,7 @@
 .cjq-w3 .cjq-side-link-num {
   font-family: var(--reader-code-font);
   font-size: 0.6875rem;
-  color: hsl(var(--reader-note) / 0.7);
+  color: hsl(var(--reader-note) / 0.75);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
@@ -2784,23 +2875,36 @@
   color: hsl(var(--reader-accent));
 }
 
+.cjq-w3 .cjq-side-link--complete .cjq-side-link-num {
+  color: hsl(var(--success));
+}
+
 .cjq-w3 .cjq-side-progress {
-  height: 2px;
-  margin: 0.3rem 0 0.35rem 0.65rem;
+  display: block;
+  height: 3px;
+  /* Indent to the title column (chip + row gap) so the track reads as part
+     of the row, not a full-width rule under it. Only rendered while a topic
+     is in progress — empty and completed topics show no bar. */
+  margin: 0.4rem 0.15rem 0.15rem 2.375rem;
   border-radius: 999px;
-  background: hsl(var(--reader-border));
+  background: hsl(var(--reader-border) / 0.6);
   overflow: hidden;
 }
 
 .cjq-w3 .cjq-side-progress-fill {
+  display: block;
   height: 100%;
   border-radius: 999px;
   background: hsl(var(--reader-accent));
   transition: width 0.4s ease;
 }
 
-.cjq-w3 .cjq-side-progress-fill--complete {
-  background: hsl(var(--success));
+@media (prefers-reduced-motion: reduce) {
+  .cjq-w3 .cjq-side-link,
+  .cjq-w3 .cjq-side-link-chip,
+  .cjq-w3 .cjq-side-progress-fill {
+    transition: none;
+  }
 }
 
 /* ── Section heading: dotted rule, print style ─────────────────────── */

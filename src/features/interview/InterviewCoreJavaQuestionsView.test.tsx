@@ -317,6 +317,21 @@ describe("InterviewCoreJavaQuestionsView mobile topics Sheet", () => {
     expect(javaPlatform.querySelector(".cjq-side-progress-fill")).toHaveStyle({
       width: "17%",
     });
+    // Untouched topics render no progress track — an empty 0% track reads
+    // as a stray ruled line under every row in the Topics sidebar.
+    expect(
+      drawer
+        .getByRole("button", { name: /Wrapper Classes/ })
+        .querySelector(".cjq-side-progress"),
+    ).not.toBeInTheDocument();
+
+    // The desktop sidebar is a fixed column beside the scrolling questions:
+    // its head stays put and only the list area scrolls internally.
+    const aside = document.querySelector("aside.cjq-side");
+    expect(aside?.querySelector(".cjq-side-head")).toBeInTheDocument();
+    expect(
+      aside?.querySelector(".cjq-side-scroll .cjq-side-list"),
+    ).toBeInTheDocument();
   });
 
   it("selects a topic, updates its query, closes the Sheet, and restores focus", async () => {
