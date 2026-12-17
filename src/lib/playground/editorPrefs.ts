@@ -16,6 +16,10 @@ export const DEFAULT_EXTRA_EDITOR_OPTIONS: ExtraEditorOptions = {
 
 const LOCAL_KEY = "algoguru.playground.editor_options";
 
+export function getUserEditorOptionsKey(userId: string): string {
+  return `${LOCAL_KEY}:${userId}`;
+}
+
 export function parseExtraEditorOptions(value: unknown): ExtraEditorOptions {
   if (!value || typeof value !== "object") {
     return { ...DEFAULT_EXTRA_EDITOR_OPTIONS };
@@ -42,9 +46,9 @@ export function parseExtraEditorOptions(value: unknown): ExtraEditorOptions {
   };
 }
 
-export function loadLocalEditorOptions(): ExtraEditorOptions {
+export function loadLocalEditorOptions(storageKey: string = LOCAL_KEY): ExtraEditorOptions {
   try {
-    const raw = localStorage.getItem(LOCAL_KEY);
+    const raw = localStorage.getItem(storageKey);
     if (!raw) return { ...DEFAULT_EXTRA_EDITOR_OPTIONS };
     return parseExtraEditorOptions(JSON.parse(raw));
   } catch {
@@ -52,9 +56,12 @@ export function loadLocalEditorOptions(): ExtraEditorOptions {
   }
 }
 
-export function saveLocalEditorOptions(options: ExtraEditorOptions) {
+export function saveLocalEditorOptions(
+  options: ExtraEditorOptions,
+  storageKey: string = LOCAL_KEY,
+) {
   try {
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(options));
+    localStorage.setItem(storageKey, JSON.stringify(options));
   } catch {
     /* ignore quota / private mode */
   }

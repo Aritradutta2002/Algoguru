@@ -1058,6 +1058,110 @@ describe("PlaygroundWorkspace cloud persistence", () => {
     }, { timeout: 2000 });
   });
 
+  it("retries without editor_options and succeeds when playground_preferences lacks editor_options column", async () => {
+    authHarness.user = { id: "user-1" };
+    const tables = mockSupabaseTables([]);
+    renderWorkspace();
+    await waitFor(() => {
+      expect(tables.playground_preferences.execute).toHaveBeenCalledTimes(1);
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    const dialog = await screen.findByRole("dialog", { name: "Settings" });
+    tables.playground_preferences.execute.mockClear();
+    tables.playground_preferences.upsert.mockClear();
+
+    tables.playground_preferences.execute
+      .mockResolvedValueOnce({
+        data: null,
+        error: {
+          code: "42703",
+          details: null,
+          hint: null,
+          message: "column playground_preferences.editor_options does not exist",
+          name: "PostgrestError",
+        },
+      })
+      .mockResolvedValueOnce({ data: null, error: null });
+
+    fireEvent.click(within(dialog).getByRole("switch", {
+      name: "Relative line numbers",
+    }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close settings" }));
+
+    await waitFor(() => {
+      expect(tables.playground_preferences.execute).toHaveBeenCalledTimes(2);
+    });
+
+    expect(tables.playground_preferences.upsert).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({
+        user_id: "user-1",
+        relative_lines: true,
+        editor_options: expect.any(Object),
+      }),
+    );
+    expect(tables.playground_preferences.upsert.mock.calls[1][0]).toEqual({
+      user_id: "user-1",
+      theme: "auto",
+      font_size: 14,
+      tab_size: 4,
+      relative_lines: true,
+      ask_guru_on_selection: true,
+    });
+    expect(toastHarness.toast).not.toHaveBeenCalledWith(
+      expect.objectContaining({ variant: "destructive" }),
+    );
+    expect(localStorage.getItem("algoguru.playground.editor_options")).toBeNull();
+    expect(
+      JSON.parse(
+        localStorage.getItem("algoguru.playground.editor_options:user-1") || "{}",
+      ),
+    ).toEqual(expect.objectContaining({ minimap: true, wordWrap: true }));
+
+    // Subsequent saves omit editor_options immediately without a failing retry.
+    tables.playground_preferences.execute.mockClear();
+    tables.playground_preferences.upsert.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    const dialog2 = await screen.findByRole("dialog", { name: "Settings" });
+    fireEvent.click(within(dialog2).getByRole("switch", {
+      name: "Relative line numbers",
+    }));
+    fireEvent.click(within(dialog2).getByRole("button", { name: "Close settings" }));
+
+    await waitFor(() => {
+      expect(tables.playground_preferences.execute).toHaveBeenCalledTimes(1);
+    });
+    expect(
+      "editor_options" in tables.playground_preferences.upsert.mock.calls[0][0],
+    ).toBe(false);
+  });
+
+  it("does not schedule an unnecessary preference upsert after initial load", async () => {
+    authHarness.user = { id: "user-1" };
+    const tables = mockSupabaseTables([]);
+    tables.playground_preferences.execute.mockResolvedValueOnce({
+      data: {
+        theme: "auto",
+        font_size: 14,
+        tab_size: 4,
+        relative_lines: false,
+        ask_guru_on_selection: true,
+      },
+      error: null,
+    });
+    renderWorkspace();
+    await waitFor(() => {
+      expect(tables.playground_preferences.execute).toHaveBeenCalledTimes(1);
+    });
+
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 1100));
+    });
+
+    expect(tables.playground_preferences.upsert).not.toHaveBeenCalled();
+  });
+
   it.each(["built-in", "saved"])(
     "keeps the %s template editor and local state unchanged when its update fails",
     async (kind) => {

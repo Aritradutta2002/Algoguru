@@ -68,6 +68,7 @@ import { extractExpectedOutputs } from "@/lib/extractExpectedOutputs";
 import {
   DEFAULT_EXTRA_EDITOR_OPTIONS,
   buildMonacoEditorOptions,
+  getUserEditorOptionsKey,
   loadLocalEditorOptions,
   parseExtraEditorOptions,
   saveLocalEditorOptions,
@@ -194,6 +195,32 @@ interface CloudPreferences {
   relative_lines: boolean;
   ask_guru_on_selection: boolean;
   editor_options: ExtraEditorOptions;
+}
+
+/**
+ * Detects Postgres 42703 / PostgREST PGRST204 when the DB schema does not yet
+ * include `playground_preferences.editor_options` so core preferences still save.
+ */
+function isMissingEditorOptionsColumnError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const record = error as {
+    code?: unknown;
+    message?: unknown;
+    details?: unknown;
+    hint?: unknown;
+  };
+  const code = typeof record.code === "string" ? record.code.toUpperCase() : "";
+  const text = [record.message, record.details, record.hint]
+    .filter((part): part is string => typeof part === "string")
+    .join(" ")
+    .toLowerCase();
+  if (!text.includes("editor_options")) return false;
+  return (
+    code === "42703" ||
+    code === "PGRST204" ||
+    text.includes("does not exist") ||
+    text.includes("could not find")
+  );
 }
 
 /** Verdict shown in the LeetCode-style result header. */
@@ -1323,6 +1350,8 @@ function PlaygroundWorkspaceContent({
   const workspaceLoadedRef = useRef(false);
   const preferenceSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const preferenceWriteQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const supportsEditorOptionsColumnRef = useRef(true);
+  const lastSyncedPrefKeyRef = useRef<string | null>(null);
   const workspaceWriteQueueRef = useRef<Promise<void>>(Promise.resolve());
   const workspaceRevisionRef = useRef(0);
 
@@ -1364,10 +1393,30 @@ function PlaygroundWorkspaceContent({
     }
   }, [toast]);
 
+  const preferencesSnapshot = useMemo<CloudPreferences>(() => ({
+    theme: themeChoice,
+    font_size: editorFontSize,
+    tab_size: editorTabSize,
+    relative_lines: relativeLineNumbers,
+    ask_guru_on_selection: askGuruOnSelection,
+    editor_options: { ...extraEditorOptions },
+  }), [
+    themeChoice,
+    editorFontSize,
+    editorTabSize,
+    relativeLineNumbers,
+    askGuruOnSelection,
+    extraEditorOptions,
+  ]);
+  const preferencesSnapshotRef = useRef(preferencesSnapshot);
+  preferencesSnapshotRef.current = preferencesSnapshot;
+
   // Load preferences from DB (logged-in only).
   useEffect(() => {
     let cancelled = false;
     setCloudPrefsLoaded(false);
+    supportsEditorOptionsColumnRef.current = true;
+    lastSyncedPrefKeyRef.current = null;
 
     if (!user) return;
 
@@ -1388,19 +1437,53 @@ function PlaygroundWorkspaceContent({
         }
 
         if (data) {
-          if (isValidThemeChoice(data.theme)) {
-            setThemeChoice(
-              data.theme === LEGACY_DEFAULT_THEME ? THEME_AUTO : data.theme,
-            );
-          }
-          if (Number.isFinite(data.font_size)) setEditorFontSize(data.font_size);
-          if ([2, 4, 8].includes(data.tab_size)) setEditorTabSize(data.tab_size);
-          setRelativeLineNumbers(Boolean(data.relative_lines));
-          setAskGuruOnSelection(Boolean(data.ask_guru_on_selection));
-          const extras = parseExtraEditorOptions(
-            (data as { editor_options?: unknown }).editor_options,
+          const current = preferencesSnapshotRef.current;
+          const resolvedTheme = isValidThemeChoice(data.theme)
+            ? data.theme === LEGACY_DEFAULT_THEME
+              ? THEME_AUTO
+              : data.theme
+            : current.theme;
+          const resolvedFontSize = Number.isFinite(data.font_size)
+            ? data.font_size
+            : current.font_size;
+          const resolvedTabSize = [2, 4, 8].includes(data.tab_size)
+            ? data.tab_size
+            : current.tab_size;
+          const resolvedRelativeLines = Boolean(data.relative_lines);
+          const resolvedAskGuru = Boolean(data.ask_guru_on_selection);
+          const hasEditorOptionsColumn = Object.prototype.hasOwnProperty.call(
+            data,
+            "editor_options",
           );
-          setExtraEditorOptions(extras);
+          supportsEditorOptionsColumnRef.current = hasEditorOptionsColumn;
+          const resolvedExtras = hasEditorOptionsColumn
+            ? parseExtraEditorOptions(
+                (data as { editor_options?: unknown }).editor_options,
+              )
+            : loadLocalEditorOptions(getUserEditorOptionsKey(user.id));
+
+          setThemeChoice(resolvedTheme);
+          setEditorFontSize(resolvedFontSize);
+          setEditorTabSize(resolvedTabSize);
+          setRelativeLineNumbers(resolvedRelativeLines);
+          setAskGuruOnSelection(resolvedAskGuru);
+          setExtraEditorOptions(resolvedExtras);
+
+          lastSyncedPrefKeyRef.current =
+            data.theme === LEGACY_DEFAULT_THEME
+              ? null
+              : JSON.stringify({
+                  theme: resolvedTheme,
+                  font_size: resolvedFontSize,
+                  tab_size: resolvedTabSize,
+                  relative_lines: resolvedRelativeLines,
+                  ask_guru_on_selection: resolvedAskGuru,
+                  editor_options: resolvedExtras,
+                });
+        } else {
+          lastSyncedPrefKeyRef.current = JSON.stringify(
+            preferencesSnapshotRef.current,
+          );
         }
         setCloudPrefsLoaded(true);
       } catch {
@@ -1418,22 +1501,6 @@ function PlaygroundWorkspaceContent({
     };
   }, [user, reportCloudLoadError]);
 
-  const preferencesSnapshot = useMemo<CloudPreferences>(() => ({
-    theme: themeChoice,
-    font_size: editorFontSize,
-    tab_size: editorTabSize,
-    relative_lines: relativeLineNumbers,
-    ask_guru_on_selection: askGuruOnSelection,
-    editor_options: { ...extraEditorOptions },
-  }), [
-    themeChoice,
-    editorFontSize,
-    editorTabSize,
-    relativeLineNumbers,
-    askGuruOnSelection,
-    extraEditorOptions,
-  ]);
-
   const enqueuePreferenceWrite = useCallback(
     (preferences: CloudPreferences) => {
       if (!user || !cloudPrefsLoaded || !workspaceActiveRef.current) {
@@ -1443,13 +1510,48 @@ function PlaygroundWorkspaceContent({
       const userId = user.id;
       const write = preferenceWriteQueueRef.current.then(async () => {
         if (!workspaceActiveRef.current) return;
-        await persistCloudMutation(
-          () => supabase.from("playground_preferences").upsert({
-            user_id: userId,
-            ...preferences,
-          } as any),
+        const { editor_options: extraOptions, ...corePreferences } = preferences;
+        const result = await persistCloudMutation(
+          async () => {
+            if (!supportsEditorOptionsColumnRef.current) {
+              saveLocalEditorOptions(
+                extraOptions,
+                getUserEditorOptionsKey(userId),
+              );
+              return supabase.from("playground_preferences").upsert({
+                user_id: userId,
+                ...corePreferences,
+              });
+            }
+
+            const attempt = await supabase.from("playground_preferences").upsert({
+              user_id: userId,
+              ...corePreferences,
+              editor_options: { ...extraOptions },
+            });
+
+            if (
+              attempt.error &&
+              isMissingEditorOptionsColumnError(attempt.error)
+            ) {
+              supportsEditorOptionsColumnRef.current = false;
+              saveLocalEditorOptions(
+                extraOptions,
+                getUserEditorOptionsKey(userId),
+              );
+              return supabase.from("playground_preferences").upsert({
+                user_id: userId,
+                ...corePreferences,
+              });
+            }
+
+            return attempt;
+          },
           "Could not save playground preferences. Please try again.",
         );
+        if (result) {
+          lastSyncedPrefKeyRef.current = JSON.stringify(preferences);
+        }
       });
       preferenceWriteQueueRef.current = write.catch(() => {});
       return preferenceWriteQueueRef.current;
@@ -1461,6 +1563,9 @@ function PlaygroundWorkspaceContent({
   useEffect(() => {
     if (!cloudPrefsLoaded) return;
     if (!user || !workspaceActiveRef.current) return;
+    if (JSON.stringify(preferencesSnapshot) === lastSyncedPrefKeyRef.current) {
+      return;
+    }
 
     const timer = setTimeout(() => {
       if (preferenceSaveTimerRef.current === timer) {

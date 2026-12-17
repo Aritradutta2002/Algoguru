@@ -370,6 +370,7 @@ export type Database = {
       playground_preferences: {
         Row: {
           ask_guru_on_selection: boolean
+          editor_options?: Json
           font_size: number
           relative_lines: boolean
           tab_size: number
@@ -379,6 +380,7 @@ export type Database = {
         }
         Insert: {
           ask_guru_on_selection?: boolean
+          editor_options?: Json
           font_size?: number
           relative_lines?: boolean
           tab_size?: number
@@ -388,6 +390,7 @@ export type Database = {
         }
         Update: {
           ask_guru_on_selection?: boolean
+          editor_options?: Json
           font_size?: number
           relative_lines?: boolean
           tab_size?: number
