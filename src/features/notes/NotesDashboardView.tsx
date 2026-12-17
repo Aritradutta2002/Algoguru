@@ -6,8 +6,11 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { coreJavaInterviewTopics } from "@/data/coreJavaInterviewData";
+import { FRONTEND_TRACKS } from "@/data/frontend/tracks";
+import { getFrontendQuestionDetailPath } from "@/data/frontendInterviewMetadata";
 import { practiceData } from "@/data/practiceData";
 import { systemDesignTopics } from "@/data/systemDesignInterviewData";
+import { getFrontendQuestionById } from "@/lib/frontendQuestionIndex";
 import { toast } from "@/hooks/use-toast";
 import {
   Loader2,
@@ -210,6 +213,24 @@ export function NotesDashboardView() {
           sourceLabel: "System Design",
           contextPath: "/interview/java/system-design",
           contextCta: "View Context",
+        };
+      }
+
+      if (entry.source === "core-java" && entry.questionId.startsWith("fe:")) {
+        const frontendId = entry.questionId.slice(3);
+        const frontendEntry = getFrontendQuestionById(frontendId);
+        const trackTitle =
+          FRONTEND_TRACKS.find((track) => track.id === frontendEntry?.trackId)?.title ??
+          "Frontend";
+        return {
+          title: frontendEntry?.question.question ?? frontendId,
+          topic: frontendEntry ? `${trackTitle} — ${frontendEntry.topic.title}` : "Frontend",
+          topicTag: frontendEntry ? `${trackTitle} · ${frontendEntry.topic.title}` : "Frontend",
+          sourceLabel: "Frontend",
+          contextPath: frontendEntry
+            ? getFrontendQuestionDetailPath(frontendEntry.question)
+            : "/interview/frontend",
+          contextCta: "View Question",
         };
       }
 
@@ -458,7 +479,9 @@ export function NotesDashboardView() {
     if (filterTopic === "practice") {
       result = result.filter((n) => n.source === "practice");
     } else if (filterTopic === "core-java") {
-      result = result.filter((n) => n.source === "core-java");
+      result = result.filter((n) => n.source === "core-java" && !n.questionId.includes(":"));
+    } else if (filterTopic === "frontend") {
+      result = result.filter((n) => n.source === "core-java" && n.questionId.startsWith("fe:"));
     } else if (filterTopic === "system-design") {
       result = result.filter((n) => n.source === "system-design");
     } else if (filterTopic !== "all") {
@@ -805,6 +828,7 @@ export function NotesDashboardView() {
                 <SelectItem value="all">All notes</SelectItem>
                 <SelectItem value="practice">Practice</SelectItem>
                 <SelectItem value="core-java">Interview (Core Java)</SelectItem>
+                <SelectItem value="frontend">Interview (Frontend)</SelectItem>
                 <SelectItem value="system-design">Interview (System Design)</SelectItem>
                 {coreJavaInterviewTopics.map((t) => (
                   <SelectItem key={t.id} value={t.id}>

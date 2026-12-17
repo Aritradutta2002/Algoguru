@@ -64,9 +64,19 @@ export interface LanguageDetailEntry {
 export interface LanguageQuestionDetailConfig {
   language?: string;
   questionSlug?: string;
-  defaultLanguageSlug: "cpp" | "python";
+  defaultLanguageSlug: string;
   languageLabel: string;
   codeLanguage: string;
+  /** Overrides the default `/interview/{language}/language-questions` list route. */
+  listPath?: string;
+  /** Optional rich answer renderer. Defaults to the shared C++/Python renderer. */
+  renderAnswer?: (answer: string) => ReactNode;
+  /** Render the question's follow-up prompts when present. */
+  showFollowUps?: boolean;
+  /** Optional parent breadcrumb segment (e.g. Frontend -> /interview/frontend). */
+  parentBreadcrumb?: { label: string; href: string };
+  /** Optional topic list for navigating all topics inside the drawer. */
+  topics?: InterviewTopic[];
   getEntryBySlug: (slug: string) => LanguageDetailEntry | undefined;
   getEntryById: (id: string) => LanguageDetailEntry | undefined;
   getAdjacent: (id: string) => {
@@ -93,6 +103,11 @@ export function LanguageQuestionDetailView({
   defaultLanguageSlug,
   languageLabel,
   codeLanguage,
+  listPath: listPathProp,
+  renderAnswer,
+  showFollowUps,
+  parentBreadcrumb,
+  topics: topicsProp,
   getEntryBySlug,
   getEntryById,
   getAdjacent,
@@ -141,11 +156,14 @@ export function LanguageQuestionDetailView({
     if (entry.question.explanation) {
       sections.push({ id: "key-takeaways", label: "Key Takeaways" });
     }
+    if (showFollowUps && entry.question.followUpQuestions?.length) {
+      sections.push({ id: "follow-up-questions", label: "Follow-up Questions" });
+    }
     if (entry.meta.relatedQuestionIds?.length) {
       sections.push({ id: "related-questions", label: "Related Questions" });
     }
     return sections;
-  }, [entry, hasVisualization]);
+  }, [entry, hasVisualization, showFollowUps]);
 
   const activeSection = useOnThisPage({ sections: tocSections });
 
@@ -187,7 +205,8 @@ export function LanguageQuestionDetailView({
   );
 
   const effectiveLanguage = language ?? defaultLanguageSlug;
-  const listPath = `/interview/${effectiveLanguage}/language-questions`;
+  const listPath =
+    listPathProp ?? `/interview/${effectiveLanguage}/language-questions`;
 
   if (!entry || !question) {
     return (
@@ -208,6 +227,11 @@ export function LanguageQuestionDetailView({
     typeof window !== "undefined" ? window.location.href : getDetailPath(question);
   const quickAnswer = answerSections[0] ?? "";
   const hasDeepDive = answerSections.length > 1;
+  const sectionNumber = (id: string) =>
+    String(Math.max(1, tocSections.findIndex((s) => s.id === id) + 1)).padStart(
+      2,
+      "0",
+    );
 
   const handleDrawerOpen = () => {
     setDrawerOpen(true);
@@ -254,14 +278,14 @@ export function LanguageQuestionDetailView({
 
   return (
     <div className="cjd-page min-h-screen bg-background text-foreground">
-      <header className="cjd-sticky-bar sticky top-0 z-30 border-b bg-card/95 backdrop-blur-md">
+      <header className="cjd-sticky-bar cjq-reader-bar sticky top-0 z-30 border-b">
         <div className="max-w-[1440px] mx-auto px-4 md:px-8 flex items-center gap-3 py-2.5">
           <Link
             href={listPath}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg border border-border/40 bg-muted/30 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            className="cjq-toolbar-btn inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] max-sm:min-h-11 rounded-lg border text-xs font-semibold transition-colors"
             aria-label="Back to question list"
           >
-            <ArrowLeft size={14} />
+            <ArrowLeft size={14} aria-hidden="true" />
             <span className="hidden sm:inline">All Questions</span>
           </Link>
           <Button
@@ -270,7 +294,7 @@ export function LanguageQuestionDetailView({
             size="bare"
             type="button"
             onClick={handleDrawerOpen}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden"
+            className="cjq-toolbar-btn inline-flex h-9 w-9 max-sm:min-h-11 max-sm:min-w-11 shrink-0 items-center justify-center rounded-lg border lg:hidden transition-colors"
             aria-label="Browse all topics"
             aria-haspopup="dialog"
             aria-expanded={drawerOpen}
@@ -278,7 +302,7 @@ export function LanguageQuestionDetailView({
           >
             <List size={14} aria-hidden="true" />
           </Button>
-          <span className="font-mono text-[0.6875rem] font-semibold text-primary shrink-0">
+          <span className="font-mono text-xs font-semibold text-primary tabular-nums shrink-0">
             Q{String(entry.index + 1).padStart(2, "0")}
           </span>
           <span className="text-sm font-semibold truncate flex-1 min-w-0 hidden sm:block">
@@ -286,7 +310,7 @@ export function LanguageQuestionDetailView({
           </span>
           <div className="hidden md:flex items-center gap-2 w-32">
             <div
-              className="flex-1 h-1 rounded-full bg-muted overflow-hidden"
+              className="flex-1 h-1 rounded-full bg-border overflow-hidden"
               role="progressbar"
               aria-label="Reading progress"
               aria-valuenow={Math.round(progress * 100)}
@@ -298,7 +322,7 @@ export function LanguageQuestionDetailView({
                 style={{ width: `${Math.round(progress * 100)}%` }}
               />
             </div>
-            <span className="text-[0.625rem] font-mono text-muted-foreground">
+            <span className="text-xs font-mono text-muted-foreground tabular-nums">
               {Math.round(progress * 100)}%
             </span>
           </div>
@@ -328,17 +352,19 @@ export function LanguageQuestionDetailView({
                 {languageLabel} Interview
               </span>
             </div>
-            <Button variant="bare" size="bare"
+            <Button
+              variant="bare"
+              size="bare"
               ref={desktopOpenerRef}
               type="button"
               onClick={handleDrawerOpen}
-              className="w-full text-left px-3 py-2 rounded-lg border border-border/40 bg-muted/20 hover:bg-muted/50 transition-colors mb-2"
+              className="w-full text-left px-3 py-2 rounded-lg border border-border bg-card hover:bg-[var(--ag-tint)] hover:border-primary/35 transition-colors mb-2"
               aria-haspopup="dialog"
               aria-expanded={drawerOpen}
               aria-controls={topicsDrawerId}
             >
-              <span className="text-[0.6875rem] font-semibold text-muted-foreground flex items-center gap-1.5">
-                <List size={12} />
+              <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+                <List size={12} aria-hidden="true" />
                 Browse all topics
               </span>
             </Button>
@@ -378,24 +404,35 @@ export function LanguageQuestionDetailView({
         <main className="cjd-main min-w-0">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground mb-6 flex-wrap font-mono"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground mb-6 flex-wrap font-mono"
           >
             <Link href="/" className="hover:text-primary transition-colors">
               Home
             </Link>
             <ChevronRight size={11} aria-hidden="true" />
             <Link
-              href={`/interview/${effectiveLanguage}`}
+              href={parentBreadcrumb ? "/interview" : `/interview/${effectiveLanguage}`}
               className="hover:text-primary transition-colors"
             >
               Interview
             </Link>
+            {parentBreadcrumb && (
+              <>
+                <ChevronRight size={11} aria-hidden="true" />
+                <Link
+                  href={parentBreadcrumb.href}
+                  className="hover:text-primary transition-colors"
+                >
+                  {parentBreadcrumb.label}
+                </Link>
+              </>
+            )}
             <ChevronRight size={11} aria-hidden="true" />
             <Link href={listPath} className="hover:text-primary transition-colors">
               {languageLabel}
             </Link>
             <ChevronRight size={11} aria-hidden="true" />
-            <span className="text-foreground/80 truncate max-w-[220px]">
+            <span className="text-foreground truncate max-w-[220px]">
               {question.question}
             </span>
           </nav>
@@ -403,11 +440,11 @@ export function LanguageQuestionDetailView({
           <article className="cjd-article" aria-labelledby="question-title">
             <header className="cjd-question-header mb-8">
               <div className="flex items-center gap-2.5 flex-wrap mb-4">
-                <Badge className="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-primary/10 border border-primary/20 text-primary">
+                <Badge className="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--ag-tint)] border border-primary/25 text-primary tabular-nums">
                   Q{String(entry.index + 1).padStart(2, "0")}
                 </Badge>
-                <span className="text-[0.6875rem] font-semibold text-muted-foreground">
-                  {topic?.icon} {topic?.title}
+                <span className="text-xs font-medium text-muted-foreground inline-flex items-center gap-1">
+                  <span aria-hidden="true">{topic?.icon}</span> {topic?.title}
                 </span>
                 {meta.difficulty && <CppDifficultyBadge difficulty={meta.difficulty} />}
                 {meta.priority && <CppPriorityBadge priority={meta.priority} />}
@@ -418,7 +455,7 @@ export function LanguageQuestionDetailView({
                       <Badge
                         key={tag}
                         variant="outline"
-                        className="text-[0.625rem] font-mono text-muted-foreground/70 px-2 py-0.5 rounded-full bg-muted/40 border-border/30"
+                        className="text-xs font-mono text-muted-foreground px-2 py-0.5 rounded-full border-border"
                       >
                         {tag}
                       </Badge>
@@ -430,12 +467,12 @@ export function LanguageQuestionDetailView({
                 ref={questionHeadingRef}
                 id="question-title"
                 tabIndex={-1}
-                className="text-2xl md:text-[2rem] lg:text-[2.25rem] font-semibold tracking-tight leading-[1.25] mb-4"
+                className="cjq-detail-title text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight leading-tight mb-4"
               >
                 {question.question}
               </h1>
               {question.explanation && (
-                <p className="cjd-mental-model text-[0.9375rem] md:text-base text-muted-foreground leading-relaxed border-l-2 border-primary/50 pl-4">
+                <p className="cjd-mental-model text-sm md:text-base text-muted-foreground leading-relaxed border-l-2 border-primary/50 pl-4">
                   <span className="font-semibold text-foreground">In short: </span>
                   {question.explanation}
                 </p>
@@ -448,11 +485,17 @@ export function LanguageQuestionDetailView({
               aria-labelledby="quick-answer-heading"
             >
               <h2 id="quick-answer-heading" className="cjd-section-heading">
-                <span className="cjd-section-icon">⚡</span>
+                <span className="cjd-section-icon" aria-hidden="true">
+                  {sectionNumber("quick-answer")}
+                </span>
                 Quick Answer
               </h2>
-              <div className="cjd-surface rounded-xl p-5 md:p-6">
-                <CppQuestionAnswer answer={quickAnswer} />
+              <div className="cjd-surface rounded-[0.875rem] p-5 md:p-6">
+                {renderAnswer ? (
+                  renderAnswer(quickAnswer)
+                ) : (
+                  <CppQuestionAnswer answer={quickAnswer} />
+                )}
               </div>
             </section>
 
@@ -469,11 +512,17 @@ export function LanguageQuestionDetailView({
                 aria-labelledby="detailed-answer-heading"
               >
                 <h2 id="detailed-answer-heading" className="cjd-section-heading">
-                  <span className="cjd-section-icon">📚</span>
+                  <span className="cjd-section-icon" aria-hidden="true">
+                    {sectionNumber("detailed-answer")}
+                  </span>
                   Detailed Explanation
                 </h2>
-                <div className="cjd-surface rounded-xl p-5 md:p-6">
-                  <CppQuestionAnswer answer={answerSections.slice(1).join("\n\n")} />
+                <div className="cjd-surface rounded-[0.875rem] p-5 md:p-6">
+                  {renderAnswer ? (
+                    renderAnswer(answerSections.slice(1).join("\n\n"))
+                  ) : (
+                    <CppQuestionAnswer answer={answerSections.slice(1).join("\n\n")} />
+                  )}
                 </div>
               </section>
             )}
@@ -485,10 +534,13 @@ export function LanguageQuestionDetailView({
                 aria-labelledby="code-example-heading"
               >
                 <h2 id="code-example-heading" className="cjd-section-heading">
-                  <span className="cjd-section-icon">💻</span>
+                  <span className="cjd-section-icon" aria-hidden="true">
+                    {sectionNumber("code-example")}
+                  </span>
                   Code Example
                 </h2>
                 <CodeBlock
+                  surface="reader"
                   language={question.codeLanguage || codeLanguage}
                   code={question.code}
                   title="Example"
@@ -503,16 +555,46 @@ export function LanguageQuestionDetailView({
                 aria-labelledby="key-takeaways-heading"
               >
                 <h2 id="key-takeaways-heading" className="cjd-section-heading">
-                  <span className="cjd-section-icon">🧠</span>
+                  <span className="cjd-section-icon" aria-hidden="true">
+                    {sectionNumber("key-takeaways")}
+                  </span>
                   Key Takeaways
                 </h2>
-                <div className="cjd-surface rounded-xl p-5 md:p-6">
-                  <p className="text-[0.9375rem] leading-[1.8] text-foreground/90">
+                <div className="cjd-surface rounded-[0.875rem] p-5 md:p-6">
+                  <p className="text-sm md:text-base leading-relaxed text-foreground/90 max-w-[68ch]">
                     {question.explanation}
                   </p>
                 </div>
               </section>
             )}
+
+            {showFollowUps && question.followUpQuestions?.length ? (
+              <section
+                id="follow-up-questions"
+                className="cjd-section scroll-mt-36"
+                aria-labelledby="follow-up-questions-heading"
+              >
+                <h2 id="follow-up-questions-heading" className="cjd-section-heading">
+                  <span className="cjd-section-icon" aria-hidden="true">
+                    {sectionNumber("follow-up-questions")}
+                  </span>
+                  Follow-up Questions
+                </h2>
+                <div className="cjd-surface rounded-[0.875rem] p-5 md:p-6">
+                  <ul className="space-y-3">
+                    {question.followUpQuestions.map((followUp) => (
+                      <li
+                        key={followUp}
+                        className="flex items-start gap-3 text-sm md:text-base leading-relaxed text-foreground/90"
+                      >
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                        <span>{followUp}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            ) : null}
 
             {meta.relatedQuestionIds && meta.relatedQuestionIds.length > 0 && (
               <section
@@ -521,7 +603,9 @@ export function LanguageQuestionDetailView({
                 aria-labelledby="related-questions-heading"
               >
                 <h2 id="related-questions-heading" className="cjd-section-heading">
-                  <span className="cjd-section-icon">🔗</span>
+                  <span className="cjd-section-icon" aria-hidden="true">
+                    {sectionNumber("related-questions")}
+                  </span>
                   Related Questions
                 </h2>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -532,17 +616,17 @@ export function LanguageQuestionDetailView({
                       <Link
                         key={rid}
                         href={getDetailPath(related.question)}
-                        className="cjd-surface rounded-xl p-4 border border-border/40 hover:border-primary/40 hover:bg-muted/30 transition-all group"
+                        className="cjd-surface rounded-[0.875rem] p-4 hover:border-primary/40 hover:bg-[var(--ag-tint)] transition-colors group"
                       >
-                        <span className="block text-xs font-mono font-medium text-muted-foreground/60 mb-1.5">
+                        <span className="block text-xs font-mono font-medium text-muted-foreground mb-1.5 tabular-nums">
                           Q{String(related.index + 1).padStart(2, "0")} ·{" "}
                           {related.topic.title}
                         </span>
                         <span className="text-sm font-semibold leading-snug group-hover:text-primary transition-colors">
                           {related.question.question}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-primary mt-2">
-                          Read <ArrowRight size={12} />
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary mt-2">
+                          Read <ArrowRight size={12} aria-hidden="true" />
                         </span>
                       </Link>
                     );
@@ -551,7 +635,7 @@ export function LanguageQuestionDetailView({
               </section>
             )}
 
-            <div className="flex items-center gap-2.5 flex-wrap mt-10 pt-6 border-t border-border/30">
+            <div className="flex items-center gap-2.5 flex-wrap mt-10 pt-6 border-t border-border">
               <CppBookmarkButton
                 questionId={question.id}
                 isBookmarked={isBookmarked(question.id)}
@@ -574,17 +658,15 @@ export function LanguageQuestionDetailView({
 
             <nav className="grid sm:grid-cols-2 gap-3 mt-8" aria-label="Question pagination">
               {previous ? (
-                <Button variant="bare" size="bare"
+                <Button
+                  variant="bare"
+                  size="bare"
                   type="button"
                   onClick={() => handleQuestionNavigate(previous.slug)}
-                  className="cjd-surface rounded-xl p-4 text-left border border-border/40 hover:border-primary/40 hover:bg-muted/30 transition-all group"
+                  className="cjd-surface rounded-[0.875rem] p-4 text-left hover:border-primary/40 hover:bg-[var(--ag-tint)] transition-colors group"
                 >
-                  <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground/70 mb-1.5">
-                    <ArrowLeft
-                      size={12}
-                      className="group-hover:-translate-x-0.5 transition-transform"
-                    />{" "}
-                    Previous
+                  <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground mb-1.5">
+                    <ArrowLeft size={12} aria-hidden="true" /> Previous
                   </span>
                   <span className="text-sm font-semibold leading-snug group-hover:text-primary transition-colors line-clamp-2">
                     {previous.question.question}
@@ -594,17 +676,15 @@ export function LanguageQuestionDetailView({
                 <div className="hidden sm:block" />
               )}
               {next && (
-                <Button variant="bare" size="bare"
+                <Button
+                  variant="bare"
+                  size="bare"
                   type="button"
                   onClick={() => handleQuestionNavigate(next.slug)}
-                  className="cjd-surface rounded-xl p-4 text-right border border-border/40 hover:border-primary/40 hover:bg-muted/30 transition-all group"
+                  className="cjd-surface rounded-[0.875rem] p-4 text-right hover:border-primary/40 hover:bg-[var(--ag-tint)] transition-colors group"
                 >
-                  <span className="flex items-center justify-end gap-1.5 text-xs font-medium text-muted-foreground/70 mb-1.5">
-                    Next{" "}
-                    <ArrowRight
-                      size={12}
-                      className="group-hover:translate-x-0.5 transition-transform"
-                    />
+                  <span className="flex items-center justify-end gap-1.5 text-xs font-medium text-muted-foreground mb-1.5">
+                    Next <ArrowRight size={12} aria-hidden="true" />
                   </span>
                   <span className="text-sm font-semibold leading-snug group-hover:text-primary transition-colors line-clamp-2">
                     {next.question.question}
@@ -667,11 +747,11 @@ export function LanguageQuestionDetailView({
               router.push(destination);
             }
           }}
-          className="z-[80] flex h-full w-[300px] max-w-[85vw] flex-col overflow-hidden border-r border-border/50 bg-card p-0 shadow-overlay backdrop-blur-none sm:max-w-[300px]"
+          className="z-[80] flex h-full w-[300px] max-w-[85vw] flex-col overflow-hidden border-r border-border bg-card p-0 shadow-overlay backdrop-blur-none sm:max-w-[300px]"
         >
-          <div className="flex shrink-0 items-center justify-between border-b border-border/30 px-5 py-4">
+          <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-4">
             <div>
-              <SheetTitle className="flex items-center gap-2 text-sm font-semibold">
+              <SheetTitle className="font-display flex items-center gap-2 text-sm font-semibold">
                 <BookOpen size={15} className="text-primary" aria-hidden="true" />
                 Topics
               </SheetTitle>
@@ -679,10 +759,12 @@ export function LanguageQuestionDetailView({
                 Browse {languageLabel} interview topics and questions.
               </SheetDescription>
             </div>
-            <Button variant="bare" size="bare"
+            <Button
+              variant="bare"
+              size="bare"
               type="button"
               onClick={() => setDrawerOpen(false)}
-              className="p-2 rounded-lg hover:bg-muted transition-colors"
+              className="p-2 rounded-lg border border-border hover:bg-muted transition-colors min-h-11 min-w-11 flex items-center justify-center"
               aria-label="Close topics drawer"
             >
               <X size={16} />
@@ -690,24 +772,49 @@ export function LanguageQuestionDetailView({
           </div>
           <ScrollArea className="min-h-0 flex-1">
             <div className="p-4">
-              <Button variant="bare" size="bare"
+              <Button
+                variant="bare"
+                size="bare"
                 type="button"
                 onClick={() => handleDrawerNavigate(listPath)}
-                className="w-full text-left px-3 py-2.5 rounded-lg bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-3"
+                className="w-full text-left px-3 py-2.5 rounded-lg bg-[var(--ag-tint)] border border-primary/25 text-primary text-sm font-semibold mb-3"
               >
                 ← All {languageLabel} Questions
               </Button>
               {entry && (
-                <Button variant="bare" size="bare"
+                <Button
+                  variant="bare"
+                  size="bare"
                   type="button"
                   onClick={() =>
                     handleDrawerNavigate(`${listPath}?topic=${entry.topic.id}`)
                   }
-                  className="w-full text-left px-3 py-2.5 rounded-lg bg-muted/40 border border-border/40 text-sm font-semibold mb-2"
+                  className="w-full text-left px-3 py-2.5 rounded-lg bg-muted border border-border text-sm font-semibold mb-2"
                 >
                   {entry.topic.icon} {entry.topic.title} (current)
                 </Button>
               )}
+              {topicsProp
+                ?.filter((t) => t.id !== entry?.topic.id)
+                .map((topicItem) => (
+                  <Button
+                    key={topicItem.id}
+                    variant="bare"
+                    size="bare"
+                    type="button"
+                    onClick={() =>
+                      handleDrawerNavigate(`${listPath}?topic=${topicItem.id}`)
+                    }
+                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-muted border border-transparent text-sm text-muted-foreground hover:text-foreground mb-1 flex items-center justify-between gap-2"
+                  >
+                    <span className="truncate">
+                      {topicItem.icon} {topicItem.title}
+                    </span>
+                    <span className="text-xs font-mono opacity-75 tabular-nums shrink-0">
+                      {topicItem.questions.length}
+                    </span>
+                  </Button>
+                ))}
             </div>
           </ScrollArea>
         </SheetContent>

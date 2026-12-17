@@ -16,6 +16,7 @@ import {
   GitBranch,
   House,
   Layers,
+  MonitorSmartphone,
   Moon,
   Network,
   Play,
@@ -116,6 +117,12 @@ export const MEGA_MENUS: Record<string, MegaMenuEntry[]> = {
       description: "Scalable distributed systems and architecture case studies",
       path: "/interview/java/system-design",
       icon: Network,
+    },
+    {
+      title: "Frontend Interview",
+      description: "JavaScript, React, Angular, browser and UI system design",
+      path: "/interview/frontend",
+      icon: MonitorSmartphone,
     },
   ],
   "/roadmap": [

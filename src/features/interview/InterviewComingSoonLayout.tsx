@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, Clock3 } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ChevronRight, Clock3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -28,61 +27,88 @@ export default function InterviewComingSoonLayout({
     ? INTERVIEW_LANGUAGE_LABELS[language]
     : null;
   const backRoute = languageLabel ? `/interview/${language}` : "/interview";
+  const qaRoute =
+    language === "java"
+      ? "/interview/java/core-java-qa"
+      : languageLabel
+        ? `/interview/${language}/language-questions`
+        : "/interview";
 
   return (
-    <div className="min-h-screen bg-obsidian-void text-foreground selection:bg-primary/20">
+    <div className="min-h-screen bg-background text-foreground">
       <PageContainer className="py-10 md:py-16 flex flex-col items-center justify-center min-h-[75vh]">
-        <div className="w-full max-w-3xl space-y-8">
-          <div className="flex justify-start">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="h-auto gap-2 rounded-lg border-obsidian-border bg-obsidian-pane px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-obsidian-elevated hover:text-foreground"
-            >
-              <Link href={backRoute}>
-                <ArrowLeft size={14} />
-                Back to Roadmap
-              </Link>
-            </Button>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+        <div className="w-full max-w-3xl space-y-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-muted-foreground"
           >
-            <Card className="rounded-[0.875rem] border-obsidian-border bg-obsidian-pane p-8 sm:p-12 shadow-none">
-              <div className="flex flex-col items-start space-y-6">
-                <p className="lp-kicker">
-                  <Clock3 size={13} className="inline mr-1.5" />
-                  Under development
-                </p>
+            <Link href="/interview" className="hover:text-primary transition-colors">
+              Interview Prep
+            </Link>
+            {languageLabel && (
+              <>
+                <ChevronRight size={12} aria-hidden="true" />
+                <Link href={backRoute} className="hover:text-primary transition-colors">
+                  {languageLabel}
+                </Link>
+              </>
+            )}
+            <ChevronRight size={12} aria-hidden="true" />
+            <span className="text-foreground font-medium">{title}</span>
+          </nav>
 
-                <div className="space-y-3">
-                  <h1 className="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
-                    {title}
-                  </h1>
+          <Card className="rounded-[0.875rem] border border-border bg-card p-8 sm:p-10 shadow-none">
+            <div className="flex flex-col items-start space-y-6">
+              <Badge
+                variant="outline"
+                className="gap-1.5 rounded-full border-primary/25 bg-[var(--ag-tint)] px-3 py-1 font-mono text-xs font-semibold text-primary"
+              >
+                <Clock3 size={13} aria-hidden="true" />
+                Under development
+              </Badge>
 
-                  {languageLabel && (
-                    <Badge
-                      variant="outline"
-                      className="gap-2 rounded-md border-obsidian-border bg-obsidian-elevated px-2.5 py-1 text-xs text-muted-foreground"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                      Target language: {languageLabel}
-                    </Badge>
-                  )}
-                </div>
+              <div className="space-y-3">
+                <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                  {title}
+                </h1>
 
-                <p className="text-[0.9375rem] leading-7 text-muted-foreground max-w-2xl">
-                  Interview preparation material for this topic is currently being developed.
-                  Structured questions, curated explanations, and coding scenarios will be
-                  available here soon.
-                </p>
+                {languageLabel && (
+                  <p className="font-mono text-xs text-muted-foreground">
+                    Track: {languageLabel} Interview Prep
+                  </p>
+                )}
               </div>
-            </Card>
-          </motion.div>
+
+              <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-2xl">
+                Interview preparation material for this track module is actively being
+                authored. In the meantime, practice core interview questions, architecture
+                trade-offs, and annotated code examples in the live question bank.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Button
+                  asChild
+                  variant="accent"
+                  className="max-sm:min-h-11"
+                >
+                  <Link href={qaRoute}>
+                    Browse {languageLabel ?? "Interview"} Q&amp;A
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="max-sm:min-h-11"
+                >
+                  <Link href={backRoute}>
+                    <ArrowLeft size={15} aria-hidden="true" />
+                    Back to {languageLabel ?? "Interview"} Hub
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </Card>
         </div>
       </PageContainer>
     </div>

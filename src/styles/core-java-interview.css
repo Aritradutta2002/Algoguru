@@ -51,12 +51,14 @@
 .cjd-section-heading {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: hsl(var(--muted-foreground));
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: hsl(var(--reading-heading));
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dotted hsl(var(--reader-rule));
   margin-bottom: 1rem;
 }
 
@@ -66,11 +68,13 @@
   justify-content: center;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: 0.625rem;
-  background: hsl(var(--primary) / 0.1);
-  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 0.5rem;
+  background: var(--ag-tint, hsl(var(--primary) / 0.1));
+  border: 1px solid hsl(var(--primary) / 0.24);
   color: hsl(var(--primary));
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .cjd-surface {
@@ -80,7 +84,7 @@
 }
 
 .cjd-mental-model {
-  max-width: 65ch;
+  max-width: 68ch;
   font-size: 0.9375rem;
   line-height: 1.8;
   color: hsl(var(--muted-foreground));
@@ -88,13 +92,13 @@
 
 /* ── Reading pane (theory surfaces, day/night) ────────────────────── */
 .cjq-list-title {
-  font-family: "Outfit", "Inter", system-ui, sans-serif;
+  font-family: var(--font-display);
   color: hsl(var(--reading-heading));
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .cjq-detail-title {
-  font-family: "Outfit", "Inter", system-ui, sans-serif;
+  font-family: var(--font-display);
   color: hsl(var(--reading-heading));
 }
 
@@ -124,28 +128,18 @@
    every surface a crisp, visible edge without touching dark mode. */
 .cjq-qcard {
   background: hsl(var(--card));
-  border-color: hsl(var(--border) / 0.45);
-}
-
-:root:not(.dark) .cjq-qcard {
-  background: hsl(0 0% 100%);
   border-color: hsl(var(--border));
   box-shadow: none;
 }
 
-:root:not(.dark) .cjq-toolbar-divider {
-  border-color: hsl(220 13% 86%);
-}
-
-:root:not(.dark) .cjq-input {
-  background: hsl(0 0% 100%);
-  border-color: hsl(220 13% 84%);
-  color: hsl(222 25% 14%);
+.cjq-toolbar-divider {
+  border-color: hsl(var(--border));
 }
 
 .cjq-input {
   color: hsl(var(--foreground));
   background: hsl(var(--card));
+  border-color: hsl(var(--border));
 }
 
 .cjq-input::placeholder {
@@ -153,8 +147,8 @@
   opacity: 1;
 }
 
-:root:not(.dark) .cjq-input:focus {
-  background: hsl(0 0% 100%);
+.cjq-input:focus {
+  background: hsl(var(--card));
   border-color: hsl(var(--primary));
 }
 
@@ -201,20 +195,21 @@
 }
 
 /* ── Interview hub pages (cjh-*) ─────────────────────────────────────
-   Shared, token-driven system for every interview hub (Java, C++, Python,
-   Spring Boot) and the backend reader pages. Rules of this section:
-   solid surfaces, 10–14px radii, no gradients or glow layers, no hover
-   lift, one primary colour for actions/links/progress/focus, semantic
-   colours only on icons, bars and tints. Sizes set by page-level utility
-   classes are intentionally not repeated here.
+   Shared, token-driven Paper-and-Pine system for every interview hub
+   (Java, C++, Python, Frontend, Spring Boot).
    ──────────────────────────────────────────────────────────────────── */
 
-/* Two type families on the interview surfaces: the project sans for
-   everything textual, JetBrains Mono for numeric/technical labels. */
-.cjh-page :is(h1, h2, h3, h4, h5, h6),
-.cjh-dialog :is(h1, h2, h3) {
+.cjh-page :is(h1, h2),
+.cjh-dialog :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.cjh-page :is(h3, h4, h5, h6),
+.cjh-dialog h3 {
   font-family: var(--font-sans);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .cjh-page {
@@ -223,27 +218,30 @@
 }
 
 .cjh-page-inner {
-  padding-top: 1.25rem;
-  padding-bottom: 4rem;
+  padding-top: 1.5rem;
+  padding-bottom: 4.5rem;
 }
 
 .cjh-num {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .cjh-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: hsl(var(--primary));
 }
 
 /* Anchors clear the sticky section nav. */
 .cjh-anchor {
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 4.75rem;
 }
 
 /* ── Buttons and links ─────────────────────────────────────────────── */
@@ -255,65 +253,61 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
+  padding: 0.55rem 1.25rem;
   border-radius: 0.625rem;
   font-weight: 600;
   font-size: 0.875rem;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
 
 .cjh-btn-primary {
-  background: hsl(var(--foreground));
-  color: hsl(var(--background));
-  border-radius: 0.5rem;
+  border: 1px solid hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
   box-shadow: none;
 }
 
 .cjh-btn-primary:hover {
-  background: hsl(var(--foreground) / 0.86);
+  background: color-mix(in srgb, hsl(var(--primary)) 88%, hsl(var(--foreground)));
+  border-color: color-mix(in srgb, hsl(var(--primary)) 88%, hsl(var(--foreground)));
+  color: hsl(var(--primary-foreground));
   box-shadow: none;
-  transform: none;
-  filter: none;
-  opacity: 1;
 }
 
 .cjh-btn-primary:active {
-  transform: none;
-  box-shadow: none;
+  transform: translateY(0.5px);
 }
 
 .cjh-btn-secondary {
   border: 1px solid hsl(var(--border));
   background: hsl(var(--card));
   color: hsl(var(--foreground));
-  border-radius: 0.5rem;
 }
 
 .cjh-btn-secondary:hover {
-  background: hsl(var(--muted));
-  border-color: hsl(var(--muted-foreground) / 0.45);
+  background: var(--ag-tint, hsl(var(--muted)));
+  border-color: hsl(var(--primary) / 0.38);
   color: hsl(var(--foreground));
-  transform: none;
 }
 
 .cjh-btn-quiet-danger {
-  padding: 0.35rem 0.7rem;
+  padding: 0.4rem 0.85rem;
   background: transparent;
-  border: 1px solid transparent;
+  border: 1px solid hsl(var(--destructive) / 0.25);
   color: hsl(var(--destructive));
   font-size: 0.8125rem;
 }
 
 .cjh-btn-quiet-danger:hover {
   background: hsl(var(--destructive) / 0.08);
-  border-color: hsl(var(--destructive) / 0.3);
+  border-color: hsl(var(--destructive) / 0.45);
 }
 
 .cjh-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  min-height: 2.75rem;
+  gap: 0.35rem;
+  min-height: 2.5rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: hsl(var(--primary));
@@ -333,6 +327,7 @@
   gap: 0.35rem;
   font-size: 0.8125rem;
   color: hsl(var(--muted-foreground));
+  margin-bottom: 0.85rem;
 }
 
 .cjh-breadcrumb a {
@@ -344,41 +339,11 @@
   color: hsl(var(--primary));
 }
 
-/* ── Hub hero (shared with the C++/Python/Spring Boot hubs) ────────── */
-.cjh-hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 0.875rem;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--card));
-}
-
-.cjh-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: hsl(var(--muted-foreground));
-}
-
-.cjh-hero-title {
-  letter-spacing: -0.02em;
-}
-
-/* Plain headline text */
-.cjh-hero-title span {
-  color: hsl(var(--foreground));
-}
-
 /* ── Shared surfaces: flattened, hairline borders, no elevation tricks ── */
 .cjh-stat-card,
 .cjh-progress-card,
 .cjh-path-card,
-.cjh-topic-card,
-.cjh-question-card,
-.cjh-revision-banner,
-.cjh-footer-stat {
+.cjh-topic-card {
   border-radius: 0.875rem;
   border: 1px solid hsl(var(--border));
   background: hsl(var(--card));
@@ -388,10 +353,8 @@
 
 .cjh-stat-card:hover,
 .cjh-path-card:hover,
-.cjh-topic-card:hover,
-.cjh-question-card:hover,
-.cjh-footer-stat:hover {
-  border-color: hsl(var(--border));
+.cjh-topic-card:hover {
+  border-color: hsl(var(--primary) / 0.3);
   background: hsl(var(--muted) / 0.35);
   box-shadow: none;
   transform: none;
@@ -486,31 +449,9 @@
   font-weight: 700;
 }
 
-.cjh-section-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.625rem;
-  background: hsl(var(--muted));
-  border: 1px solid hsl(var(--border));
-  color: hsl(var(--foreground));
-}
-
 .cjh-section-meta {
   font-size: 0.75rem;
   color: hsl(var(--muted-foreground));
-}
-
-.cjh-footer-stat-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 0.5rem;
-  margin-bottom: 0.5rem;
 }
 
 /* ── Local section navigation (solid bar, active underline) ────────── */
@@ -572,10 +513,10 @@
 /* ── Dashboard header (Two-column desktop overview) ────────────────── */
 .cjh-header {
   display: grid;
-  gap: 1.5rem;
-  padding: 2.25rem 1.75rem;
+  gap: 1.75rem;
+  padding: 2rem;
   position: relative;
-  border-radius: 0.875rem;
+  border-radius: 1rem;
   border: 1px solid hsl(var(--border));
   background: hsl(var(--card));
   overflow: hidden;
@@ -583,9 +524,10 @@
 
 @media (min-width: 960px) {
   .cjh-header {
-    grid-template-columns: 1fr 360px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
     align-items: center;
     gap: 2.5rem;
+    padding: 2.5rem;
   }
 }
 
@@ -596,17 +538,20 @@
 }
 
 .cjh-header-title {
-  font-size: clamp(2.1rem, 1.6rem + 1.7vw, 2.75rem);
-  line-height: 1.08;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.6rem + 1.8vw, 3rem);
+  line-height: 1.06;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .cjh-header-desc {
-  max-width: 58ch;
+  max-width: 56ch;
   font-size: 1.0625rem;
   line-height: 1.65;
   color: hsl(var(--muted-foreground));
+  text-wrap: pretty;
 }
 
 .cjh-header-actions {
@@ -614,7 +559,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 0.45rem;
 }
 
 .cjh-header-eyebrow {
@@ -622,25 +567,27 @@
   width: fit-content;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.3rem 0.7rem;
+  padding: 0.3rem 0.75rem;
   border-radius: 9999px;
-  border: 1px solid hsl(var(--primary) / 0.25);
-  background: hsl(var(--primary) / 0.08);
+  border: 1px solid hsl(var(--primary) / 0.28);
+  background: var(--ag-tint, hsl(var(--primary) / 0.1));
   color: hsl(var(--primary));
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .cjh-progress-panel {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: 1.5rem;
+  gap: 0.9rem;
+  padding: 1.4rem;
   border-radius: 0.875rem;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--card));
+  border: 1px solid hsl(var(--primary) / 0.22);
+  background: var(--ag-tint, hsl(var(--muted) / 0.45));
   overflow: hidden;
 }
 
@@ -648,30 +595,32 @@
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 2px;
-  background: hsl(var(--foreground) / 0.2);
+  height: 3px;
+  background: hsl(var(--primary));
 }
 
 .cjh-progress-panel-title {
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--primary));
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .cjh-progress-panel-stat {
   display: flex;
-  align-items: baseline;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 1rem;
 }
 
 .cjh-progress-panel-pct {
-  font-size: 2.375rem;
+  font-family: var(--font-display);
+  font-size: 2.35rem;
   line-height: 1;
-  font-weight: 700;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: hsl(var(--foreground));
 }
 
@@ -684,10 +633,15 @@
 .cjh-summary {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem 1rem;
-  margin-top: 0.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid hsl(var(--border));
+  gap: 0.65rem;
+  margin-top: 0.15rem;
+}
+
+.cjh-summary-item {
+  border-radius: 0.625rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  padding: 0.75rem 0.9rem;
 }
 
 .cjh-summary-item dt {
@@ -696,18 +650,20 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: hsl(var(--muted-foreground));
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .cjh-summary-item dd {
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 650;
   letter-spacing: -0.01em;
+  color: hsl(var(--foreground));
 }
 
 .cjh-summary-bar {
   height: 0.375rem;
   width: 100%;
+  background: hsl(var(--card));
 }
 
 /* ── Sections ──────────────────────────────────────────────────────── */
@@ -738,23 +694,25 @@
   color: hsl(var(--muted-foreground));
 }
 
-/* ── Continue learning (the one featured surface) ──────────────────── */
+/* ── Continue learning (featured tinted spotlight) ─────────────────── */
 .cjh-continue {
   position: relative;
   display: grid;
-  gap: 0.65rem;
-  padding: 1.6rem;
+  gap: 0.7rem;
+  padding: 1.65rem;
   border-radius: 0.875rem;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--card));
+  border: 1px solid hsl(var(--primary) / 0.24);
+  border-left: 3.5px solid hsl(var(--primary));
+  background: var(--ag-tint, hsl(var(--card)));
   overflow: hidden;
 }
 
 .cjh-continue-title {
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
 
@@ -810,18 +768,66 @@
   font-size: 0.875rem;
 }
 
-/* ── Curriculum rows ───────────────────────────────────────────────── */
+/* ── Track filter pills (multi-track curriculum) ─────────────────── */
+.cjh-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cjh-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--muted-foreground));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cjh-filter-pill:hover {
+  border-color: hsl(var(--primary) / 0.35);
+  background: hsl(var(--muted) / 0.5);
+  color: hsl(var(--foreground));
+}
+
+.cjh-filter-pill--active {
+  border-color: hsl(var(--primary) / 0.45);
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+
+.cjh-filter-pill--active:hover {
+  border-color: hsl(var(--primary) / 0.55);
+  background: hsl(var(--primary) / 0.14);
+  color: hsl(var(--primary));
+}
+
+/* ── Curriculum Bento cards ────────────────────────────────────────── */
 .cjh-curriculum {
   display: grid;
-  gap: 0.65rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+@media (min-width: 900px) {
+  .cjh-curriculum {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .cjh-topic-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem 1.25rem;
-  padding: 1.05rem 1.2rem;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.35rem;
   border-radius: 0.875rem;
   border: 1px solid hsl(var(--border));
   background: hsl(var(--card));
@@ -830,8 +836,8 @@
 }
 
 .cjh-topic-row:hover {
-  background: hsl(var(--muted) / 0.4);
-  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+  border-color: hsl(var(--primary) / 0.38);
   box-shadow: none;
   transform: none;
 }
@@ -844,36 +850,36 @@
   justify-content: center;
   flex-shrink: 0;
   border-radius: 0.55rem;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   font-weight: 700;
-  color: hsl(var(--muted-foreground));
-  background: hsl(var(--muted));
-  border: 1px solid hsl(var(--border));
+  color: hsl(var(--primary));
+  background: var(--ag-tint, hsl(var(--muted)));
+  border: 1px solid hsl(var(--primary) / 0.22);
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .cjh-topic-row:hover .cjh-topic-num {
-  color: hsl(var(--primary));
-  border-color: hsl(var(--primary) / 0.35);
-  background: hsl(var(--primary) / 0.08);
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
 }
 
 .cjh-topic-main {
-  flex: 1 1 20rem;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
 .cjh-topic-title {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .cjh-topic-desc {
-  margin-top: 0.2rem;
+  margin-top: 0.3rem;
   max-width: 62ch;
   font-size: 0.875rem;
   line-height: 1.55;
@@ -885,15 +891,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 0.5rem;
-  margin-top: 0.45rem;
+  gap: 0.35rem 0.55rem;
+  margin-top: 0.65rem;
   font-size: 0.75rem;
   color: hsl(var(--muted-foreground));
 }
 
 .cjh-topic-progress {
-  flex: 0 1 12rem;
-  min-width: 8.5rem;
+  flex: 1 1 10rem;
+  min-width: 8rem;
 }
 
 .cjh-topic-count {
@@ -907,6 +913,12 @@
   margin-left: auto;
 }
 
+.cjh-topic-action .cjh-btn-secondary {
+  min-height: 2.35rem;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.8125rem;
+}
+
 .cjh-topic-action .cjh-btn-secondary svg {
   transition: transform 0.15s ease;
 }
@@ -917,7 +929,6 @@
 }
 
 .cjh-topic-details {
-  flex: 1 0 100%;
   font-size: 0.75rem;
   color: hsl(var(--muted-foreground));
 }
@@ -925,19 +936,45 @@
 .cjh-topic-details summary {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.25rem 0;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--muted) / 0.45);
   cursor: pointer;
+  font-weight: 500;
   color: hsl(var(--muted-foreground));
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cjh-topic-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.cjh-topic-details summary::after {
+  content: "▾";
+  font-size: 0.6875rem;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.cjh-topic-details[open] summary::after {
+  transform: rotate(180deg);
 }
 
 .cjh-topic-details summary:hover {
   color: hsl(var(--foreground));
+  border-color: hsl(var(--primary) / 0.35);
+  background: var(--ag-tint, hsl(var(--muted)));
 }
 
 .cjh-topic-mix {
-  padding: 0.35rem 0 0.2rem;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--muted) / 0.3);
   font-size: 0.75rem;
 }
 
@@ -970,43 +1007,55 @@
   background: hsl(var(--warning) / 0.08);
 }
 
-/* ── Most asked list ───────────────────────────────────────────────── */
+/* ── Most asked cards ──────────────────────────────────────────────── */
 .cjh-hotlist-block {
-  margin-top: 2.25rem;
+  margin-top: 2.5rem;
 }
 
 .cjh-hotlist {
-  margin-top: 0.75rem;
-  border: 1px solid hsl(var(--border));
-  border-radius: 0.75rem;
-  background: hsl(var(--card));
-  overflow: hidden;
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .cjh-hotlist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .cjh-hot-row {
   display: flex;
+  height: 100%;
   align-items: center;
   gap: 1rem;
-  padding: 0.85rem 1.1rem;
-  transition: background-color 0.15s ease;
-}
-
-.cjh-hotlist li + li .cjh-hot-row {
-  border-top: 1px solid hsl(var(--border) / 0.7);
+  padding: 1rem 1.15rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.875rem;
+  background: hsl(var(--card));
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .cjh-hot-row:hover {
-  background: hsl(var(--muted) / 0.4);
+  border-color: hsl(var(--primary) / 0.38);
+  background: var(--ag-tint, hsl(var(--muted) / 0.4));
 }
 
 .cjh-hot-rank {
-  width: 1.75rem;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: hsl(var(--muted) / 0.7);
   flex-shrink: 0;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: hsl(var(--muted-foreground) / 0.7);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: hsl(var(--muted-foreground));
 }
 
 .cjh-hot-body {
@@ -1070,7 +1119,7 @@
 /* ── Practice and resources ────────────────────────────────────────── */
 .cjh-resources {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.85rem;
 }
 
 @media (min-width: 900px) {
@@ -1081,10 +1130,9 @@
 
 .cjh-resource {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.75rem 0.9rem;
-  padding: 1rem 1.15rem;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem 1.35rem;
   border-radius: 0.875rem;
   border: 1px solid hsl(var(--border));
   background: hsl(var(--card));
@@ -1093,8 +1141,8 @@
 }
 
 .cjh-resource:hover {
-  border-color: hsl(var(--border));
-  background: hsl(var(--muted) / 0.35);
+  border-color: hsl(var(--primary) / 0.38);
+  background: hsl(var(--card));
   box-shadow: none;
   transform: none;
 }
@@ -1103,20 +1151,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.4rem;
+  height: 2.4rem;
   flex-shrink: 0;
   border-radius: 0.625rem;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--muted));
-  color: hsl(var(--muted-foreground));
+  border: 1px solid hsl(var(--primary) / 0.22);
+  background: var(--ag-tint, hsl(var(--muted)));
+  color: hsl(var(--primary));
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .cjh-resource:hover .cjh-resource-icon {
-  color: hsl(var(--primary));
-  border-color: hsl(var(--primary) / 0.3);
-  background: hsl(var(--primary) / 0.08);
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
 }
 
 .cjh-resource-body {
@@ -1125,28 +1173,37 @@
 }
 
 .cjh-resource-title {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .cjh-resource-desc {
-  margin-top: 0.15rem;
-  max-width: 52ch;
-  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+  max-width: 56ch;
+  font-size: 0.8438rem;
   line-height: 1.55;
   color: hsl(var(--muted-foreground));
   overflow-wrap: anywhere;
 }
 
 .cjh-resource-meta {
-  margin-top: 0.35rem;
-  font-size: 0.75rem;
+  display: inline-flex;
+  margin-top: 0.55rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--muted) / 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   color: hsl(var(--muted-foreground));
 }
 
 .cjh-resource-action {
-  margin-left: auto;
-  flex-shrink: 0;
+  min-height: 2.25rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid hsl(var(--border) / 0.7);
+  justify-content: space-between;
+  width: 100%;
   white-space: nowrap;
 }
 
@@ -1163,6 +1220,10 @@
   box-shadow: none;
   overflow: hidden;
   transition: border-color 0.15s ease;
+}
+
+.cjh-plan-week:hover {
+  border-color: hsl(var(--primary) / 0.28);
 }
 
 .cjh-plan-week.is-current {
@@ -1413,6 +1474,14 @@
 
 /* ── Mobile ergonomics: full-width actions, comfortable tap targets ── */
 @media (max-width: 640px) {
+  .cjh-header {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .cjh-continue {
+    padding: 1.25rem;
+  }
+
   .cjh-header-actions .cjh-btn-primary,
   .cjh-header-actions .cjh-btn-secondary {
     width: 100%;
@@ -1437,6 +1506,10 @@
 
 /* Touch devices get 44px targets everywhere in this section. */
 @media (pointer: coarse) {
+  .cjh-filter-pill {
+    min-height: 2.75rem;
+  }
+
   .cjh-topic-details summary {
     min-height: 2.75rem;
     display: inline-flex;
@@ -1530,38 +1603,46 @@
 
 /* ── Question heading — reference-page style, dotted rule ───────────── */
 .cjq-doc-qtitle {
-  font-family: var(--reader-font);
-  font-size: clamp(1.75rem, 1.15rem + 2.2vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.021em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
   color: hsl(var(--reader-heading));
   text-wrap: balance;
-  padding-bottom: 0.6rem;
+  padding-bottom: 0.7rem;
   border-bottom: 1px dotted hsl(var(--reader-rule));
 }
 
 /* ── Section headings (Answer, Code Example, …) ─────────────────────── */
 .cjq-doc-h2 {
   display: flex;
-  align-items: baseline;
-  gap: 0.55rem;
-  font-family: var(--reader-font);
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.012em;
-  color: hsl(var(--reader-heading));
-  padding-bottom: 0.4rem;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: hsl(var(--reading-heading));
+  padding-bottom: 0.5rem;
   border-bottom: 1px dotted hsl(var(--reader-rule));
   text-wrap: balance;
 }
 
 .cjq-doc-h2-num {
-  font-family: var(--reader-code-font);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: hsl(var(--reader-accent));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: var(--ag-tint, hsl(var(--primary) / 0.1));
+  border: 1px solid hsl(var(--primary) / 0.24);
+  color: hsl(var(--primary));
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0;
   flex-shrink: 0;
 }
@@ -2044,39 +2125,43 @@
 }
 
 .cjq-list-title {
-  font-family: var(--reader-font);
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 650;
   line-height: 1.35;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
   color: hsl(var(--reader-heading));
   text-wrap: pretty;
 }
 
 .cjq-list-topic {
-  font-family: var(--reader-font);
+  font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.018em;
+  font-weight: 650;
+  letter-spacing: -0.025em;
   line-height: 1.25;
   color: hsl(var(--reader-heading));
-  padding-bottom: 0.55rem;
-  border-bottom: 1px dotted hsl(var(--reader-rule));
-}
-
-:root:not(.dark) .cjq-list-root .cjq-qcard {
-  background: hsl(0 0% 100%);
-  border-color: hsl(var(--border));
-  box-shadow: none;
-}
-
-.dark .cjq-list-root .cjq-qcard {
-  background: hsl(222 22% 10.5%);
-  border-color: hsl(222 16% 20%);
 }
 
 .cjq-list-root .cjq-qcard {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
   border-radius: 0.875rem;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cjq-list-root .cjq-qcard:hover {
+  border-color: hsl(var(--primary) / 0.35);
+}
+
+.cjq-list-root .cjq-qcard--done {
+  border-color: hsl(var(--success) / 0.35);
+  background: hsl(var(--success) / 0.04);
+}
+
+.cjq-list-root .cjq-qcard--active {
+  border-color: hsl(var(--primary) / 0.48);
 }
 
 /* The browse grid can run wide — cap the measure so an expanded answer
@@ -2176,14 +2261,13 @@
 
 /* ── Dashboard header ──────────────────────────────────────────────── */
 .cjh-page .cjh-header {
-  padding: 2.75rem 2.5rem;
+  padding: 2.25rem;
 }
 
-/* The rail grows with the viewport instead of sitting at a fixed 400px,
-   so the hero fills a wide screen rather than stranding empty gutter. */
 @media (min-width: 960px) {
   .cjh-page .cjh-header {
-    grid-template-columns: minmax(0, 1fr) clamp(20rem, 26vw, 30rem);
+    grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
+    padding: 2.75rem;
   }
 }
 
@@ -2195,26 +2279,26 @@
 }
 
 .cjh-page .cjh-header-title {
-  font-size: clamp(2.5rem, 1.9rem + 2vw, 3.5rem);
+  font-size: clamp(2.25rem, 1.75rem + 1.8vw, 3.25rem);
   line-height: 1.06;
 }
 
 .cjh-page .cjh-header-desc {
-  max-width: 82ch;
-  font-size: 1.1875rem;
-  line-height: 1.7;
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
 .cjh-page .cjh-header-eyebrow {
-  font-size: 0.8125rem;
+  font-size: 0.72rem;
 }
 
 .cjh-page .cjh-progress-panel-title {
-  font-size: 0.8125rem;
+  font-size: 0.72rem;
 }
 
 .cjh-page .cjh-progress-panel-pct {
-  font-size: 2.75rem;
+  font-size: 2.5rem;
 }
 
 .cjh-page .cjh-progress-panel-label {
@@ -2222,16 +2306,16 @@
 }
 
 .cjh-page .cjh-summary-item dt {
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
 }
 
 .cjh-page .cjh-summary-item dd {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
 }
 
 /* ── Section headings and descriptions ─────────────────────────────── */
 .cjh-page .cjh-section {
-  margin-top: 4rem;
+  margin-top: 3.75rem;
 }
 
 .cjh-page .cjh-section-head {
@@ -2243,18 +2327,18 @@
 }
 
 .cjh-page .cjh-section-title--lg {
-  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  font-size: clamp(1.45rem, 1.25rem + 0.75vw, 1.85rem);
 }
 
 .cjh-page .cjh-section-desc {
-  max-width: 88ch;
-  margin-top: 0.5rem;
-  font-size: 1rem;
-  line-height: 1.7;
+  max-width: 72ch;
+  margin-top: 0.45rem;
+  font-size: 0.975rem;
+  line-height: 1.65;
 }
 
 .cjh-page .cjh-subheading {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
 .cjh-page .cjh-subheading-desc {
@@ -2268,9 +2352,6 @@
   padding: 2rem;
 }
 
-/* On a wide screen the card splits: the story on the left, the progress
-   meter and the actions stacked on the right. The card stays one surface —
-   only the internal columns change. */
 @media (min-width: 1100px) {
   .cjh-page .cjh-continue {
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
@@ -2295,32 +2376,38 @@
 }
 
 .cjh-page .cjh-continue-title {
-  font-size: 1.625rem;
+  font-size: 1.5rem;
 }
 
 .cjh-page .cjh-continue-desc {
-  max-width: 74ch;
-  font-size: 1.0625rem;
-  line-height: 1.7;
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 .cjh-page .cjh-continue-note,
 .cjh-page .cjh-continue-count {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
 .cjh-page .cjh-continue-loading {
   min-height: 3.5rem;
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 
 .cjh-page .cjh-continue-progress {
   max-width: none;
 }
 
-/* ── Curriculum rows ───────────────────────────────────────────────── */
+/* ── Curriculum cards ──────────────────────────────────────────────── */
 .cjh-page .cjh-curriculum {
-  gap: 0.85rem;
+  gap: 0.9rem;
+}
+
+@media (min-width: 1500px) {
+  .cjh-page .cjh-curriculum {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .cjh-page .cjh-curriculum-empty {
@@ -2328,51 +2415,24 @@
 }
 
 .cjh-page .cjh-topic-row {
-  gap: 0.85rem 1.5rem;
-  padding: 1.35rem 1.5rem;
-}
-
-/* Wide screens get a true four-column grid instead of a wrapping flex row,
-   so the progress meter and the action button line up in the same place on
-   all fifteen rows rather than drifting with each row's text length. */
-@media (min-width: 1100px) {
-  .cjh-page .cjh-topic-row {
-    display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr) minmax(9.5rem, 15rem) auto;
-    grid-template-areas:
-      "num main progress action"
-      ".   details details details";
-    align-items: center;
-    column-gap: 1.75rem;
-    row-gap: 0.6rem;
-  }
-
-  .cjh-page .cjh-topic-row > .cjh-topic-num { grid-area: num; align-self: start; }
-  .cjh-page .cjh-topic-row > .cjh-topic-main { grid-area: main; }
-  .cjh-page .cjh-topic-row > .cjh-topic-progress { grid-area: progress; }
-  .cjh-page .cjh-topic-row > .cjh-topic-action { grid-area: action; margin-left: 0; }
-  .cjh-page .cjh-topic-row > .cjh-topic-details { grid-area: details; }
+  padding: 1.35rem;
 }
 
 .cjh-page .cjh-topic-num {
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: 0.8125rem;
-}
-
-.cjh-page .cjh-topic-main {
-  flex: 1 1 28rem;
+  width: 2.35rem;
+  height: 2.35rem;
+  font-size: 0.75rem;
 }
 
 .cjh-page .cjh-topic-title {
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
 }
 
 .cjh-page .cjh-topic-desc {
-  max-width: 92ch;
-  margin-top: 0.3rem;
-  font-size: 1rem;
-  line-height: 1.65;
+  max-width: 62ch;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 
 .cjh-page .cjh-topic-meta,
@@ -2380,98 +2440,35 @@
 .cjh-page .cjh-topic-details,
 .cjh-page .cjh-topic-mix,
 .cjh-page .cjh-status {
-  font-size: 0.8125rem;
+  font-size: 0.7813rem;
 }
 
-.cjh-page .cjh-topic-progress {
-  flex: 0 1 14rem;
-  min-width: 9.5rem;
-}
-
-/* ── Most asked list ───────────────────────────────────────────────── */
+/* ── Most asked cards ──────────────────────────────────────────────── */
 .cjh-page .cjh-hot-row {
-  padding: 1.1rem 1.35rem;
-}
-
-/* Two columns on a wide screen. The single-column dividers are replaced by
-   a shared hairline on every cell plus a vertical rule between columns, so
-   no row ends up with a stray border in a two-up layout. */
-@media (min-width: 1280px) {
-  .cjh-page .cjh-hotlist {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cjh-page .cjh-hotlist li .cjh-hot-row {
-    border-top: 1px solid hsl(var(--border) / 0.7);
-    border-left: 1px solid transparent;
-  }
-
-  .cjh-page .cjh-hotlist li:nth-child(-n + 2) .cjh-hot-row {
-    border-top-color: transparent;
-  }
-
-  .cjh-page .cjh-hotlist li:nth-child(odd) .cjh-hot-row {
-    border-left: 0;
-  }
-
-  .cjh-page .cjh-hotlist li:nth-child(even) .cjh-hot-row {
-    border-left-color: hsl(var(--border) / 0.7);
-  }
-}
-
-.cjh-page .cjh-hot-rank {
-  width: 2rem;
-  font-size: 0.875rem;
+  padding: 1.05rem 1.25rem;
 }
 
 .cjh-page .cjh-hot-title {
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 
 .cjh-page .cjh-chip {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
 }
 
 /* ── Practice and resources ────────────────────────────────────────── */
 .cjh-page .cjh-resources {
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
-/* Cards are short enough to read comfortably in narrower tracks, so the
-   grid gains columns as the page widens instead of stretching each card. */
 @media (min-width: 1400px) {
   .cjh-page .cjh-resources {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 2000px) {
-  .cjh-page .cjh-resources {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .cjh-page .cjh-resource {
-  padding: 1.25rem 1.4rem;
-}
-
-/* In a multi-column track the action sits under the body rather than
-   floating to the right, so no card ends with a ragged empty gutter. */
-@media (min-width: 1400px) {
-  .cjh-page .cjh-resource {
-    align-content: start;
-  }
-
-  .cjh-page .cjh-resource-body {
-    flex: 1 1 100%;
-  }
-
-  .cjh-page .cjh-resource-action {
-    flex: 1 0 100%;
-    margin-left: 0;
-    padding-top: 0.15rem;
-  }
+  padding: 1.35rem;
 }
 
 .cjh-page .cjh-resource-icon {
@@ -2480,26 +2477,24 @@
 }
 
 .cjh-page .cjh-resource-title {
-  font-size: 1.0625rem;
+  font-size: 1.0313rem;
 }
 
 .cjh-page .cjh-resource-desc {
-  max-width: 74ch;
-  font-size: 0.9375rem;
-  line-height: 1.65;
+  max-width: 60ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .cjh-page .cjh-resource-meta {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
 }
 
 /* ── Four-week study plan ──────────────────────────────────────────── */
 .cjh-page .cjh-plan {
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
-/* Two weeks per row on a wide screen. Each week is its own self-contained
-   accordion, so opening one never affects its neighbour. */
 @media (min-width: 1280px) {
   .cjh-page .cjh-plan {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2509,7 +2504,7 @@
 
 .cjh-page .cjh-plan-toggle {
   min-height: 4.25rem;
-  padding: 1.15rem 1.5rem;
+  padding: 1.15rem 1.4rem;
 }
 
 .cjh-page .cjh-plan-marker {
@@ -2525,34 +2520,38 @@
 }
 
 .cjh-page .cjh-plan-focus {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
 }
 
 .cjh-page .cjh-plan-outcome {
-  max-width: 94ch;
-  padding: 0 1.5rem;
-  font-size: 1rem;
-  line-height: 1.7;
+  max-width: 72ch;
+  padding: 0 1.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
 }
 
 .cjh-page .cjh-plan-topic-title {
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 /* ── Management row and footer ─────────────────────────────────────── */
 .cjh-page .cjh-manage-title {
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 
 .cjh-page .cjh-manage-desc,
 .cjh-page .cjh-footer-note,
 .cjh-page .cjh-footer-link {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 640px) {
+  .cjh-page .cjh-header {
+    padding: 1.4rem 1.2rem;
+  }
+
   .cjh-page .cjh-header-title {
-    font-size: 2rem;
+    font-size: 1.9rem;
   }
 
   .cjh-page .cjh-header-desc,
@@ -2566,7 +2565,7 @@
 
   .cjh-page .cjh-topic-row,
   .cjh-page .cjh-resource {
-    padding: 1rem;
+    padding: 1.1rem;
   }
 }
 
@@ -2586,68 +2585,66 @@
 }
 
 /* ── Page shell ────────────────────────────────────────────────────── */
-.cjq-w3.cjq-list-root {
-  background: hsl(var(--reader-page));
-  /* Height of the sticky reader bar (py-3 + 36px row + 2px progress +
-     1px border). The Topics sidebar sticks at this offset so it stays
-     fixed below the bar while the questions scroll. */
+.cjq-list-root {
+  background: hsl(var(--background));
   --cjq-sticky-offset: 63px;
 }
 
-.cjq-w3 .cjq-reader-bar {
-  background: hsl(var(--reader-page));
-  border-bottom: 1px solid hsl(var(--reader-border));
+.cjq-list-root .cjq-reader-bar {
+  background: hsl(var(--card) / 0.94);
+  border-bottom: 1px solid hsl(var(--border));
   box-shadow: none;
 }
 
-.cjq-w3 .cjq-progress {
+.cjq-list-root .cjq-progress {
   height: 2px;
-  background: hsl(var(--reader-border));
+  background: hsl(var(--border));
 }
 
 /* ── Toolbar / filters ─────────────────────────────────────────────── */
-.cjq-w3 .cjq-toolbar-divider {
-  background: hsl(var(--reader-page));
+.cjq-list-root .cjq-toolbar-divider {
+  background: hsl(var(--background));
+  border-color: hsl(var(--border));
 }
 
-.cjq-w3.cjq-w3 .cjq-toolbar-btn {
-  background: transparent;
-  border-color: transparent;
-  color: hsl(var(--reader-note));
-  border-radius: 0.375rem;
+.cjq-list-root .cjq-toolbar-btn {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  border-radius: 0.5rem;
 }
 
-.cjq-w3.cjq-w3 .cjq-toolbar-btn:hover {
-  background: hsl(var(--reader-accent) / 0.08);
-  border-color: transparent;
-  color: hsl(var(--reader-accent));
+.cjq-list-root .cjq-toolbar-btn:hover {
+  background: var(--ag-tint, hsl(var(--muted)));
+  border-color: hsl(var(--primary) / 0.35);
+  color: hsl(var(--primary));
 }
 
-.cjq-w3.cjq-w3 .cjq-input {
-  background: transparent;
-  border-color: hsl(var(--reader-border));
-  color: hsl(var(--reader-heading));
-  border-radius: 0.375rem;
+.cjq-list-root .cjq-input {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+  border-radius: 0.5rem;
 }
 
-.cjq-w3 .cjq-input:focus {
-  border-color: hsl(var(--reader-accent));
-  background: hsl(var(--reader-accent) / 0.04);
+.cjq-list-root .cjq-input:focus {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--card));
 }
 
-/* Filter pills become plain text tabs with an underline for the active one */
-.cjq-w3 .cjq-filter-tab {
+/* Unified filter tabs across all Q&A list views */
+.cjq-list-root .cjq-filter-tab {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   min-height: 36px;
-  padding: 0 0.8rem;
-  font-family: var(--reader-font);
-  font-size: 0.875rem;
+  padding: 0 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.005em;
-  color: hsl(var(--reader-note));
+  color: hsl(var(--muted-foreground));
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -2655,42 +2652,42 @@
   transition: color 0.15s ease;
 }
 
-.cjq-w3 .cjq-filter-tab::after {
+.cjq-list-root .cjq-filter-tab::after {
   content: "";
   position: absolute;
-  left: 0.6rem;
-  right: 0.6rem;
-  bottom: 2px;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0;
   height: 2px;
   background: transparent;
   transition: background-color 0.15s ease;
 }
 
-.cjq-w3 .cjq-filter-tab:hover {
-  color: hsl(var(--reader-heading));
+.cjq-list-root .cjq-filter-tab:hover {
+  color: hsl(var(--foreground));
 }
 
-.cjq-w3 .cjq-filter-tab[aria-pressed="true"] {
-  color: hsl(var(--reader-accent));
+.cjq-list-root .cjq-filter-tab[aria-pressed="true"] {
+  color: hsl(var(--primary));
 }
 
-.cjq-w3 .cjq-filter-tab[aria-pressed="true"]::after {
-  background: hsl(var(--reader-accent));
+.cjq-list-root .cjq-filter-tab[aria-pressed="true"]::after {
+  background: hsl(var(--primary));
 }
 
-.cjq-w3 .cjq-filter-count {
-  font-family: var(--reader-code-font);
+.cjq-list-root .cjq-filter-count {
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: hsl(var(--reader-note) / 0.75);
+  color: hsl(var(--muted-foreground));
 }
 
-.cjq-w3 .cjq-filter-reset {
+.cjq-list-root .cjq-filter-reset {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   min-height: 34px;
   padding: 0 0.6rem;
-  font-family: var(--reader-font);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
   color: hsl(var(--destructive));
@@ -2700,17 +2697,14 @@
   transition: opacity 0.15s ease;
 }
 
-.cjq-w3 .cjq-filter-reset:hover {
-  opacity: 0.7;
+.cjq-list-root .cjq-filter-reset:hover {
+  opacity: 0.75;
 }
 
-/* ── Sidebar: a plain index of links ───────────────────────────────── */
-/* Fixed while the questions scroll: sticks below the reader bar within the
-   shell's scroll viewport (100dvh minus the 4rem app header and the reader
-   bar), and scrolls internally when the viewport is too short for the list. */
-.cjq-w3 .cjq-side {
-  background: hsl(var(--reader-page));
-  border-right: 1px solid hsl(var(--reader-border));
+/* ── Sidebar: unified topic index across Java, C++, Python, Frontend ─ */
+.cjq-list-root .cjq-side {
+  background: hsl(var(--card));
+  border-right: 1px solid hsl(var(--border));
   position: sticky;
   top: var(--cjq-sticky-offset, 63px);
   height: calc(100vh - 4rem - var(--cjq-sticky-offset, 63px));
@@ -2718,144 +2712,140 @@
   align-self: flex-start;
 }
 
-.cjq-w3 .cjq-side-scroll {
+.cjq-list-root .cjq-side-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: hsl(var(--reader-border)) transparent;
+  scrollbar-color: hsl(var(--border)) transparent;
 }
 
-.cjq-w3 .cjq-side-scroll::-webkit-scrollbar {
+.cjq-list-root .cjq-side-scroll::-webkit-scrollbar {
   width: 6px;
 }
 
-.cjq-w3 .cjq-side-scroll::-webkit-scrollbar-thumb {
-  background: hsl(var(--reader-border));
+.cjq-list-root .cjq-side-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
   border-radius: 999px;
 }
 
-.cjq-w3 .cjq-side-scroll::-webkit-scrollbar-track {
+.cjq-list-root .cjq-side-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.cjq-w3 .cjq-side-head {
+.cjq-list-root .cjq-side-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-family: var(--reader-code-font);
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: hsl(var(--reader-note));
+  color: hsl(var(--muted-foreground));
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid hsl(var(--reader-border));
+  border-bottom: 1px solid hsl(var(--border));
   margin-bottom: 0.75rem;
 }
 
-.cjq-w3 .cjq-side-count {
-  font-family: var(--reader-code-font);
+.cjq-list-root .cjq-side-count {
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 500;
-  color: hsl(var(--reader-note));
+  font-weight: 600;
+  color: hsl(var(--foreground));
   letter-spacing: 0;
   text-transform: none;
   font-variant-numeric: tabular-nums;
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
-  background: hsl(var(--reader-border) / 0.45);
+  background: var(--ag-tint, hsl(var(--muted)));
 }
 
-.cjq-w3 .cjq-side-list {
+.cjq-list-root .cjq-side-list {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-/* "All Topics" sits apart from the topic index below it. */
-.cjq-w3 .cjq-side-link:first-child {
+.cjq-list-root .cjq-side-link:first-child {
   margin-bottom: 0.375rem;
 }
 
-.cjq-w3 .cjq-side-link {
+.cjq-list-root .cjq-side-link {
   display: block;
   width: 100%;
   text-align: left;
-  font-family: var(--reader-font);
-  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 0.8438rem;
   line-height: 1.45;
-  color: hsl(var(--reader-note));
-  padding: 0.45rem 0.55rem;
+  color: hsl(var(--muted-foreground));
+  padding: 0.48rem 0.55rem;
   border-radius: 0.625rem;
   transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
   text-wrap: pretty;
 }
 
-.cjq-w3 .cjq-side-link:hover {
-  color: hsl(var(--reader-heading));
-  background: hsl(var(--reader-accent) / 0.06);
+.cjq-list-root .cjq-side-link:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted) / 0.5);
 }
 
-.cjq-w3 .cjq-side-link:focus-visible {
-  outline: 2px solid hsl(var(--reader-accent) / 0.7);
+.cjq-list-root .cjq-side-link:focus-visible {
+  outline: 2px solid hsl(var(--ring));
   outline-offset: 1px;
 }
 
-.cjq-w3 .cjq-side-link[aria-pressed="true"] {
-  color: hsl(var(--reader-heading));
+.cjq-list-root .cjq-side-link[aria-pressed="true"] {
+  color: hsl(var(--foreground));
   font-weight: 600;
-  background: hsl(var(--reader-accent) / 0.1);
-  box-shadow: inset 0 0 0 1px hsl(var(--reader-accent) / 0.28);
+  background: var(--ag-tint, hsl(var(--primary) / 0.1));
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.28);
 }
 
-.cjq-w3 .cjq-side-link-row {
+.cjq-list-root .cjq-side-link-row {
   display: flex;
   align-items: center;
   gap: 0.625rem;
 }
 
-/* Icon chip: a fixed tile so every glyph — and the title column after it —
-   lines up regardless of the icon's intrinsic width. */
-.cjq-w3 .cjq-side-link-chip {
+.cjq-list-root .cjq-side-link-chip {
   display: grid;
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
   flex-shrink: 0;
   border-radius: 0.5rem;
-  background: hsl(var(--reader-border) / 0.4);
-  color: hsl(var(--reader-note));
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.cjq-w3 .cjq-side-link-chip svg {
+.cjq-list-root .cjq-side-link-chip svg {
   display: block;
 }
 
-.cjq-w3 .cjq-side-link:hover .cjq-side-link-chip {
-  background: hsl(var(--reader-accent) / 0.14);
-  color: hsl(var(--reader-accent));
+.cjq-list-root .cjq-side-link:hover .cjq-side-link-chip {
+  background: hsl(var(--primary) / 0.14);
+  color: hsl(var(--primary));
 }
 
-.cjq-w3 .cjq-side-link[aria-pressed="true"] .cjq-side-link-chip {
-  background: hsl(var(--reader-accent) / 0.18);
-  color: hsl(var(--reader-accent));
+.cjq-list-root .cjq-side-link[aria-pressed="true"] .cjq-side-link-chip {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
 }
 
-/* Completed topics: the chip turns into a success check. */
-.cjq-w3 .cjq-side-link--complete .cjq-side-link-chip {
+.cjq-list-root .cjq-side-link--complete .cjq-side-link-chip {
   background: hsl(var(--success) / 0.15);
   color: hsl(var(--success));
 }
 
-.cjq-w3 .cjq-side-link--complete .cjq-side-link-title {
-  color: hsl(var(--reader-heading) / 0.85);
+.cjq-list-root .cjq-side-link--complete .cjq-side-link-title {
+  color: hsl(var(--foreground));
 }
 
-.cjq-w3 .cjq-side-link-title {
+.cjq-list-root .cjq-side-link-title {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -2863,46 +2853,43 @@
   white-space: nowrap;
 }
 
-.cjq-w3 .cjq-side-link-num {
-  font-family: var(--reader-code-font);
+.cjq-list-root .cjq-side-link-num {
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
-  color: hsl(var(--reader-note) / 0.75);
+  color: hsl(var(--muted-foreground));
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
-.cjq-w3 .cjq-side-link[aria-pressed="true"] .cjq-side-link-num {
-  color: hsl(var(--reader-accent));
+.cjq-list-root .cjq-side-link[aria-pressed="true"] .cjq-side-link-num {
+  color: hsl(var(--primary));
 }
 
-.cjq-w3 .cjq-side-link--complete .cjq-side-link-num {
+.cjq-list-root .cjq-side-link--complete .cjq-side-link-num {
   color: hsl(var(--success));
 }
 
-.cjq-w3 .cjq-side-progress {
+.cjq-list-root .cjq-side-progress {
   display: block;
   height: 3px;
-  /* Indent to the title column (chip + row gap) so the track reads as part
-     of the row, not a full-width rule under it. Only rendered while a topic
-     is in progress — empty and completed topics show no bar. */
   margin: 0.4rem 0.15rem 0.15rem 2.375rem;
   border-radius: 999px;
-  background: hsl(var(--reader-border) / 0.6);
+  background: hsl(var(--border));
   overflow: hidden;
 }
 
-.cjq-w3 .cjq-side-progress-fill {
+.cjq-list-root .cjq-side-progress-fill {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: hsl(var(--reader-accent));
+  background: hsl(var(--primary));
   transition: width 0.4s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cjq-w3 .cjq-side-link,
-  .cjq-w3 .cjq-side-link-chip,
-  .cjq-w3 .cjq-side-progress-fill {
+  .cjq-list-root .cjq-side-link,
+  .cjq-list-root .cjq-side-link-chip,
+  .cjq-list-root .cjq-side-progress-fill {
     transition: none;
   }
 }

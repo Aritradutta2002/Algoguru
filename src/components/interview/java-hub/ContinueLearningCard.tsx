@@ -9,13 +9,17 @@ import { MOST_ASKED_HREF, type StudyFocus } from "./javaHubData";
 
 interface ContinueLearningCardProps {
   focus: StudyFocus;
+  mostAskedHref?: string;
 }
 
 /**
  * The single featured surface on the hub: one topic, its real progress and the
  * one action that moves the learner forward.
  */
-export function ContinueLearningCard({ focus }: ContinueLearningCardProps) {
+export function ContinueLearningCard({
+  focus,
+  mostAskedHref = MOST_ASKED_HREF,
+}: ContinueLearningCardProps) {
   if (focus.kind === "loading") {
     return (
       <Card className="cjh-continue shadow-none">
@@ -38,13 +42,13 @@ export function ContinueLearningCard({ focus }: ContinueLearningCardProps) {
           before your interview.
         </p>
         <div className="cjh-continue-actions">
-          <Button asChild className="cjh-btn-primary">
+          <Button asChild variant="accent" className="cjh-btn-primary">
             <Link href={focus.ctaHref}>
               {focus.ctaLabel}
               <ArrowRight size={15} />
             </Link>
           </Button>
-          <Link href={MOST_ASKED_HREF} className="cjh-link">
+          <Link href={mostAskedHref} className="cjh-link">
             Review must-know questions
           </Link>
         </div>
@@ -80,7 +84,7 @@ export function ContinueLearningCard({ focus }: ContinueLearningCardProps) {
         </p>
       </div>
       <div className="cjh-continue-actions">
-        <Button asChild className="cjh-btn-primary">
+        <Button asChild variant="accent" className="cjh-btn-primary">
           <Link href={focus.ctaHref}>
             {focus.ctaLabel}
             <ArrowRight size={15} />

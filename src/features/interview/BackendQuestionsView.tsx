@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowLeft,
   ArrowRight,
   Bookmark,
   BookOpen,
@@ -17,6 +18,7 @@ import {
   Filter,
   Flame,
   Tag,
+  X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -55,9 +57,9 @@ type QuickFilter =
   | "studied"
   | "unstudied";
 
-const QUICK_FILTERS: { id: QuickFilter; label: string; icon?: string }[] = [
+const QUICK_FILTERS: { id: QuickFilter; label: string; isHot?: boolean }[] = [
   { id: "all", label: "All" },
-  { id: "must-know", label: "Must know", icon: "🔥" },
+  { id: "must-know", label: "Must know", isHot: true },
   { id: "easy", label: "Easy" },
   { id: "medium", label: "Medium" },
   { id: "hard", label: "Hard" },
@@ -92,39 +94,48 @@ const QuestionCard = memo(function QuestionCard({
   return (
     <Card
       className={cn(
-        "cjq-qcard relative overflow-hidden rounded-2xl transition-all duration-200 shadow-none",
+        "cjq-qcard relative overflow-hidden rounded-[0.875rem] border shadow-none transition-colors",
         studied
-          ? "border-success/25 bg-success/5"
-          : "border-border/50 bg-card/70",
+          ? "cjq-qcard--done border-success/35 bg-success/5"
+          : view
+            ? "cjq-qcard--active border-primary/45 bg-card"
+            : "border-border bg-card hover:border-primary/35",
       )}
     >
-      <div className="p-4 sm:p-5">
-        <div className="flex items-start gap-3">
-          <Button variant="bare" size="bare"
+      {view && !studied && (
+        <div
+          className="absolute left-0 top-0 bottom-0 w-1 bg-primary"
+          aria-hidden="true"
+        />
+      )}
+
+      <div className="p-5 md:p-6">
+        <div className="flex items-start gap-4">
+          <Button
+            variant="bare"
+            size="bare"
             type="button"
             onClick={() => onToggleStudied(question.id)}
+            aria-pressed={studied}
             aria-label={studied ? "Mark as not studied" : "Mark as studied"}
             className={cn(
-              "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors",
+              "mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
               studied
                 ? "border-success bg-success text-success-foreground"
-                : "border-border/70 text-transparent hover:border-primary/60",
+                : "border-border bg-background hover:border-success/60 hover:bg-success/10",
             )}
           >
-            <Check className="h-3.5 w-3.5" />
+            {studied && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
           </Button>
 
           <div className="min-w-0 flex-1">
-            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[0.6875rem] text-muted-foreground">
-              <span className="font-mono font-semibold text-primary">
+            <div className="mb-2.5 flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground tabular-nums">
                 Q{number}
               </span>
-              <Badge
-                variant="outline"
-                className="rounded-md border-border/50 bg-muted/60 px-1.5 py-0.5 text-[0.6875rem] text-muted-foreground"
-              >
-                {topic.icon} {topic.shortTitle}
-              </Badge>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                <span aria-hidden="true">{topic.icon}</span> {topic.shortTitle}
+              </span>
               <DifficultyBadge difficulty={meta.difficulty} />
               {(meta.priority === "very-high" || meta.priority === "high") && (
                 <PriorityBadge priority={meta.priority} />
@@ -133,128 +144,145 @@ const QuestionCard = memo(function QuestionCard({
                 <Badge
                   key={v}
                   variant="outline"
-                  className="rounded-md border-info/25 bg-info/10 px-1.5 py-0.5 text-[0.6875rem] text-info"
+                  className="rounded-full border-info/25 bg-info/10 px-2 py-0.5 text-xs font-medium text-info"
                 >
                   {v}
                 </Badge>
               ))}
+              {studied && (
+                <Badge className="rounded-full border-transparent bg-success/10 text-xs font-medium text-success">
+                  Studied
+                </Badge>
+              )}
             </div>
 
             <Link
               href={`${BACKEND_QUESTIONS_PATH}/${slug}`}
-              className="cjq-list-title block text-[0.9375rem] font-semibold leading-snug text-foreground transition-colors hover:text-primary"
+              className="group/title block"
             >
-              {question.question}
+              <h3
+                className={cn(
+                  "font-display text-lg md:text-xl font-semibold leading-snug tracking-tight mb-2 transition-colors group-hover/title:text-primary",
+                  studied ? "text-muted-foreground" : "text-foreground",
+                )}
+              >
+                {question.question}
+              </h3>
             </Link>
 
             {meta.tags?.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mb-4 flex flex-wrap gap-1.5">
                 {meta.tags.slice(0, 5).map((tag) => (
                   <Badge
                     key={tag}
                     variant="outline"
-                    className="rounded border-border/40 px-1.5 py-0.5 text-[0.625rem] text-muted-foreground font-normal"
+                    className="rounded-md border-border px-2 py-0.5 text-xs font-normal text-muted-foreground"
                   >
                     {tag}
                   </Badge>
                 ))}
               </div>
             )}
-          </div>
 
-          <Button variant="bare" size="bare"
-            type="button"
-            onClick={() => onToggleBookmark(question.id)}
-            aria-label={bookmarked ? "Remove bookmark" : "Bookmark"}
-            className={cn(
-              "shrink-0 rounded-lg p-1.5 transition-colors",
-              bookmarked
-                ? "text-primary"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
-            <Bookmark
-              className={cn("h-4 w-4", bookmarked && "fill-current")}
-            />
-          </Button>
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center gap-2 pl-9">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => onToggleView(question.id, "answer")}
-            className={cn(
-              "h-auto gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium",
-              view === "answer"
-                ? "border-primary/40 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary"
-                : "border-border/60 bg-transparent text-muted-foreground hover:border-primary/40 hover:text-primary",
-            )}
-          >
-            <FileText className="h-3.5 w-3.5" />
-            {view === "answer" ? "Hide answer" : "Answer"}
-          </Button>
-          {question.code && (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => onToggleView(question.id, "code")}
-              className={cn(
-                "h-auto gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium",
-                view === "code"
-                  ? "border-primary/40 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary"
-                  : "border-border/60 bg-transparent text-muted-foreground hover:border-primary/40 hover:text-primary",
+            <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-4">
+              <Button
+                type="button"
+                variant={view === "answer" ? "accent" : "outline"}
+                size="sm"
+                onClick={() => onToggleView(question.id, "answer")}
+                aria-expanded={view === "answer"}
+                className="max-sm:min-h-11"
+              >
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                {view === "answer" ? "Hide answer" : "Quick Answer"}
+              </Button>
+              {question.code && (
+                <Button
+                  type="button"
+                  variant={view === "code" ? "accent" : "outline"}
+                  size="sm"
+                  onClick={() => onToggleView(question.id, "code")}
+                  aria-expanded={view === "code"}
+                  className="max-sm:min-h-11"
+                >
+                  <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  {view === "code" ? "Hide code" : "Example"}
+                </Button>
               )}
-            >
-              <Code2 className="h-3.5 w-3.5" />
-              {view === "code" ? "Hide code" : "Code"}
-            </Button>
-          )}
-          <Link
-            href={`${BACKEND_QUESTIONS_PATH}/${slug}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-          >
-            Full page
-            <ArrowRight className="h-3 w-3" />
-          </Link>
-        </div>
 
-        <AnimatePresence initial={false}>
-          {view && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.22 }}
-              className="overflow-hidden"
-            >
-              <div className="mt-4 border-t border-border/40 pt-4 pl-0 sm:pl-9">
-                {view === "answer" ? (
-                  <>
+              <div className="flex-1" />
+
+              <Button
+                variant="bare"
+                size="bare"
+                type="button"
+                onClick={() => onToggleBookmark(question.id)}
+                aria-label={bookmarked ? "Remove bookmark" : "Bookmark"}
+                className={cn(
+                  "rounded-lg border border-transparent p-2 transition-colors max-sm:min-h-11 max-sm:min-w-11",
+                  bookmarked
+                    ? "text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                <Bookmark
+                  className={cn("h-4 w-4", bookmarked && "fill-current")}
+                />
+              </Button>
+
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="max-sm:min-h-11 text-muted-foreground hover:text-foreground"
+              >
+                <Link href={`${BACKEND_QUESTIONS_PATH}/${slug}`}>
+                  Read <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <AnimatePresence initial={false}>
+        {view && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="overflow-hidden"
+          >
+            <div className="border-t border-border/60 bg-muted/25 p-5 md:p-6">
+              {view === "answer" ? (
+                <>
+                  <div className="cjq-doc-box">
                     <BackendAnswer answer={question.answer} />
-                    <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-3">
-                      <p className="text-[0.8125rem] font-medium text-primary">
-                        Interviewer is testing
-                      </p>
-                      <p className="mt-1 text-sm text-foreground">
-                        {question.explanation}
-                      </p>
-                    </div>
-                  </>
-                ) : (
+                  </div>
+                  <div className="mt-4 rounded-xl border border-primary/20 bg-[var(--ag-tint)] p-4">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+                      Interviewer is testing
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-foreground">
+                      {question.explanation}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <div className="rounded-xl overflow-hidden border border-border">
                   <CodeBlock
+                    surface="reader"
                     title={`${question.id} · example`}
                     language={question.codeLanguage ?? "java"}
                     code={question.code ?? ""}
                   />
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Card>
   );
 });
@@ -352,230 +380,314 @@ export default function BackendQuestionsView({
   const relatedPractice =
     topicParam !== "all" ? getPracticeProblemsForTopic(topicParam) : [];
 
-  return (
-    <div id="backend-questions-root" className="cjh-page min-h-full w-full">
-      <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-        <nav className="cjh-breadcrumb mb-4 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-          <Link href="/interview" className="transition-colors hover:text-foreground">
-            Interview Prep
-          </Link>
-          <ChevronRight className="h-3 w-3" />
-          <Link
-            href={`/interview/${language}`}
-            className="capitalize transition-colors hover:text-foreground"
-          >
-            {language}
-          </Link>
-          <ChevronRight className="h-3 w-3" />
-          <Link
-            href={BACKEND_BASE_PATH}
-            className="transition-colors hover:text-foreground"
-          >
-            Spring Boot &amp; Backend
-          </Link>
-          <ChevronRight className="h-3 w-3" />
-          <span className="font-medium text-foreground">Questions</span>
-        </nav>
+  const progressPct =
+    BACKEND_TOTAL_QUESTIONS > 0
+      ? Math.round((progress.studiedIds.size / BACKEND_TOTAL_QUESTIONS) * 100)
+      : 0;
+  const hasActiveFilters =
+    topicParam !== "all" || quickFilter !== "all" || query.trim() !== "";
 
-        <header className="mb-5">
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
-            {activeTopic
-              ? activeTopic.topic.title
-              : "Backend Interview Question Bank"}
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+  return (
+    <div
+      id="backend-questions-root"
+      className="cjq-list-root cjq-page min-h-screen flex flex-col"
+    >
+      <header className="cjq-reader-bar shrink-0">
+        <div className="mx-auto w-full max-w-[1400px] px-4 md:px-6">
+          <div className="py-3 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 md:gap-4 min-w-0">
+              <Link
+                href={BACKEND_BASE_PATH}
+                aria-label="Go back"
+                className="cjq-toolbar-btn group flex items-center justify-center w-9 h-9 rounded-lg border shrink-0 max-sm:min-h-11 max-sm:min-w-11"
+              >
+                <ArrowLeft
+                  size={16}
+                  className="text-muted-foreground group-hover:text-primary"
+                />
+              </Link>
+              <div className="min-w-0">
+                <nav
+                  aria-label="Breadcrumb"
+                  className="hidden md:flex items-center gap-1 text-xs text-muted-foreground font-mono mb-0.5"
+                >
+                  <Link href="/interview" className="hover:text-primary transition-colors">
+                    Interview Prep
+                  </Link>
+                  <ChevronRight size={10} aria-hidden="true" />
+                  <Link
+                    href={`/interview/${language}`}
+                    className="capitalize hover:text-primary transition-colors"
+                  >
+                    {language}
+                  </Link>
+                  <ChevronRight size={10} aria-hidden="true" />
+                  <Link
+                    href={BACKEND_BASE_PATH}
+                    className="hover:text-primary transition-colors"
+                  >
+                    Spring Boot &amp; Backend
+                  </Link>
+                  <ChevronRight size={10} aria-hidden="true" />
+                  <span className="font-medium text-foreground">Questions</span>
+                </nav>
+                <h1 className="cjq-list-title text-lg md:text-xl font-semibold tracking-tight truncate">
+                  {activeTopic ? (
+                    activeTopic.topic.title
+                  ) : (
+                    <>
+                      Spring Boot &amp; Backend{" "}
+                      <span className="text-primary">Q&amp;A</span>
+                    </>
+                  )}
+                </h1>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 md:gap-3 flex-wrap justify-end shrink-0">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="cjq-toolbar-btn gap-1.5 min-h-[36px] max-sm:min-h-11 hidden sm:inline-flex"
+              >
+                <Link href={BACKEND_ANNOTATIONS_PATH}>
+                  <Tag className="h-3.5 w-3.5" aria-hidden="true" />
+                  Annotations
+                </Link>
+              </Button>
+
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="cjq-toolbar-btn gap-1.5 min-h-[36px] max-sm:min-h-11 hidden sm:inline-flex"
+              >
+                <Link href={BACKEND_PRACTICE_PATH}>
+                  <Dumbbell className="h-3.5 w-3.5" aria-hidden="true" />
+                  Practice lab
+                </Link>
+              </Button>
+
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setShowFilters((v) => !v)}
+                aria-expanded={showFilters}
+                className={cn(
+                  "cjq-toolbar-btn gap-1.5 min-h-[36px] max-sm:min-h-11",
+                  showFilters && "border-primary/40 bg-[var(--ag-tint)] text-primary",
+                )}
+              >
+                <Filter className="h-3.5 w-3.5" aria-hidden="true" />
+                Topics
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 transition-transform",
+                    showFilters && "rotate-180",
+                  )}
+                />
+              </Button>
+            </div>
+          </div>
+
+          <div
+            className="cjq-progress"
+            role="progressbar"
+            aria-label="Overall progress"
+            aria-valuenow={progressPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <div
+              className="h-full bg-primary transition-all duration-300"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </div>
+      </header>
+
+      <div className="cjq-toolbar-divider shrink-0 px-4 md:px-6 border-b">
+        <div className="mx-auto w-full max-w-[1400px] flex flex-col gap-2 py-2.5 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-1 overflow-x-auto cjq-scrollbar-hide">
+            {QUICK_FILTERS.map((option) => (
+              <Button
+                variant="bare"
+                size="bare"
+                key={option.id}
+                type="button"
+                onClick={() => setQuickFilter(option.id)}
+                aria-pressed={quickFilter === option.id}
+                className="cjq-filter-tab"
+              >
+                {option.isHot && (
+                  <Flame size={13} className="text-warning" aria-hidden="true" />
+                )}
+                {option.label}
+              </Button>
+            ))}
+            <span className="cjq-filter-count whitespace-nowrap shrink-0 ml-2 tabular-nums">
+              {filtered.length} question{filtered.length === 1 ? "" : "s"}
+              {topicParam !== "all" && activeTopic
+                ? ` in ${activeTopic.topic.shortTitle}`
+                : ""}
+            </span>
+            {hasActiveFilters && (
+              <Button
+                variant="bare"
+                size="bare"
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setQuickFilter("all");
+                  setTopic("all");
+                }}
+                className="cjq-filter-reset shrink-0 ml-1"
+              >
+                <X size={12} aria-hidden="true" /> Reset filters
+              </Button>
+            )}
+          </div>
+
+          <SearchInput
+            size="default"
+            shape="pill"
+            role="searchbox"
+            value={query}
+            onValueChange={setQuery}
+            placeholder="Search questions, tags, ids…"
+            aria-label="Search backend interview questions"
+            containerClassName="w-full md:w-64 lg:w-72 shrink-0"
+          />
+        </div>
+
+        <AnimatePresence initial={false}>
+          {showFilters && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden border-t border-border/60"
+            >
+              <div className="cjh-filter-pills py-3">
+                <Button
+                  variant="bare"
+                  size="bare"
+                  type="button"
+                  onClick={() => setTopic("all")}
+                  aria-pressed={topicParam === "all"}
+                  className={cn(
+                    "cjh-filter-pill",
+                    topicParam === "all" && "cjh-filter-pill--active",
+                  )}
+                >
+                  All topics ({BACKEND_TOTAL_QUESTIONS})
+                </Button>
+                {backendTopicStats.map((stat) => (
+                  <Button
+                    variant="bare"
+                    size="bare"
+                    key={stat.topic.id}
+                    type="button"
+                    onClick={() => setTopic(stat.topic.id)}
+                    aria-pressed={topicParam === stat.topic.id}
+                    className={cn(
+                      "cjh-filter-pill",
+                      topicParam === stat.topic.id && "cjh-filter-pill--active",
+                    )}
+                  >
+                    <span aria-hidden="true">{stat.topic.icon}</span>{" "}
+                    {stat.topic.shortTitle}{" "}
+                    <span className="font-mono opacity-75">({stat.total})</span>
+                  </Button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <main className="flex-1 min-w-0">
+        <div className="mx-auto w-full max-w-[1040px] px-4 md:px-8 xl:px-10 py-8 pb-24 space-y-6">
+          <p className="text-sm leading-relaxed text-muted-foreground max-w-[70ch]">
             {activeTopic
               ? activeTopic.topic.blurb
               : `${BACKEND_TOTAL_QUESTIONS} questions with complete, interview-length answers. Expand one inline or open the full page for the deep dive, code and follow-ups.`}
           </p>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Link
-              href={BACKEND_ANNOTATIONS_PATH}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-            >
-              <Tag className="h-3.5 w-3.5" />
-              Annotation reference
-            </Link>
-            <Link
-              href={BACKEND_PRACTICE_PATH}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-            >
-              <Dumbbell className="h-3.5 w-3.5" />
-              Practice lab
-            </Link>
-          </div>
-        </header>
 
-        <div className="sticky top-0 z-20 -mx-4 mb-5 border-b border-border/40 bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
-          <div className="flex items-center gap-2">
-            <SearchInput
-              size="lg"
-              value={query}
-              onValueChange={setQuery}
-              placeholder="Search questions, tags, ids…"
-              aria-label="Search backend interview questions"
-              containerClassName="flex-1 rounded-xl border-border/70 bg-card/85"
-            />
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setShowFilters((v) => !v)}
-              className={cn(
-                "h-auto shrink-0 gap-1.5 rounded-xl px-3 py-2 text-xs font-medium",
-                showFilters
-                  ? "border-primary/40 bg-primary/10 text-primary"
-                  : "border-border/60 text-muted-foreground hover:text-foreground",
-              )}
-            >
-              <Filter className="h-3.5 w-3.5" />
-              Topics
-              <ChevronDown
-                className={cn(
-                  "h-3 w-3 transition-transform",
-                  showFilters && "rotate-180",
-                )}
+          <div className="space-y-4">
+            {filtered.map((entry) => (
+              <QuestionCard
+                key={entry.question.id}
+                entry={entry}
+                studied={progress.studiedIds.has(entry.question.id)}
+                bookmarked={progress.bookmarkedIds.has(entry.question.id)}
+                view={openViews[entry.question.id] ?? null}
+                onToggleStudied={progress.toggleStudied}
+                onToggleBookmark={progress.toggleBookmark}
+                onToggleView={toggleView}
               />
-            </Button>
-          </div>
-
-          <div className="cjq-scrollbar-hide mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5">
-            {QUICK_FILTERS.map((option) => (
-              <Button variant="bare" size="bare"
-                key={option.id}
-                type="button"
-                onClick={() => setQuickFilter(option.id)}
-                className={cn(
-                  "shrink-0 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
-                  quickFilter === option.id
-                    ? "border-primary/40 bg-primary/10 text-primary"
-                    : "border-border/50 text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {option.icon && <span className="mr-1">{option.icon}</span>}
-                {option.label}
-              </Button>
             ))}
           </div>
 
-          <AnimatePresence initial={false}>
-            {showFilters && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="overflow-hidden"
+          {filtered.length === 0 && (
+            <div className="flex flex-col items-center justify-center rounded-[0.875rem] border border-border bg-card px-6 py-20 text-center">
+              <div className="w-12 h-12 rounded-full bg-[var(--ag-tint)] text-primary flex items-center justify-center mb-4">
+                <BookOpen size={22} aria-hidden="true" />
+              </div>
+              <h2 className="font-display text-xl font-semibold text-foreground mb-1.5">
+                No questions match those filters
+              </h2>
+              <p className="text-sm text-muted-foreground max-w-sm">
+                Try clearing a filter or broadening your search.
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setQuery("");
+                  setQuickFilter("all");
+                  setTopic("all");
+                }}
+                className="mt-5 max-sm:min-h-11"
               >
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  <Button variant="bare" size="bare"
-                    type="button"
-                    onClick={() => setTopic("all")}
-                    className={cn(
-                      "rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
-                      topicParam === "all"
-                        ? "border-primary/40 bg-primary/10 text-primary"
-                        : "border-border/50 text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    All topics ({BACKEND_TOTAL_QUESTIONS})
-                  </Button>
-                  {backendTopicStats.map((stat) => (
-                    <Button variant="bare" size="bare"
-                      key={stat.topic.id}
-                      type="button"
-                      onClick={() => setTopic(stat.topic.id)}
-                      className={cn(
-                        "rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
-                        topicParam === stat.topic.id
-                          ? "border-primary/40 bg-primary/10 text-primary"
-                          : "border-border/50 text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      {stat.topic.icon} {stat.topic.shortTitle} ({stat.total})
-                    </Button>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground">
-          <span>
-            {filtered.length} question{filtered.length === 1 ? "" : "s"}
-            {topicParam !== "all" && activeTopic
-              ? ` in ${activeTopic.topic.shortTitle}`
-              : ""}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Flame className="h-3 w-3 text-primary" />
-            {filtered.filter((e) => e.meta.priority === "very-high").length}{" "}
-            must-know
-          </span>
-        </div>
-
-        <div className="space-y-3">
-          {filtered.map((entry) => (
-            <QuestionCard
-              key={entry.question.id}
-              entry={entry}
-              studied={progress.studiedIds.has(entry.question.id)}
-              bookmarked={progress.bookmarkedIds.has(entry.question.id)}
-              view={openViews[entry.question.id] ?? null}
-              onToggleStudied={progress.toggleStudied}
-              onToggleBookmark={progress.toggleBookmark}
-              onToggleView={toggleView}
-            />
-          ))}
-        </div>
-
-        {filtered.length === 0 && (
-          <Card className="rounded-2xl border-dashed border-border/60 py-16 text-center shadow-none bg-transparent">
-            <BookOpen className="mx-auto h-8 w-8 text-muted-foreground" />
-            <p className="mt-3 text-sm font-medium text-foreground">
-              No questions match those filters
-            </p>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                setQuery("");
-                setQuickFilter("all");
-                setTopic("all");
-              }}
-              className="mt-3 rounded-lg border-border/60 text-xs font-medium text-muted-foreground hover:text-foreground"
-            >
-              Reset filters
-            </Button>
-          </Card>
-        )}
-
-        {relatedPractice.length > 0 && (
-          <section className="mt-8 rounded-2xl border border-warning/25 bg-warning/5 p-5">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <Dumbbell className="h-4 w-4 text-warning" />
-              Practice this topic
-            </h2>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {relatedPractice.length} hands-on problem
-              {relatedPractice.length === 1 ? "" : "s"} for{" "}
-              {activeTopic?.topic.shortTitle}. Reading is not recall — build one.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {relatedPractice.map((problem) => (
-                <Link
-                  key={problem.id}
-                  href={`${BACKEND_PRACTICE_PATH}/${problem.id}`}
-                  className="rounded-lg border border-border/60 bg-background/70 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-warning/50 hover:text-warning"
-                >
-                  {problem.title}
-                </Link>
-              ))}
+                Reset filters
+              </Button>
             </div>
-          </section>
-        )}
-      </div>
+          )}
+
+          {relatedPractice.length > 0 && (
+            <section className="rounded-[0.875rem] border border-warning/35 bg-warning/5 p-5 md:p-6">
+              <h2 className="font-display flex items-center gap-2 text-base font-semibold text-foreground">
+                <Dumbbell className="h-4 w-4 text-warning" aria-hidden="true" />
+                Practice this topic
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {relatedPractice.length} hands-on problem
+                {relatedPractice.length === 1 ? "" : "s"} for{" "}
+                {activeTopic?.topic.shortTitle}. Reading is not recall — build one.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {relatedPractice.map((problem) => (
+                  <Button
+                    key={problem.id}
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="max-sm:min-h-11"
+                  >
+                    <Link href={`${BACKEND_PRACTICE_PATH}/${problem.id}`}>
+                      {problem.title}
+                    </Link>
+                  </Button>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      </main>
     </div>
   );
 }

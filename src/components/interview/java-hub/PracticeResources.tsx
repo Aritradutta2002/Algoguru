@@ -1,7 +1,18 @@
 "use client";
 
+import type { ComponentType } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Dumbbell, Flame, Layers, Database, Rocket, Tag, Target } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Database,
+  Dumbbell,
+  Flame,
+  Layers,
+  Rocket,
+  Tag,
+  Target,
+} from "lucide-react";
 import { ANNOTATION_COUNT } from "@/data/backendInterview/annotations";
 import { BACKEND_TOTAL_QUESTIONS } from "@/lib/backendQuestionIndex";
 import {
@@ -12,24 +23,42 @@ import {
   type PreparationSummary,
 } from "./javaHubData";
 
-interface PracticeResourcesProps {
-  summary: PreparationSummary;
-  /** Questions marked studied on the Spring Boot track (localStorage). */
-  backendStudied: number;
-  /** Questions whose interview priority is "very-high". */
-  mustKnow: number;
+export interface PracticeResourceItem {
+  id: string;
+  icon: ComponentType<{ size?: number }>;
+  title: string;
+  description: string;
+  meta: string | null;
+  href: string;
+  action: string;
+  ariaLabel?: string;
 }
 
-export function PracticeResources({ summary, backendStudied, mustKnow }: PracticeResourcesProps) {
-  const rows = [
+interface PracticeResourcesProps {
+  items?: readonly PracticeResourceItem[];
+  summary?: PreparationSummary;
+  /** Questions marked studied on the Spring Boot track (localStorage). */
+  backendStudied?: number;
+  /** Questions whose interview priority is "very-high". */
+  mustKnow?: number;
+}
+
+function buildDefaultJavaRows(
+  summary: PreparationSummary,
+  backendStudied: number,
+  mustKnow: number,
+): PracticeResourceItem[] {
+  return [
     {
       id: "question-bank",
       icon: BookOpen,
       title: "Core Java question bank",
-      description: "Every curriculum question with a full answer and runnable examples.",
-      meta: summary.totalQuestions > 0
-        ? `${summary.studiedQuestions} of ${summary.totalQuestions} studied`
-        : null,
+      description:
+        "Every curriculum question with a full answer and runnable examples.",
+      meta:
+        summary.totalQuestions > 0
+          ? `${summary.studiedQuestions} of ${summary.totalQuestions} studied`
+          : null,
       href: QUESTION_BANK_PATH,
       action: "Open question bank",
     },
@@ -37,10 +66,12 @@ export function PracticeResources({ summary, backendStudied, mustKnow }: Practic
       id: "spring-boot-bank",
       icon: Rocket,
       title: "Spring Boot and backend bank",
-      description: "Annotations, Boot internals, concurrency, security and JWT, in depth.",
-      meta: backendStudied > 0
-        ? `${backendStudied} of ${BACKEND_TOTAL_QUESTIONS} studied`
-        : `${BACKEND_TOTAL_QUESTIONS} questions`,
+      description:
+        "Annotations, Boot internals, concurrency, security and JWT, in depth.",
+      meta:
+        backendStudied > 0
+          ? `${backendStudied} of ${BACKEND_TOTAL_QUESTIONS} studied`
+          : `${BACKEND_TOTAL_QUESTIONS} questions`,
       href: "/interview/java/spring-boot/questions",
       action: "Open Spring Boot questions",
     },
@@ -50,7 +81,8 @@ export function PracticeResources({ summary, backendStudied, mustKnow }: Practic
             id: "practice-labs",
             icon: Dumbbell,
             title: "Practice problems",
-            description: "Scenario-based labs you implement before reading the solution.",
+            description:
+              "Scenario-based labs you implement before reading the solution.",
             meta: `${summary.practiceSolved} of ${summary.practiceTotal} solved`,
             href: PRACTICE_PATH,
             action: "Solve the next problem",
@@ -61,7 +93,8 @@ export function PracticeResources({ summary, backendStudied, mustKnow }: Practic
       id: "annotations",
       icon: Tag,
       title: "Annotation reference",
-      description: "What each annotation does and how the framework processes it internally.",
+      description:
+        "What each annotation does and how the framework processes it internally.",
       meta: ANNOTATION_COUNT > 0 ? `${ANNOTATION_COUNT} annotations` : null,
       href: ANNOTATIONS_PATH,
       action: "Browse annotation reference",
@@ -70,7 +103,8 @@ export function PracticeResources({ summary, backendStudied, mustKnow }: Practic
       id: "must-know",
       icon: Flame,
       title: "Must-know revision",
-      description: "The very-high priority questions, filtered for a fast pre-interview run.",
+      description:
+        "The very-high priority questions, filtered for a fast pre-interview run.",
       meta: mustKnow > 0 ? `${mustKnow} must-know questions` : null,
       href: MOST_ASKED_HREF,
       action: "Review must-know questions",
@@ -79,7 +113,8 @@ export function PracticeResources({ summary, backendStudied, mustKnow }: Practic
       id: "data-structure",
       icon: Target,
       title: "Data structures",
-      description: "The DSA patterns and Java idioms interviewers probe in screening rounds.",
+      description:
+        "The DSA patterns and Java idioms interviewers probe in screening rounds.",
       meta: null,
       href: "/interview/java/data-structure",
       action: "Open data structures",
@@ -88,7 +123,8 @@ export function PracticeResources({ summary, backendStudied, mustKnow }: Practic
       id: "system-design",
       icon: Layers,
       title: "System design",
-      description: "Load balancing, caching, data stores and the trade-offs behind each choice.",
+      description:
+        "Load balancing, caching, data stores and the trade-offs behind each choice.",
       meta: null,
       href: "/interview/java/system-design",
       action: "Open system design",
@@ -97,12 +133,24 @@ export function PracticeResources({ summary, backendStudied, mustKnow }: Practic
       id: "sql-structure",
       icon: Database,
       title: "SQL questions",
-      description: "Joins, subqueries, window functions and query tuning at interview depth.",
+      description:
+        "Joins, subqueries, window functions and query tuning at interview depth.",
       meta: null,
       href: "/interview/java/sql-structure",
       action: "Open SQL questions",
     },
   ];
+}
+
+export function PracticeResources({
+  items,
+  summary,
+  backendStudied = 0,
+  mustKnow = 0,
+}: PracticeResourcesProps) {
+  const rows =
+    items ??
+    (summary ? buildDefaultJavaRows(summary, backendStudied, mustKnow) : []);
 
   return (
     <ul className="cjh-resources">
@@ -110,16 +158,22 @@ export function PracticeResources({ summary, backendStudied, mustKnow }: Practic
         const Icon = row.icon;
         return (
           <li key={row.id} className="cjh-resource">
-            <span className="cjh-resource-icon" aria-hidden="true">
-              <Icon size={17} />
-            </span>
+            <div className="flex items-start justify-between gap-3">
+              <span className="cjh-resource-icon" aria-hidden="true">
+                <Icon size={17} />
+              </span>
+              {row.meta && <p className="cjh-resource-meta">{row.meta}</p>}
+            </div>
             <div className="cjh-resource-body">
               <h3 className="cjh-resource-title">{row.title}</h3>
               <p className="cjh-resource-desc">{row.description}</p>
-              {row.meta && <p className="cjh-resource-meta">{row.meta}</p>}
             </div>
-            <Link href={row.href} className="cjh-link cjh-resource-action">
-              {row.action}
+            <Link
+              href={row.href}
+              aria-label={row.ariaLabel}
+              className="cjh-link cjh-resource-action"
+            >
+              <span>{row.action}</span>
               <ArrowRight size={13} />
             </Link>
           </li>

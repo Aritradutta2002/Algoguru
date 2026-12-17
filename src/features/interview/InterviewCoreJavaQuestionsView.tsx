@@ -11,12 +11,12 @@ import {
   BookOpen,
   Check,
   ChevronRight,
-  ChevronUp,
   Code2,
   Coffee,
   Cog,
   Dna,
   FileText,
+  Flame,
   Hash,
   KeyRound,
   LayoutGrid,
@@ -38,7 +38,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { SearchInput } from "@/components/ui/search-input";
 import {
@@ -52,6 +54,11 @@ import { useSidebar } from "@/components/ui/sidebar";
 import { CodeBlock } from "@/components/CodeBlock";
 import { DraggableNoteEditor } from "@/components/DraggableNoteEditor";
 import { CoreJavaBookmarkButton } from "@/components/interview/CoreJavaActions";
+import {
+  DifficultyBadge,
+  JavaVersionBadge,
+  PriorityBadge,
+} from "@/components/interview/CoreJavaBadges";
 import { CoreJavaQuestionAnswer } from "@/components/interview/CoreJavaQuestionAnswer";
 import {
   CoreJavaVisualizationBlock,
@@ -81,9 +88,9 @@ type FilterKind =
   | "bookmarked"
   | "completed";
 
-const FILTER_OPTIONS: { id: FilterKind; label: string; icon?: string }[] = [
+const FILTER_OPTIONS: { id: FilterKind; label: string; isHot?: boolean }[] = [
   { id: "all", label: "All" },
-  { id: "most-asked", label: "Most Asked", icon: "🔥" },
+  { id: "most-asked", label: "Most Asked", isHot: true },
   { id: "easy", label: "Easy" },
   { id: "medium", label: "Medium" },
   { id: "hard", label: "Hard" },
@@ -93,7 +100,6 @@ const FILTER_OPTIONS: { id: FilterKind; label: string; icon?: string }[] = [
 
 interface QuestionCardProps {
   entry: IndexedCoreJavaQuestion;
-  ordinal: number;
   isDone: boolean;
   hasNote: boolean;
   isBookmarked: boolean;
@@ -106,7 +112,6 @@ interface QuestionCardProps {
 
 const _QuestionCard = ({
   entry,
-  ordinal,
   isDone,
   hasNote,
   isBookmarked,
@@ -118,141 +123,178 @@ const _QuestionCard = ({
 }: QuestionCardProps) => {
   const { question, topic, meta } = entry;
   const detailPath = getCoreJavaQuestionDetailPath(question);
+  const TopicIcon = TOPIC_NAV_ICONS[topic.id] ?? Hash;
 
   return (
-    <article className={`cjq-w3-item ${isDone ? "cjq-w3-item--done" : ""}`}>
-      <Button variant="bare" size="bare"
-        type="button"
-        onClick={() => onToggleDone(question.id)}
-        title={isDone ? "Mark undone" : "Mark as learned"}
-        aria-pressed={isDone}
-        aria-label={isDone ? "Mark as not learned" : "Mark as learned"}
-        className="cjq-w3-mark"
-      >
-        {isDone && <Check size={11} strokeWidth={3.5} />}
-      </Button>
-
-      <div className="cjq-w3-qrow">
-        <span className="cjq-w3-num">{ordinal}.</span>
-        <Link href={detailPath} className="cjq-w3-qlink">
-          <h3 className="cjq-w3-q">{question.question}</h3>
-        </Link>
-      </div>
-
-      <div className="cjq-w3-meta">
-        <span className="cjq-w3-meta-id">Q{String(entry.index + 1).padStart(2, "0")}</span>
-        <span>
-          {topic.icon} {topic.title}
-        </span>
-        {meta.difficulty && (
-          <span className={`cjq-w3-meta--${meta.difficulty}`}>
-            <span className="cjq-w3-dot" aria-hidden="true" />
-            {meta.difficulty}
-          </span>
-        )}
-        {meta.priority === "very-high" && <span>🔥 Very High Priority</span>}
-        {meta.javaVersions?.map((v) => <span key={v}>{v}</span>)}
-        {isDone && <span className="cjq-w3-meta--learned">Learned</span>}
-        {hasNote && <span className="cjq-w3-meta--note">Note added</span>}
-        {hasCoreJavaVisualization(question.id) && (
-          <span className="hidden sm:inline-flex items-center gap-1">
-            <Network size={10} aria-hidden="true" /> Diagram
-          </span>
-        )}
-      </div>
-
-      {question.explanation && <p className="cjq-w3-blurb">{question.explanation}</p>}
-
-      <div className="cjq-w3-actions">
-        <Button variant="bare" size="bare"
-          type="button"
-          onClick={() => onToggleView(question.id, "theory")}
-          aria-expanded={activeView === "theory"}
-          className="cjq-w3-action"
-        >
-          <FileText size={13} aria-hidden="true" />
-          Quick Answer
-          <ChevronUp
-            size={12}
-            className="cjq-w3-chev"
-            style={{
-              transform: activeView === "theory" ? "rotate(0deg)" : "rotate(180deg)",
-            }}
-            aria-hidden="true"
-          />
-        </Button>
-
-        {question.code && (
-          <Button variant="bare" size="bare"
-            type="button"
-            onClick={() => onToggleView(question.id, "code")}
-            aria-expanded={activeView === "code"}
-            className="cjq-w3-action"
-          >
-            <Code2 size={13} aria-hidden="true" />
-            Example
-            <ChevronUp
-              size={12}
-              className="cjq-w3-chev"
-              style={{
-                transform: activeView === "code" ? "rotate(0deg)" : "rotate(180deg)",
-              }}
-              aria-hidden="true"
-            />
-          </Button>
-        )}
-
-        {hasCoreJavaVisualization(question.id) && (
-          <Button variant="bare" size="bare"
-            type="button"
-            onClick={() => onToggleView(question.id, "diagram")}
-            aria-expanded={activeView === "diagram"}
-            className="cjq-w3-action"
-          >
-            <Network size={13} aria-hidden="true" />
-            Diagram
-            <ChevronUp
-              size={12}
-              className="cjq-w3-chev"
-              style={{
-                transform: activeView === "diagram" ? "rotate(0deg)" : "rotate(180deg)",
-              }}
-              aria-hidden="true"
-            />
-          </Button>
-        )}
-
-        <Button variant="bare" size="bare"
-          type="button"
-          onClick={() => onOpenNote(question.id)}
-          aria-label={
-            hasNote ? "Edit note for this question" : "Add note for this question"
-          }
-          className={`cjq-w3-action cjq-w3-action--note ${
-            hasNote ? "cjq-w3-action--on" : ""
-          }`}
-        >
-          <StickyNote size={13} aria-hidden="true" />
-          {hasNote ? "Edit Note" : "Note"}
-        </Button>
-
-        <span className="cjq-w3-spacer" />
-
-        <CoreJavaBookmarkButton
-          questionId={question.id}
-          isBookmarked={isBookmarked}
-          onToggle={onToggleBookmark}
-          compact
-          className="cjq-w3-bookmark"
+    <Card
+      className={`cjq-qcard rounded-[0.875rem] border overflow-hidden relative shadow-none transition-colors ${
+        isDone
+          ? "cjq-qcard--done border-success/35 bg-success/5"
+          : activeView
+            ? "cjq-qcard--active border-primary/45 bg-card"
+            : "border-border bg-card hover:border-primary/35"
+      }`}
+    >
+      {activeView && !isDone && (
+        <div
+          className="absolute left-0 top-0 bottom-0 w-1 bg-primary"
+          aria-hidden="true"
         />
+      )}
 
-        <Link
-          href={detailPath}
-          aria-label={`Read full answer: ${question.question}`}
-          className="cjq-w3-action"
-        >
-          Read <ArrowRight size={13} aria-hidden="true" />
-        </Link>
+      <div className="p-5 md:p-6">
+        <div className="flex items-start gap-4">
+          <Button
+            variant="bare"
+            size="bare"
+            type="button"
+            onClick={() => onToggleDone(question.id)}
+            title={isDone ? "Mark undone" : "Mark as learned"}
+            aria-pressed={isDone}
+            aria-label={isDone ? "Mark as not learned" : "Mark as learned"}
+            className={`mt-1 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+              isDone
+                ? "bg-success border-success text-success-foreground"
+                : "border-border hover:border-success/60 bg-background hover:bg-success/10"
+            }`}
+          >
+            {isDone && <Check size={14} strokeWidth={3} />}
+          </Button>
+
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-2.5 flex-wrap">
+              <span className="text-xs font-mono font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-md tabular-nums">
+                Q{String(entry.index + 1).padStart(2, "0")}
+              </span>
+              <span className="text-xs font-medium text-muted-foreground inline-flex items-center gap-1">
+                <TopicIcon size={12} className="text-primary" aria-hidden="true" />
+                {topic.title}
+              </span>
+              {meta.difficulty && <DifficultyBadge difficulty={meta.difficulty} />}
+              {meta.priority === "very-high" && (
+                <PriorityBadge priority="very-high" />
+              )}
+              {meta.javaVersions?.map((v) => (
+                <JavaVersionBadge key={v} version={v} />
+              ))}
+              {isDone && (
+                <Badge className="text-xs font-medium bg-success/10 text-success rounded-full border-transparent">
+                  Learned
+                </Badge>
+              )}
+              {hasNote && (
+                <Badge className="text-xs font-medium bg-warning/10 text-warning rounded-full border-transparent">
+                  Note Added
+                </Badge>
+              )}
+              {hasCoreJavaVisualization(question.id) && (
+                <Badge variant="outline" className="hidden sm:inline-flex items-center gap-1 text-xs font-medium rounded-full">
+                  <Network size={11} aria-hidden="true" />
+                  Diagram
+                </Badge>
+              )}
+            </div>
+
+            <Link href={detailPath} className="group/title block">
+              <h3
+                className={`font-display text-lg md:text-xl font-semibold leading-snug tracking-tight mb-2 transition-colors group-hover/title:text-primary ${
+                  isDone ? "text-muted-foreground" : "text-foreground"
+                }`}
+              >
+                {question.question}
+              </h3>
+            </Link>
+
+            {question.explanation && (
+              <p className="text-sm leading-relaxed text-muted-foreground mb-4 max-w-[70ch]">
+                {question.explanation}
+              </p>
+            )}
+
+            <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-border/60">
+              <Button
+                type="button"
+                variant={activeView === "theory" ? "accent" : "outline"}
+                size="sm"
+                onClick={() => onToggleView(question.id, "theory")}
+                aria-expanded={activeView === "theory"}
+                className="max-sm:min-h-11"
+              >
+                <FileText size={14} aria-hidden="true" />
+                Quick Answer
+              </Button>
+
+              {question.code && (
+                <Button
+                  type="button"
+                  variant={activeView === "code" ? "accent" : "outline"}
+                  size="sm"
+                  onClick={() => onToggleView(question.id, "code")}
+                  aria-expanded={activeView === "code"}
+                  className="max-sm:min-h-11"
+                >
+                  <Code2 size={14} aria-hidden="true" />
+                  Example
+                </Button>
+              )}
+
+              {hasCoreJavaVisualization(question.id) && (
+                <Button
+                  type="button"
+                  variant={activeView === "diagram" ? "accent" : "outline"}
+                  size="sm"
+                  onClick={() => onToggleView(question.id, "diagram")}
+                  aria-expanded={activeView === "diagram"}
+                  className="max-sm:min-h-11"
+                >
+                  <Network size={14} aria-hidden="true" />
+                  Diagram
+                </Button>
+              )}
+
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => onOpenNote(question.id)}
+                aria-label={
+                  hasNote ? "Edit note for this question" : "Add note for this question"
+                }
+                className={`max-sm:min-h-11 ${
+                  hasNote
+                    ? "border-warning/40 bg-warning/10 text-warning hover:bg-warning/15 hover:text-warning"
+                    : ""
+                }`}
+              >
+                <StickyNote size={14} aria-hidden="true" />
+                {hasNote ? "Edit Note" : "Note"}
+              </Button>
+
+              <div className="flex-1" />
+
+              <CoreJavaBookmarkButton
+                questionId={question.id}
+                isBookmarked={isBookmarked}
+                onToggle={onToggleBookmark}
+                compact
+              />
+
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="max-sm:min-h-11 text-muted-foreground hover:text-foreground"
+              >
+                <Link
+                  href={detailPath}
+                  aria-label={`Read full answer: ${question.question}`}
+                >
+                  Read <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <AnimatePresence initial={false}>
@@ -264,42 +306,33 @@ const _QuestionCard = ({
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <div className="cjq-w3-answer">
-              <span className="cjq-w3-answer-label">
-                {activeView === "theory"
-                  ? "Answer:"
-                  : activeView === "code"
-                    ? "Example:"
-                    : "Diagram:"}
-              </span>
-              <div className="cjq-w3-body">
-                {activeView === "theory" && (
-                  <div className="cjq-doc-box">
-                    <CoreJavaQuestionAnswer answer={question.answer} />
+            <div className="border-t border-border/60 bg-muted/25 p-5 md:p-6">
+              {activeView === "theory" && (
+                <div className="cjq-doc-box">
+                  <CoreJavaQuestionAnswer answer={question.answer} />
+                </div>
+              )}
+              {activeView === "code" && question.code && (
+                <div className="rounded-xl overflow-hidden border border-border">
+                  <CodeBlock
+                    surface="reader"
+                    language={question.codeLanguage || "java"}
+                    code={question.code}
+                    title="Implementation"
+                  />
+                </div>
+              )}
+              {activeView === "diagram" &&
+                hasCoreJavaVisualization(question.id) && (
+                  <div className="mt-1">
+                    <CoreJavaVisualizationBlock questionId={question.id} />
                   </div>
                 )}
-                {activeView === "code" && question.code && (
-                  <div className="cjq-w3-code">
-                    <CodeBlock
-                      surface="reader"
-                      language={question.codeLanguage || "java"}
-                      code={question.code}
-                      title="Implementation"
-                    />
-                  </div>
-                )}
-                {activeView === "diagram" &&
-                  hasCoreJavaVisualization(question.id) && (
-                    <div className="mt-2">
-                      <CoreJavaVisualizationBlock questionId={question.id} />
-                    </div>
-                  )}
-              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </article>
+    </Card>
   );
 };
 
@@ -309,7 +342,6 @@ function areQuestionCardsEqual(
 ): boolean {
   return (
     prev.entry.question.id === next.entry.question.id &&
-    prev.ordinal === next.ordinal &&
     prev.isDone === next.isDone &&
     prev.hasNote === next.hasNote &&
     prev.isBookmarked === next.isBookmarked &&
@@ -749,15 +781,17 @@ export default function InterviewCoreJavaQuestionsView({
   }, [allQuestions, notesMap]);
 
   return (
-    <div className="cjq-list-root cjq-w3 cjq-page min-h-screen flex flex-col">
+    <div className="cjq-list-root cjq-page min-h-screen flex flex-col">
       <header className="cjq-reader-bar shrink-0">
         <div className="mx-auto w-full max-w-[1400px] px-4 md:px-6">
           <div className="py-3 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 md:gap-4 min-w-0">
-              <Button variant="bare" size="bare"
+              <Button
+                variant="bare"
+                size="bare"
                 type="button"
                 onClick={() => router.push(backRoute)}
-                className="cjq-toolbar-btn group flex items-center justify-center w-9 h-9 rounded-full border shrink-0"
+                className="cjq-toolbar-btn group flex items-center justify-center w-9 h-9 rounded-lg border shrink-0 max-sm:min-h-11 max-sm:min-w-11"
                 aria-label="Go back"
               >
                 <ArrowLeft
@@ -765,27 +799,28 @@ export default function InterviewCoreJavaQuestionsView({
                   className="text-muted-foreground group-hover:text-primary"
                 />
               </Button>
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="min-w-0">
-                  <h1 className="text-lg md:text-xl font-semibold tracking-tight truncate">
-                    Core Java <span className="text-primary">Q&amp;A</span>
-                  </h1>
-                </div>
-                <nav aria-label="Breadcrumb" className="cjq-crumbs hidden lg:flex">
-                  <Link href="/">Home</Link>
-                  <ChevronRight
-                    size={10}
-                    className="cjq-crumbs-sep"
-                    aria-hidden="true"
-                  />
-                  <Link href="/interview/java">Interview</Link>
-                  <ChevronRight
-                    size={10}
-                    className="cjq-crumbs-sep"
-                    aria-hidden="true"
-                  />
-                  <span className="text-[hsl(var(--reader-heading))]">Core Java</span>
+              <div className="min-w-0">
+                <nav
+                  aria-label="Breadcrumb"
+                  className="hidden md:flex items-center gap-1 text-xs text-muted-foreground font-mono mb-0.5"
+                >
+                  <Link href="/" className="hover:text-primary transition-colors">
+                    Home
+                  </Link>
+                  <ChevronRight size={10} aria-hidden="true" />
+                  <Link href="/interview" className="hover:text-primary transition-colors">
+                    Interview
+                  </Link>
+                  <ChevronRight size={10} aria-hidden="true" />
+                  <Link href="/interview/java" className="hover:text-primary transition-colors">
+                    Java
+                  </Link>
+                  <ChevronRight size={10} aria-hidden="true" />
+                  <span className="text-foreground font-medium">Core Java</span>
                 </nav>
+                <h1 className="cjq-list-title text-lg md:text-xl font-semibold tracking-tight truncate">
+                  Core Java <span className="text-primary">Q&amp;A</span>
+                </h1>
               </div>
             </div>
 
@@ -810,42 +845,46 @@ export default function InterviewCoreJavaQuestionsView({
                 variant="outline"
                 size="sm"
                 onClick={() => setShowNotesPanel(true)}
-                className="cjq-toolbar-btn px-4 py-1.5 rounded-full text-sm font-semibold border flex items-center gap-2 shrink-0 transition-all min-h-[36px] h-auto"
+                className="cjq-toolbar-btn gap-2 min-h-[36px] max-sm:min-h-11 shrink-0"
               >
-                <StickyNote size={14} />
+                <StickyNote size={14} aria-hidden="true" />
                 <span className="hidden sm:inline">Notes</span>
                 {Object.keys(notesMap).length > 0 && (
-                  <span className="cjq-filter-count">
+                  <span className="cjq-filter-count tabular-nums">
                     {Object.keys(notesMap).length}
                   </span>
                 )}
               </Button>
 
               <AppTooltip content="Toggle App Sidebar">
-                <Button variant="bare" size="bare"
+                <Button
+                  variant="bare"
+                  size="bare"
                   type="button"
                   onClick={toggleSidebar}
-                  className="cjq-toolbar-btn w-9 h-9 rounded-full flex items-center justify-center border shrink-0 transition-all"
+                  className="cjq-toolbar-btn w-9 h-9 rounded-lg flex items-center justify-center border shrink-0 transition-colors"
                   aria-label="Toggle App Sidebar"
                 >
-                  <PanelLeftOpen size={16} />
+                  <PanelLeftOpen size={16} aria-hidden="true" />
                 </Button>
               </AppTooltip>
 
-              <Button variant="bare" size="bare"
+              <Button
+                variant="bare"
+                size="bare"
                 ref={topicSidebarOpenerRef}
                 type="button"
                 onClick={(event) => {
                   topicSidebarOpenerRef.current = event.currentTarget;
                   setTopicSidebarOpen(true);
                 }}
-                className="w-9 h-9 rounded-full flex items-center justify-center border border-border/40 text-muted-foreground hover:text-primary shrink-0 lg:hidden transition-all"
+                className="cjq-toolbar-btn w-9 h-9 rounded-lg flex items-center justify-center border shrink-0 lg:hidden transition-colors max-sm:min-h-11 max-sm:min-w-11"
                 aria-label="Open Topics"
                 aria-haspopup="dialog"
                 aria-expanded={topicSidebarOpen}
                 aria-controls="core-java-topics-sheet"
               >
-                <BookOpen size={16} />
+                <BookOpen size={16} aria-hidden="true" />
               </Button>
             </div>
           </div>
@@ -859,8 +898,7 @@ export default function InterviewCoreJavaQuestionsView({
             aria-valuemax={100}
           >
             <motion.div
-              className="h-full"
-              style={{ background: "hsl(var(--reader-accent))" }}
+              className="h-full bg-primary"
               initial={{ width: 0 }}
               animate={{ width: `${progressPct}%` }}
               transition={{ duration: 0.5, ease: "easeOut" }}
@@ -884,25 +922,33 @@ export default function InterviewCoreJavaQuestionsView({
 
         <div className="flex items-center gap-1 overflow-x-auto py-2 cjq-scrollbar-hide">
           {FILTER_OPTIONS.map((filter) => (
-            <Button variant="bare" size="bare"
+            <Button
+              variant="bare"
+              size="bare"
               key={filter.id}
               type="button"
               onClick={() => handleFilterClick(filter.id)}
               aria-pressed={activeFilter === filter.id}
               className="cjq-filter-tab"
             >
-              {filter.icon && <span aria-hidden="true">{filter.icon} </span>}
+              {filter.isHot && (
+                <Flame size={13} className="text-warning" aria-hidden="true" />
+              )}
               {filter.label}
               {filter.id === "bookmarked" && bookmarkedIds.length > 0 && (
-                <span className="cjq-filter-count">({bookmarkedIds.length})</span>
+                <span className="cjq-filter-count tabular-nums">
+                  ({bookmarkedIds.length})
+                </span>
               )}
             </Button>
           ))}
-          <span className="cjq-filter-count whitespace-nowrap shrink-0 ml-2">
+          <span className="cjq-filter-count whitespace-nowrap shrink-0 ml-2 tabular-nums">
             {filteredEntries.length} of {totalQuestions} questions
           </span>
           {hasActiveFilters && (
-            <Button variant="bare" size="bare"
+            <Button
+              variant="bare"
+              size="bare"
               type="button"
               onClick={clearFilters}
               className="cjq-filter-reset shrink-0 ml-1"
@@ -931,17 +977,22 @@ export default function InterviewCoreJavaQuestionsView({
         </aside>
 
         <main className="flex-1 min-w-0">
-          <div className="w-full max-w-[1120px] mx-auto px-4 md:px-8 xl:px-10 py-8 pb-24">
+          <div className="w-full max-w-[1040px] mx-auto px-4 md:px-8 xl:px-10 py-8 pb-24 space-y-12">
             {!user && !authLoading && (
-              <Alert className="cjq-w3-signin mb-10 border-warning/30 bg-warning/5">
-                <AlertDescription className="cjq-w3-signin-text">
-                  <strong>Your progress isn&apos;t being saved.</strong> Sign in to keep
-                  completed questions, bookmarks and notes in sync across devices.
+              <Alert className="rounded-[0.875rem] border border-warning/35 bg-warning/5 flex flex-wrap items-center justify-between gap-4">
+                <AlertDescription className="text-sm text-foreground/85 flex-1 min-w-[220px]">
+                  <strong className="font-semibold text-foreground">
+                    Your progress isn&apos;t being saved.
+                  </strong>{" "}
+                  Sign in to keep completed questions, bookmarks and notes in sync
+                  across devices.
                 </AlertDescription>
-                <Button variant="bare" size="bare"
+                <Button
                   type="button"
+                  variant="outline"
+                  size="sm"
                   onClick={() => router.push("/auth")}
-                  className="cjq-w3-signin-btn"
+                  className="shrink-0 max-sm:min-h-11"
                 >
                   Sign In
                 </Button>
@@ -949,19 +1000,23 @@ export default function InterviewCoreJavaQuestionsView({
             )}
 
             {groupedTopics.length === 0 && (
-              <div className="flex flex-col items-center justify-center py-24 text-center">
-                <div className="cjq-w3-empty-icon">
-                  <Search size={26} aria-hidden="true" />
+              <div className="flex flex-col items-center justify-center py-24 text-center rounded-[0.875rem] border border-border bg-card px-6">
+                <div className="w-12 h-12 rounded-full bg-[var(--ag-tint)] text-primary flex items-center justify-center mb-4">
+                  <Search size={22} aria-hidden="true" />
                 </div>
-                <h3 className="cjq-w3-empty-title">No questions found</h3>
-                <p className="cjq-w3-empty-body">
+                <h3 className="font-display text-xl font-semibold text-foreground mb-1.5">
+                  No questions found
+                </h3>
+                <p className="text-sm text-muted-foreground max-w-md">
                   Try a different search or clear your filters.
                 </p>
                 {hasActiveFilters && (
-                  <Button variant="bare" size="bare"
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="sm"
                     onClick={clearFilters}
-                    className="cjq-w3-signin-btn mt-6"
+                    className="mt-5 max-sm:min-h-11"
                   >
                     Clear Filters
                   </Button>
@@ -969,38 +1024,48 @@ export default function InterviewCoreJavaQuestionsView({
               </div>
             )}
 
-            {groupedTopics.map((group) => (
-              <section key={group.topic.id} className="cjq-w3-section">
-                <div className="cjq-w3-section-head">
-                  <span className="cjq-w3-section-icon" aria-hidden="true">
-                    {group.topic.icon}
-                  </span>
-                  <h2 className="cjq-list-topic">{group.topic.title}</h2>
-                </div>
-                <p className="cjq-w3-section-meta">
-                  {group.entries.length} question{group.entries.length !== 1 ? "s" : ""}
-                  {selectedTopic && ` · filtered from ${group.topic.questions.length}`}
-                </p>
+            {groupedTopics.map((group) => {
+              const TopicIcon = TOPIC_NAV_ICONS[group.topic.id] ?? Hash;
+              return (
+                <section key={group.topic.id} className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border border-primary/20 bg-[var(--ag-tint)] text-primary"
+                        aria-hidden="true"
+                      >
+                        <TopicIcon size={17} strokeWidth={1.85} />
+                      </span>
+                      <h2 className="cjq-list-topic border-0 pb-0">
+                        {group.topic.title}
+                      </h2>
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums shrink-0">
+                      {group.entries.length} question
+                      {group.entries.length !== 1 ? "s" : ""}
+                      {selectedTopic && ` · filtered from ${group.topic.questions.length}`}
+                    </span>
+                  </div>
 
-                <div className="cjq-w3-list">
-                  {group.entries.map((entry, i) => (
-                    <QuestionCard
-                      key={entry.question.id}
-                      entry={entry}
-                      ordinal={i + 1}
-                      isDone={Boolean(doneMap[entry.question.id])}
-                      hasNote={Boolean(notesMap[entry.question.id])}
-                      isBookmarked={isBookmarked(entry.question.id)}
-                      activeView={solutionViewMap[entry.question.id] ?? null}
-                      onToggleDone={handleToggleDone}
-                      onToggleView={toggleSolutionView}
-                      onOpenNote={openNote}
-                      onToggleBookmark={handleToggleBookmark}
-                    />
-                  ))}
-                </div>
-              </section>
-            ))}
+                  <div className="space-y-4">
+                    {group.entries.map((entry) => (
+                      <QuestionCard
+                        key={entry.question.id}
+                        entry={entry}
+                        isDone={Boolean(doneMap[entry.question.id])}
+                        hasNote={Boolean(notesMap[entry.question.id])}
+                        isBookmarked={isBookmarked(entry.question.id)}
+                        activeView={solutionViewMap[entry.question.id] ?? null}
+                        onToggleDone={handleToggleDone}
+                        onToggleView={toggleSolutionView}
+                        onOpenNote={openNote}
+                        onToggleBookmark={handleToggleBookmark}
+                      />
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
           </div>
         </main>
       </div>

@@ -262,7 +262,7 @@ export default function InterviewCoreJavaQuestionDetailView({
 
             <div className="flex-1" />
 
-            <span className="hidden md:inline font-mono text-[0.6875rem] tabular-nums text-[hsl(var(--reader-note))]">
+            <span className="hidden md:inline font-mono text-xs tabular-nums text-[hsl(var(--reader-note))]">
               {progressPct}%
             </span>
             <CoreJavaBookmarkButton
@@ -397,7 +397,7 @@ export default function InterviewCoreJavaQuestionDetailView({
                 <span className="cjq-doc-h2-num">{sectionNumber("answer")}</span>
                 Answer
               </h2>
-              <div className="cjq-doc-box mt-4">
+              <div className="cjq-doc-box cjd-surface rounded-[0.875rem] p-5 md:p-6 mt-4">
                 <CoreJavaQuestionAnswer answer={question.answer} />
               </div>
             </section>
@@ -451,7 +451,7 @@ export default function InterviewCoreJavaQuestionDetailView({
                   <span className="cjq-doc-h2-num">{sectionNumber("key-takeaways")}</span>
                   Key Takeaways
                 </h2>
-                <div className="cjq-doc-box mt-4">
+                <div className="cjq-doc-box cjd-surface rounded-[0.875rem] p-5 md:p-6 mt-4">
                   <p className="cjq-ans-p">{question.explanation}</p>
                 </div>
               </section>
@@ -483,8 +483,8 @@ export default function InterviewCoreJavaQuestionDetailView({
                           Q{String(related.index + 1).padStart(2, "0")}
                         </span>
                         <span className="cjq-related-q">{related.question.question}</span>
-                        <span className="mt-1.5 inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-[hsl(var(--reader-link))]">
-                          Read <ArrowRight size={12} />
+                        <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[hsl(var(--reader-link))]">
+                          Read <ArrowRight size={12} aria-hidden="true" />
                         </span>
                       </Link>
                     );

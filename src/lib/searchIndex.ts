@@ -21,6 +21,9 @@ import { backendQuestionIndex } from "@/lib/backendQuestionIndex";
 import { coreJavaQuestionIndex } from "@/lib/coreJavaQuestionIndex";
 import { pythonQuestionIndex } from "@/lib/pythonQuestionIndex";
 import { cppQuestionIndex } from "@/lib/cppQuestionIndex";
+import { frontendQuestionIndex } from "@/lib/frontendQuestionIndex";
+import { getFrontendQuestionDetailPath } from "@/data/frontendInterviewMetadata";
+import { FRONTEND_TRACKS } from "@/data/frontend/tracks";
 
 import { arraysContent } from "@/data/arraysContent";
 import { stackQueueContent } from "@/data/stackQueueContent";
@@ -189,6 +192,18 @@ pythonQuestionIndex.forEach((entry) => {
   });
 });
 
+frontendQuestionIndex.forEach((entry) => {
+  const trackTitle =
+    FRONTEND_TRACKS.find((track) => track.id === entry.trackId)?.title ??
+    "Frontend";
+  // Note rows are stored with a `fe:` prefix in core_java_user_state.
+  noteTargets.set(`core-java:fe:${entry.question.id}`, {
+    title: entry.question.question,
+    subtitle: `${trackTitle} — ${entry.topic.title}`,
+    path: getFrontendQuestionDetailPath(entry.question),
+  });
+});
+
 backendQuestionIndex.forEach((entry) => {
   noteTargets.set(`core-java:backend:${entry.question.id}`, {
     title: entry.question.question,
@@ -350,6 +365,31 @@ const buildStaticDocs = (): SearchDoc[] => {
     });
   });
 
+  frontendQuestionIndex.forEach((entry) => {
+    const trackTitle =
+      FRONTEND_TRACKS.find((track) => track.id === entry.trackId)?.title ??
+      "Frontend";
+    push({
+      id: `q:frontend:${entry.question.id}`,
+      title: entry.question.question,
+      subtitle: `${trackTitle} — ${entry.topic.title}`,
+      category: "interviews",
+      path: getFrontendQuestionDetailPath(entry.question),
+      icon: entry.topic.icon,
+      difficulty: entry.meta?.difficulty,
+      haystack: [
+        entry.question.question,
+        entry.question.explanation ?? "",
+        entry.topic.title,
+        trackTitle,
+        "frontend",
+        ...(entry.meta.tags ?? []),
+      ]
+        .join(" ")
+        .toLowerCase(),
+    });
+  });
+
   backendQuestionIndex.forEach((entry) => {
     push({
       id: `q:backend:${entry.question.id}`,
@@ -481,7 +521,9 @@ const buildStaticDocs = (): SearchDoc[] => {
     { title: "Practice", subtitle: "Problem sets across DSA and languages", path: "/practice", icon: "🎯" },
     { title: "Problem Solver", subtitle: "Solve a single problem end to end", path: "/problem-solver", icon: "🧠" },
     { title: "Coding Contest", subtitle: "Timed competitive programming contest", path: "/contest", icon: "🏆" },
-    { title: "Interview Hub", subtitle: "Java, C++, Python, backend and system design tracks", path: "/interview", icon: "🎤" },
+    { title: "Interview Hub", subtitle: "Java, C++, Python, frontend, backend and system design tracks", path: "/interview", icon: "🎤" },
+    { title: "Frontend Interview Hub", subtitle: "JavaScript, React, Angular and browser interview tracks", path: "/interview/frontend", icon: "🖥️" },
+    { title: "All Frontend Interview Questions", subtitle: "Every JavaScript, React, Angular and platform question", path: "/interview/frontend/questions", icon: "📋" },
     { title: "Roadmaps", subtitle: "Visual learning paths for Java, DSA and system design", path: "/roadmap", icon: "🗺️" },
     { title: "My Notes", subtitle: "Every note you have written, in one place", path: "/notes", icon: "📓" },
     { title: "Profile", subtitle: "Your account and preferences", path: "/profile", icon: "👤" },
@@ -498,6 +540,19 @@ const buildStaticDocs = (): SearchDoc[] => {
       category: "tools",
       ...page,
       haystack: `${page.title} ${page.subtitle}`.toLowerCase(),
+    });
+  });
+
+  // --- Frontend interview tracks (topic pages) ------------------------------
+  FRONTEND_TRACKS.forEach((track) => {
+    push({
+      id: `hub:frontend:${track.id}`,
+      title: `${track.title} Interview Track`,
+      subtitle: `Frontend — ${track.description}`,
+      category: "topics",
+      path: track.route,
+      icon: "🖥️",
+      haystack: `${track.title} ${track.description} frontend interview questions`.toLowerCase(),
     });
   });
 

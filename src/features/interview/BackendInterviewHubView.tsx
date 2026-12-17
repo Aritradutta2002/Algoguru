@@ -139,7 +139,7 @@ function PillarCard({
   return (
     <Link
       href={href}
-      className="cjh-path-card group relative flex flex-col overflow-hidden rounded-2xl border border-border/50 bg-card/80 p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40"
+      className="cjh-path-card group relative flex flex-col overflow-hidden rounded-[0.875rem] border border-border bg-card p-5 transition-colors hover:border-primary/40"
     >
       <span
         className="absolute inset-x-0 top-0 h-1"
@@ -243,16 +243,16 @@ export default function BackendInterviewHubView({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="cjh-hero relative overflow-hidden rounded-[0.875rem] border border-obsidian-border bg-obsidian-pane p-6 sm:p-8"
+          className="cjh-header relative overflow-hidden rounded-[1rem] border border-border bg-card p-6 sm:p-8"
         >
           <div className="relative">
-            <span className="cjh-hero-badge inline-flex items-center gap-1.5 rounded border border-obsidian-border bg-foreground/[0.04] px-2.5 py-1 text-[0.6875rem] font-medium text-foreground">
+            <span className="cjh-header-eyebrow">
               <Sparkles className="h-3 w-3" />
               Built for 3–4 years of experience
             </span>
-            <h1 className="cjh-hero-title mt-4 text-3xl font-semibold tracking-[-0.03em] leading-tight text-foreground sm:text-4xl">
+            <h1 className="cjh-header-title mt-4 text-3xl font-[650] tracking-[-0.03em] leading-tight text-foreground sm:text-4xl">
               Spring Boot &amp; Backend Engineering
-              <span className="block text-foreground/80">
+              <span className="block text-primary">
                 Interview Masterclass
               </span>
             </h1>
@@ -265,7 +265,7 @@ export default function BackendInterviewHubView({
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild className="cjh-btn-primary h-auto rounded-xl px-5 py-2.5">
+              <Button asChild variant="accent" className="cjh-btn-primary">
                 <Link
                   href={
                     nextUp
@@ -282,7 +282,7 @@ export default function BackendInterviewHubView({
               <Button
                 asChild
                 variant="outline"
-                className="cjh-btn-secondary h-auto rounded-xl border-border/60 bg-background/60 px-5 py-2.5"
+                className="cjh-btn-secondary"
               >
                 <Link href={BACKEND_PRACTICE_PATH}>
                   <Dumbbell className="h-4 w-4" />
@@ -292,7 +292,7 @@ export default function BackendInterviewHubView({
               <Button
                 asChild
                 variant="outline"
-                className="cjh-btn-secondary h-auto rounded-xl border-border/60 bg-background/60 px-5 py-2.5"
+                className="cjh-btn-secondary"
               >
                 <Link href={BACKEND_ANNOTATIONS_PATH}>
                   <Tag className="h-4 w-4" />
@@ -440,7 +440,7 @@ export default function BackendInterviewHubView({
                   <Link
                     href={`${BACKEND_QUESTIONS_PATH}?topic=${stat.topic.id}`}
                     className={cn(
-                      "cjh-topic-card group flex h-full flex-col rounded-2xl border border-border/50 bg-card/70 p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40",
+                      "cjh-topic-card group flex h-full flex-col rounded-[0.875rem] border border-border bg-card p-5 transition-colors hover:border-primary/40",
                       complete && "cjh-topic-card--complete border-success/40",
                     )}
                   >
