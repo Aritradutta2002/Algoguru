@@ -2766,3 +2766,475 @@
     transition: none !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   DSA practice workspace (v2) — additive only.
+   Every colour resolves from the app tokens; no literals.
+   ═══════════════════════════════════════════════════════════ */
+
+.lc-statement {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: var(--font-reading, var(--font-sans));
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: hsl(var(--foreground));
+}
+
+.lc-markdown p {
+  margin-bottom: 0.75rem;
+}
+.lc-markdown p:last-child {
+  margin-bottom: 0;
+}
+.lc-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+.lc-markdown pre {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--muted));
+  overflow-x: auto;
+}
+.lc-markdown pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.lc-markdown ul,
+.lc-markdown ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+}
+.lc-markdown ul {
+  list-style: disc;
+}
+.lc-markdown ol {
+  list-style: decimal;
+}
+.lc-markdown li {
+  margin-bottom: 0.35rem;
+}
+.lc-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.lc-markdown th,
+.lc-markdown td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+.lc-markdown th {
+  background: hsl(var(--muted));
+  font-weight: 600;
+}
+
+.lc-example-pre {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: hsl(var(--foreground));
+}
+
+.lc-hints {
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: hsl(var(--card));
+}
+.lc-hints summary {
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+/* Segmented difficulty filter in the problem browser */
+.lc-segment-btn {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.lc-segment-btn:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--foreground));
+}
+.lc-segment-btn[data-active="true"] {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.lc-segment-btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the workspace adds no animation of its own, but the
+   segmented filter and row hovers should not transition either. */
+@media (prefers-reduced-motion: reduce) {
+  .lc-segment-btn {
+    transition: none;
+  }
+}
+
+/* Mobile: keep code readable without horizontal page overflow. */
+@media (max-width: 767px) {
+  .lc-statement {
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+  .lc-markdown pre {
+    font-size: 0.75rem;
+  }
+  .lc-segment-btn {
+    min-height: 2.25rem;
+  }
+}
+
+/* Active state for a toggle pill (e.g. the Problems panel button). */
+.lc-pill-active {
+  background: var(--lc-accent-soft);
+  color: var(--lc-accent);
+  box-shadow: inset 0 0 0 1px var(--lc-accent);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LeetCode-style split layout.
+   Floating rounded cards on the page background, a tab strip on
+   each card, and an 8px gutter that is also the drag handle.
+   Scoped by the .lc-* names; colours all come from tokens.
+   ═══════════════════════════════════════════════════════════ */
+
+.lc-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--lc-border-soft);
+  background: var(--lc-panel);
+}
+
+.lc-card-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--lc-border-soft);
+  background: hsl(var(--muted) / 0.45);
+}
+
+/* Tab in a card header. Colour-only active state, like LeetCode. */
+.lc-pane-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lc-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.lc-pane-tab svg {
+  color: var(--lc-faint);
+  transition: color 0.15s ease;
+}
+.lc-pane-tab:hover {
+  color: var(--lc-text);
+  background: var(--lc-hover);
+}
+.lc-pane-tab[aria-selected="true"] {
+  color: var(--lc-text);
+  font-weight: 600;
+}
+.lc-pane-tab[aria-selected="true"] svg {
+  color: var(--lc-accent);
+}
+.lc-pane-tab:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--lc-accent);
+}
+
+/* Static title in a card header (same metrics as a tab, but not interactive) */
+.lc-pane-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lc-text);
+}
+.lc-pane-title svg {
+  color: var(--lc-green);
+}
+
+/* Small status dot beside a tab label (e.g. last run passed / failed). */
+.lc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--lc-faint);
+}
+.lc-dot[data-tone="pass"] {
+  background: var(--lc-green);
+}
+.lc-dot[data-tone="fail"] {
+  background: var(--lc-red);
+}
+.lc-dot[data-tone="warn"] {
+  background: var(--lc-yellow);
+}
+
+/* The gap between cards is the resize handle. The default pill from
+   ResizableHandle is hidden; a short grip shows instead and turns
+   accent-coloured on hover or drag. */
+.playground-shell .lc-gutter[data-panel-group-direction] {
+  background: transparent;
+}
+.playground-shell .lc-gutter[data-panel-group-direction="horizontal"] {
+  width: 8px;
+}
+.playground-shell .lc-gutter[data-panel-group-direction="vertical"] {
+  width: 100%;
+  height: 8px;
+}
+.playground-shell .lc-gutter[data-panel-group-direction] > div {
+  display: none;
+}
+.playground-shell .lc-gutter[data-panel-group-direction]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  background: var(--lc-border);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition:
+    background-color 0.15s ease,
+    width 0.15s ease,
+    height 0.15s ease;
+}
+.playground-shell .lc-gutter[data-panel-group-direction="horizontal"]::before {
+  width: 3px;
+  height: 32px;
+}
+.playground-shell .lc-gutter[data-panel-group-direction="vertical"]::before {
+  width: 32px;
+  height: 3px;
+}
+.playground-shell .lc-gutter[data-resize-handle-state="hover"]::before,
+.playground-shell .lc-gutter[data-resize-handle-state="drag"]::before {
+  background: var(--lc-accent);
+}
+.playground-shell
+  .lc-gutter[data-panel-group-direction="horizontal"][data-resize-handle-state="drag"]::before {
+  height: 56px;
+}
+.playground-shell
+  .lc-gutter[data-panel-group-direction="vertical"][data-resize-handle-state="drag"]::before {
+  width: 56px;
+}
+.playground-shell .lc-gutter:focus-visible::before {
+  background: var(--lc-accent);
+}
+
+/* Footer bar under the editor/console stack: console toggle + Run/Submit */
+.lc-actionbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid var(--lc-border-soft);
+  background: var(--lc-panel);
+}
+
+/* Rounded-rect action buttons (LeetCode uses 8px radius, not pills) */
+.lc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+.lc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.lc-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--lc-panel),
+    0 0 0 4px var(--lc-accent);
+}
+.lc-btn-ghost {
+  padding: 0 10px;
+  font-weight: 500;
+  color: var(--lc-muted);
+}
+.lc-btn-ghost:hover:not(:disabled) {
+  color: var(--lc-text);
+  background: var(--lc-hover);
+}
+.lc-btn-ghost[data-active="true"] {
+  color: var(--lc-text);
+  background: var(--lc-hover-strong);
+}
+.lc-btn-run {
+  color: var(--lc-text);
+  background: var(--lc-hover-strong);
+}
+.lc-btn-run:hover:not(:disabled) {
+  background: hsl(var(--foreground) / 0.14);
+}
+.lc-btn-submit {
+  color: hsl(var(--background));
+  background: var(--lc-green);
+}
+.lc-btn-submit:hover:not(:disabled) {
+  background: var(--lc-green-hover);
+}
+
+/* Difficulty badge under the problem title */
+.lc-diff-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.lc-diff-badge.lc-difficulty-easy {
+  background: hsl(var(--difficulty-easy) / 0.14);
+}
+.lc-diff-badge.lc-difficulty-medium {
+  background: hsl(var(--difficulty-medium) / 0.14);
+}
+.lc-diff-badge.lc-difficulty-hard {
+  background: hsl(var(--difficulty-hard) / 0.14);
+}
+
+/* Statement headings, examples and constraints (LeetCode typography) */
+.lc-statement-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lc-text);
+}
+.lc-example-body {
+  margin-top: 8px;
+  padding-left: 14px;
+  border-left: 2px solid var(--lc-border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--lc-text);
+}
+.lc-example-body strong {
+  font-weight: 600;
+}
+.lc-constraint-list {
+  margin: 8px 0 0 1.25rem;
+  list-style: disc;
+}
+.lc-constraint-list li {
+  margin-bottom: 6px;
+  padding-left: 2px;
+}
+.lc-constraint-list li::marker {
+  color: var(--lc-faint);
+}
+.lc-constraint-list code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--lc-panel-3);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--lc-text);
+}
+
+/* Test case chips ("Case 1", "Case 2", +) */
+.lc-case-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lc-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.lc-case-chip:hover {
+  color: var(--lc-text);
+  background: var(--lc-hover);
+}
+.lc-case-chip[aria-selected="true"] {
+  color: var(--lc-text);
+  background: var(--lc-hover-strong);
+}
+.lc-case-chip:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--lc-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-pane-tab,
+  .lc-pane-tab svg,
+  .lc-btn,
+  .lc-case-chip,
+  .playground-shell .lc-gutter[data-panel-group-direction]::before {
+    transition: none;
+  }
+}

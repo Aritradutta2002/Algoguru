@@ -367,6 +367,81 @@ export type Database = {
         }
         Relationships: []
       }
+      playground_submissions: {
+        Row: {
+          code: string
+          created_at: string
+          hidden_evaluated: boolean
+          id: string
+          language: string
+          passed: number
+          problem_id: string
+          runtime_ms: number
+          total: number
+          user_id: string
+          verdict: string
+        }
+        Insert: {
+          code?: string
+          created_at?: string
+          hidden_evaluated?: boolean
+          id?: string
+          language: string
+          passed?: number
+          problem_id: string
+          runtime_ms?: number
+          total?: number
+          user_id: string
+          verdict: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          hidden_evaluated?: boolean
+          id?: string
+          language?: string
+          passed?: number
+          problem_id?: string
+          runtime_ms?: number
+          total?: number
+          user_id?: string
+          verdict?: string
+        }
+        Relationships: []
+      }
+      playground_problem_drafts: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          language: string
+          problem_id: string
+          test_cases: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          code?: string
+          created_at?: string
+          id?: string
+          language: string
+          problem_id: string
+          test_cases?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          language?: string
+          problem_id?: string
+          test_cases?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       playground_preferences: {
         Row: {
           ask_guru_on_selection: boolean
